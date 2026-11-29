@@ -8,10 +8,8 @@
     <!-- 網路預連線加速 (減少 Binance WebSocket & REST API 握手延遲) -->
     <link rel="preconnect" href="https://stream.binance.com:9443">
     <link rel="preconnect" href="https://api.binance.com">
-    <link rel="preconnect" href="https://fstream.binance.com">
     <link rel="dns-prefetch" href="https://stream.binance.com:9443">
     <link rel="dns-prefetch" href="https://api.binance.com">
-    <link rel="dns-prefetch" href="https://fstream.binance.com">
 
     <!-- PWA 配置 (支援 Android / iOS 手機獨立 App 安裝) -->
     <meta name="theme-color" content="#0f172a">
@@ -469,7 +467,7 @@
             .zone-main-title { font-size: 24px; }
         }
     
-        /* ================= 四大核心投資策略導航 Tab 系統 ================= */
+        /* ================= 三大核心投資策略導航 Tab 系統 ================= */
         .strategy-nav-bar {
             display: flex;
             gap: 10px;
@@ -813,7 +811,7 @@
     </div>
 
     
-    <!-- 四大核心投資策略頂部導航切換列 -->
+    <!-- 三大核心投資策略頂部導航切換列 -->
     <nav class="strategy-nav-bar" id="strategyNavBar">
         <button class="strategy-nav-btn active" id="tabBtn-macro" onclick="switchStrategy('macro')">
             <span>策略一：核心資產配置</span>
@@ -824,12 +822,9 @@
         <button class="strategy-nav-btn" id="tabBtn-bstock" onclick="switchStrategy('bstock')">
             <span>策略三：美股 bStock 配置</span>
         </button>
-        <button class="strategy-nav-btn" id="tabBtn-dca" onclick="switchStrategy('dca')">
-            <span>策略四：現貨 DCA 網格</span>
-        </button>
         <div style="border-left: 1px solid var(--border); margin: 4px 2px;"></div>
-        <button class="strategy-guide-trigger" onclick="openCapitalModal()" title="查看撮合最小面額限制與資金配置">
-            <span>資金配置規格</span>
+        <button class="strategy-guide-trigger" onclick="openCapitalModal()" title="0 U → 100,000 U+ 六階段資金規劃與撮合門檻試算">
+            <span>資金規劃試算</span>
         </button>
     </nav>
 
@@ -840,7 +835,7 @@
         <div class="strategy-banner">
             <div class="strategy-banner-title">
                 <span>策略一：核心三元動態配置 (6-Zone 狀態機)</span>
-                <span style="font-size: 11.5px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 9999px;">權重 50% · 2% 偏離再平衡</span>
+                <span style="font-size: 11.5px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 2px 8px; border-radius: 9999px;">加密倉內部 50% · 2% 偏離再平衡</span>
                 <button onclick="openCapitalModal()" style="background: rgba(255, 255, 255, 0.12); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 9999px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer;">資金規格 ➔</button>
             </div>
             <div class="strategy-banner-desc">
@@ -971,7 +966,7 @@
         <div class="strategy-banner" style="background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); border-color: #3730a3;">
             <div class="strategy-banner-title" style="color: #a5b4fc;">
                 <span>策略二：Alpha 雙幣再平衡配置 (標的 60% / PAXG 40%)</span>
-                <span style="font-size: 11.5px; background: rgba(165, 180, 252, 0.15); color: #c7d2fe; border: 1px solid rgba(165, 180, 252, 0.3); padding: 2px 8px; border-radius: 9999px;">權重 50% · 6 組獨立雙幣</span>
+                <span style="font-size: 11.5px; background: rgba(165, 180, 252, 0.15); color: #c7d2fe; border: 1px solid rgba(165, 180, 252, 0.3); padding: 2px 8px; border-radius: 9999px;">加密倉內部 50% · 6 組獨立雙幣</span>
                 <button onclick="openCapitalModal()" style="background: rgba(255, 255, 255, 0.12); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 9999px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer;">資金規格 ➔</button>
             </div>
             <div class="strategy-banner-desc">
@@ -1233,212 +1228,17 @@
         </div>
     </section>
 
-    
-    <!-- ================= 策略四：加密貨幣現貨 DCA ================= -->
-    <section class="strategy-section" id="sec-strategy-dca">
-        <div class="strategy-banner" style="background: linear-gradient(135deg, #0284c7 0%, #0f172a 100%); border-color: #0369a1;">
-            <div class="strategy-banner-title" style="color: #7dd3fc;">
-                <span>策略四：現貨 DCA 幾何加倉網格系統 (ETH/FDUSD)</span>
-                <span style="font-size: 11.5px; background: rgba(125, 211, 252, 0.15); color: #bae6fd; border: 1px solid rgba(125, 211, 252, 0.3); padding: 2px 8px; border-radius: 9999px;">1.0x 純現貨 · 0% Maker 費率</span>
-                <button onclick="openCapitalModal()" style="background: rgba(255, 255, 255, 0.12); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 9999px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer;">資金規格 ➔</button>
-            </div>
-            <div class="strategy-banner-desc">
-                針對震盪均值回歸設計的純現貨馬丁格爾（Spot DCA）網格配置。採用 <strong>現貨 ETH/FDUSD（1.0x 無強平風險 · FDUSD 掛單 0% Maker 費率 · 12 階覆蓋 -32.88% 跌幅 · 0.01 精度優化）</strong>，零槓桿無爆倉、無資金費率磨損、無需硬性止損割肉，支援資金規模等比即時試算。
-            </div>
-        </div>
-
-        <!-- ================= 現貨 DCA 量化網格專區 ================= -->
-    <div class="matrix-card" style="border-top: 4px solid #0284c7; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08); margin-bottom: 25px;">
-        <div class="matrix-title" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 17px; font-weight: 800; color: #0f172a;">現貨 DCA 網格參數試算與設定規格</span>
-                <span style="font-size: 11px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 8px; border-radius: 9999px; font-weight: 700;">1 分鐘 K 線回測校準</span>
-            </div>
-            <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
-                <span style="padding: 5px 14px; font-size: 12px; font-weight: 800; border-radius: 9999px; background: #0284c7; color: #ffffff; box-shadow: 0 2px 8px rgba(2,132,199,0.25);">
-                    現貨 ETH/FDUSD (12 階無槓桿 · -32.88% 覆蓋)
-                </span>
-            </div>
-        </div>
-
-        <!-- ======================= 模態一：現貨版本 (ETH/FDUSD 12 階 0.01 精度優化) ======================= -->
-        <div id="dcaContentSpot" style="display: block;">
-            <!-- 現貨資金等比即時換算滑桿與快捷列 -->
-            <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 18px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="font-size: 14.5px; font-weight: 800; color: #0f172a;">現貨資金等比試算器 (總投資額)</span>
-                        <span style="font-size: 11px; background: #e0f2fe; color: #0284c7; padding: 2px 8px; border-radius: 9999px; font-weight: 600;">依本金比例自動換算各階參數</span>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 6px;">
-                        <span style="font-size: 12.5px; font-weight: 700; color: #64748b;">投入本金：</span>
-                        <input type="number" id="dcaSpotCapitalInput" min="60" max="5000" step="10" value="250" oninput="onDcaSpotCapitalChange(this.value)" style="width: 85px; padding: 4px 8px; font-size: 14px; font-weight: 900; color: #0284c7; border: 1.5px solid #cbd5e1; border-radius: 8px; text-align: center; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='#0284c7'" onblur="this.style.borderColor='#cbd5e1'">
-                        <span style="font-size: 13px; font-weight: 800; color: #0f172a;">FDUSD</span>
-                    </div>
-                </div>
-
-                <!-- 滑桿主體 -->
-                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                    <span style="font-size: 11px; font-weight: 700; color: #94a3b8;">60U</span>
-                    <input type="range" id="dcaSpotCapitalSlider" min="60" max="2000" step="10" value="250" oninput="onDcaSpotCapitalChange(this.value)" style="flex: 1; accent-color: #0284c7; cursor: pointer; height: 6px;">
-                    <span style="font-size: 11px; font-weight: 700; color: #94a3b8;">2,000U</span>
-                </div>
-
-                <!-- 快速換算按鈕列 -->
-                <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">預設本金：</span>
-                    <button type="button" onclick="setDcaSpotCapital(60)" class="dca-spot-cap-btn" data-cap="60" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s;">60U (最低門檻)</button>
-                    <button type="button" onclick="setDcaSpotCapital(100)" class="dca-spot-cap-btn" data-cap="100" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s;">100U</button>
-                    <button type="button" onclick="setDcaSpotCapital(200)" class="dca-spot-cap-btn" data-cap="200" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s;">200U</button>
-                    <button type="button" onclick="setDcaSpotCapital(250)" class="dca-spot-cap-btn active" data-cap="250" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #0284c7; background: #0284c7; color: #ffffff; cursor: pointer; transition: all 0.15s; box-shadow: 0 2px 6px rgba(2,132,199,0.25);">250U (基準)</button>
-                    <button type="button" onclick="setDcaSpotCapital(300)" class="dca-spot-cap-btn" data-cap="300" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s;">300U</button>
-                    <button type="button" onclick="setDcaSpotCapital(500)" class="dca-spot-cap-btn" data-cap="500" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s;">500U</button>
-                    <button type="button" onclick="setDcaSpotCapital(1000)" class="dca-spot-cap-btn" data-cap="1000" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s;">1,000U</button>
-                </div>
-            </div>
-
-            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px;">
-                <span class="c-pill c-pill-green">1.0x 現貨無強平風險</span>
-                <span class="c-pill" style="background:#ecfdf5; color:#059669; border:1px solid #a7f3d0; border-radius:9999px; padding:3px 9px; font-size:11px; font-weight:700;">FDUSD 掛單 0% Maker 費率</span>
-                <span class="c-pill c-pill-gold" id="spotPillFunds">250 FDUSD 全額部署 (12 階覆蓋 -32.88% 跌幅)</span>
-            </div>
-
-            <!-- 現貨四大核心量化指標卡 -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px;">
-                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px;">
-                    <div style="font-size: 11px; color: #64748b; font-weight: 700; margin-bottom: 3px;">180天回測淨收益 (年化)</div>
-                    <div style="font-size: 20px; font-weight: 900; color: #0284c7;"><span id="spotCardProfit">+$59.66</span> FDUSD <span style="font-size: 12px; font-weight: 700; color: #10b981;">(+47.0% APR)</span></div>
-                    <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">基於 <span id="spotNarrativeCapital">250 FDUSD 本金</span> 與 60 秒冷卻期回測</div>
-                </div>
-                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px;">
-                    <div style="font-size: 11px; color: #64748b; font-weight: 700; margin-bottom: 3px;">止盈完成輪次 (日均週轉)</div>
-                    <div style="font-size: 20px; font-weight: 900; color: #0f172a;">208 輪 <span style="font-size: 12px; font-weight: 700; color: #0284c7;">(日均 1.1 輪)</span></div>
-                    <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">持倉均價反彈 0.67% 觸發限價止盈 (0% 手續費)</div>
-                </div>
-                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px;">
-                    <div style="font-size: 11px; color: #64748b; font-weight: 700; margin-bottom: 3px;">最大浮動回撤 (網格覆蓋深度)</div>
-                    <div style="font-size: 20px; font-weight: 900; color: #10b981;">25.73% <span style="font-size: 12px; font-weight: 700; color: #059669;">(覆蓋 -32.88%)</span></div>
-                    <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">回測最低淨值 <span id="spotCardMinEq">$209.15</span> (12 階加倉)</div>
-                </div>
-                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 14px;">
-                    <div style="font-size: 11px; color: #64748b; font-weight: 700; margin-bottom: 3px;">槓桿與強平風險</div>
-                    <div style="font-size: 20px; font-weight: 900; color: #10b981;">1.0x 現貨 <span style="font-size: 12px; font-weight: 700; color: #059669;">(無強平價)</span></div>
-                    <div style="font-size: 11px; color: #94a3b8; margin-top: 2px;">現貨持倉無合約強平與資金費率成本</div>
-                </div>
-            </div>
-
-            <!-- 現貨參數表 -->
-            <div style="margin-top: 14px;">
-                <div style="font-size: 14px; font-weight: 800; color: #0f172a; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
-                    <span>幣安 App【現貨 DCA】參數對照表</span>
-                    <span style="font-size: 11.5px; font-weight: normal; color: #64748b;">(路徑：交易 ➔ 機器人 ➔ 現貨 DCA)</span>
-                </div>
-                <div class="matrix-table-wrap">
-                    <table class="matrix-table" style="font-size: 12.5px;">
-                        <thead>
-                            <tr style="background: #1e293b;">
-                                <th style="width: 26%;">設定欄位</th>
-                                <th style="width: 20%;">整數建議值 (<span class="spot-table-cap-title">250U</span>)</th>
-                                <th style="width: 20%;">精確計算值 (<span class="spot-table-cap-title">250U</span>)</th>
-                                <th style="width: 34%;">參數功能說明</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr style="background: #f8fafc;">
-                                <td colspan="4" style="font-weight: 800; color: #0284c7; padding: 6px 10px; font-size: 11.5px;">【基本設定與價格】</td>
-                            </tr>
-                            <tr>
-                                <td><strong>交易對 / 方向</strong></td>
-                                <td><strong style="color: #0284c7;">ETH/FDUSD (買入)</strong></td>
-                                <td><strong style="color: #0284c7;">ETH/FDUSD (買入)</strong></td>
-                                <td>適用幣安 FDUSD 現貨掛單 0% Maker 費率（ETH/FDUSD 盤口流動性極深，1.0x 現貨無強平風險）</td>
-                            </tr>
-                            <tr>
-                                <td><strong>價格下跌步驟</strong></td>
-                                <td><strong style="color: #059669;">0.39%</strong></td>
-                                <td><strong style="color: #059669;">0.39%</strong></td>
-                                <td>第 1 階加倉單與首單之初始價格間距 (0.01% 精度優化)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>止盈比例</strong></td>
-                                <td><strong style="color: #0284c7;">0.67%</strong> <span style="font-size: 11px; color: #64748b;">(固定)</span></td>
-                                <td><strong style="color: #0284c7;">0.67%</strong> <span style="font-size: 11px; color: #64748b;">(固定)</span></td>
-                                <td>持倉均價反彈 0.67% 觸發限價賣出止盈 (0% Maker 手續費)</td>
-                            </tr>
-                            <tr style="background: #f8fafc;">
-                                <td colspan="4" style="font-weight: 800; color: #0284c7; padding: 6px 10px; font-size: 11.5px;">【投資額配置】</td>
-                            </tr>
-                            <tr>
-                                <td><strong>首單金額</strong></td>
-                                <td><strong style="color: #d97706;" id="spotTblBaseInt">10.00 FDUSD</strong></td>
-                                <td><strong style="color: #d97706;" id="spotTblBaseExact">15.88 FDUSD</strong></td>
-                                <td>每輪起始市價建倉金額 (整數版 4.0% / 0.01 精確版 6.35%)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>DCA 訂單金額</strong></td>
-                                <td><strong style="color: #d97706;" id="spotTblDcaInt">20.00 FDUSD</strong></td>
-                                <td><strong style="color: #d97706;" id="spotTblDcaExact">19.51 FDUSD</strong></td>
-                                <td>單階限價加倉金額 (共 12 階等額加倉)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>DCA 訂單數量上限</strong></td>
-                                <td><strong>12</strong></td>
-                                <td><strong>12</strong></td>
-                                <td>最大加倉次數 (1 首單 + 12 加倉單)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>總投資額 (自動計算)</strong></td>
-                                <td><strong style="color: #0f172a;" id="spotTblTotalInt">250.00 FDUSD</strong></td>
-                                <td><strong style="color: #0f172a;" id="spotTblTotalExact">250.00 FDUSD</strong></td>
-                                <td><span id="spotTblFormula">整數 10 + (20 &times; 12) = 250U ｜ 精確 15.88 + (19.51 &times; 12) = 250.00 FDUSD</span></td>
-                            </tr>
-                            <tr style="background: #f8fafc;">
-                                <td colspan="4" style="font-weight: 800; color: #0284c7; padding: 6px 10px; font-size: 11.5px;">【進階參數】</td>
-                            </tr>
-                            <tr>
-                                <td><strong>價格偏差乘數</strong></td>
-                                <td><strong style="color: #059669;">1.32</strong></td>
-                                <td><strong style="color: #059669;">1.32</strong></td>
-                                <td>各階加倉間距按 1.32 倍幾何遞增，總覆蓋跌幅 <strong>-32.88%</strong></td>
-                            </tr>
-                            <tr>
-                                <td><strong>DCA 訂單金額乘數</strong></td>
-                                <td><strong>1.00</strong></td>
-                                <td><strong>1.00</strong></td>
-                                <td>每階固定加倉 <span id="spotTblDcaNote">20.00</span> FDUSD，維持線性部位權重</td>
-                            </tr>
-                            <tr>
-                                <td><strong>回合冷卻時間</strong></td>
-                                <td><strong>60 秒</strong></td>
-                                <td><strong>60 秒</strong></td>
-                                <td>止盈平倉後間隔 60 秒啟動下一輪首單</td>
-                            </tr>
-                            <tr>
-                                <td><strong>觸發價格 / 價格範圍 / 止損</strong></td>
-                                <td><span style="color: #64748b;">留空 (不勾選)</span></td>
-                                <td><span style="color: #64748b;">留空 (不勾選)</span></td>
-                                <td>現貨無強平機制，不設硬性止損平倉</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-    </div>
-    </section>
-
 </div>
 
-<!-- ================= 資金配置規格與分步啟動彈窗 Modal ================= -->
+<!-- ================= 資金配置規格與 0~100k 分階啟動試算彈窗 Modal ================= -->
 <div id="capitalGuideModal" class="capital-modal-overlay" onclick="closeCapitalModal(event)">
     <div class="capital-modal-content" onclick="event.stopPropagation()">
         <!-- Modal 頂部標題列 -->
         <div class="capital-modal-header">
             <div style="display: flex; align-items: center; gap: 12px;">
                 <div>
-                    <div style="font-size: 17px; font-weight: 800; color: #ffffff; letter-spacing: 0.3px;">全策略資金配置規格與撮合門檻說明</div>
-                    <div style="font-size: 11.5px; color: #94a3b8; margin-top: 2px;">幣安最小名義價值 (Min Notional) 約束 × 2% 再平衡公式推導</div>
+                    <div style="font-size: 17px; font-weight: 800; color: #ffffff; letter-spacing: 0.3px;">全週期資金規劃試算與撮合門檻規格</div>
+                    <div style="font-size: 11.5px; color: #94a3b8; margin-top: 2px;">0 U → 100,000 U+ 六階段依序解鎖試算 × 最小委託面額與薄盤封頂架構</div>
                 </div>
             </div>
             <button class="capital-modal-close" onclick="closeCapitalModal()">&times;</button>
@@ -1446,199 +1246,247 @@
 
         <!-- Modal 內容滾動區 -->
         <div class="capital-modal-body">
-            <!-- 快速導言卡片 -->
-            <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; font-size: 13px; color: #334155; line-height: 1.6;">
-                <strong>最小委託面額約束：</strong>幣安智能持倉（Rebalance Bot）規定現貨單筆下單金額不得低於 <strong>5 USDT</strong>（部分交易對與 bStock 建議預留 10 USDT）。若單台機器人本金過低，當價格偏離達 <strong>2%</strong>（策略一/二）或 <strong>1%</strong>（策略三 7 幣單組）觸發調倉時，計算出的買賣金額若小於 5 USDT 將被系統略過。
+            <!-- 互動式漸進資金 Slide Bar 卡片 -->
+            <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px 18px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
+                    <div>
+                        <div style="font-size: 15px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                            <span>全週期資金配置試算器 (0 U &rarr; 100,000 U+)</span>
+                            <span style="font-size: 11px; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 2px 8px; border-radius: 9999px; font-weight: 700;">舊倉直接「追加投資」免重開</span>
+                        </div>
+                        <div style="font-size: 12px; color: #64748b; margin-top: 2px;">拖動滑桿或輸入總本金，即時算出所屬階段、應開啟台數、每倉配置金額與離所風控分流。</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 6px; background: #f8fafc; padding: 6px 10px; border-radius: 10px; border: 1px solid #e2e8f0;">
+                        <span style="font-size: 12px; font-weight: 700; color: #475569;">總投入資金：</span>
+                        <input type="number" id="capPlanInput" min="0" max="1000000" step="100" value="10000" oninput="onCapInputChange(this.value)" style="width: 110px; padding: 4px 8px; font-size: 15px; font-weight: 900; color: #0284c7; border: 1.5px solid #cbd5e1; border-radius: 8px; text-align: right; outline: none; background: #ffffff;" onfocus="this.style.borderColor='#0284c7'" onblur="this.style.borderColor='#cbd5e1'">
+                        <span style="font-size: 13px; font-weight: 800; color: #0f172a;">USDT</span>
+                    </div>
+                </div>
+
+                <!-- 聰明非線性分段滑桿 -->
+                <div style="margin-bottom: 12px;">
+                    <input type="range" id="capPlanSlider" min="0" max="100" step="1" value="61" oninput="onCapSliderChange(this.value)" style="width: 100%; accent-color: #0284c7; cursor: pointer; height: 7px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: #94a3b8; margin-top: 4px; padding: 0 2px;">
+                        <span>0U</span>
+                        <span>500U</span>
+                        <span>1.5k</span>
+                        <span>4k</span>
+                        <span>6.5k</span>
+                        <span>15k</span>
+                        <span>30k</span>
+                        <span>100k+</span>
+                    </div>
+                </div>
+
+                <!-- 快捷檔位按鈕 -->
+                <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 12px;">
+                    <span style="font-size: 11px; font-weight: 700; color: #64748b; margin-right: 4px;">快速切換檔位：</span>
+                    <button type="button" class="cap-preset-btn" data-cap="300" onclick="setCapPlanPreset(300)" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s;">300U</button>
+                    <button type="button" class="cap-preset-btn" data-cap="1000" onclick="setCapPlanPreset(1000)" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s;">1,000U</button>
+                    <button type="button" class="cap-preset-btn" data-cap="3000" onclick="setCapPlanPreset(3000)" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s;">3,000U</button>
+                    <button type="button" class="cap-preset-btn" data-cap="5000" onclick="setCapPlanPreset(5000)" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s;">5,000U</button>
+                    <button type="button" class="cap-preset-btn active" data-cap="10000" onclick="setCapPlanPreset(10000)" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #0284c7; background: #0284c7; color: #ffffff; cursor: pointer; transition: all 0.15s; box-shadow: 0 2px 6px rgba(2,132,199,0.25);">10,000U (標準)</button>
+                    <button type="button" class="cap-preset-btn" data-cap="30000" onclick="setCapPlanPreset(30000)" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s;">30,000U</button>
+                    <button type="button" class="cap-preset-btn" data-cap="100000" onclick="setCapPlanPreset(100000)" style="padding: 4px 10px; font-size: 11.5px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #ffffff; color: #475569; cursor: pointer; transition: all 0.15s;">100,000U (大戶)</button>
+                </div>
+
+                <!-- 即時階段狀態橫幅 -->
+                <div id="capStageBanner" style="background: #f0f9ff; border: 1px solid #bae6fd; border-left: 4px solid #0284c7; border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12.5px;">
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <strong id="capStageTitle" style="color: #0369a1;">Step 4 · Alpha 艦隊依序擴張期</strong>
+                        <span id="capBotCountBadge" style="background: #0284c7; color: #ffffff; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 9999px;">開啟 10 台機器人</span>
+                        <span id="capExchangeShare" style="background: #ffffff; color: #334155; border: 1px solid #cbd5e1; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9999px;">幣安自動化倉位：9,000 U (90.0%)</span>
+                    </div>
+                    <div id="capNextHint" style="font-size: 11.5px; color: #0369a1; font-weight: 700;">
+                        下一里程碑：15,000U 起免增台數直接追加投資，全組進入黃金比例複利
+                    </div>
+                </div>
             </div>
 
-            <!-- 四大核心資金指標微看板 (4 Bento Cards) -->
+            <!-- 即時四大資金桶 Bento Cards -->
             <div class="market-metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
                 <div class="metric-card" style="border-left: 4px solid #0284c7; background: #ffffff;">
                     <div class="metric-label" style="display: flex; justify-content: space-between; align-items: center;">
-                        <span>小資起步配置 (3~4 台)</span>
-                        <span style="font-size: 10px; background: #e0f2fe; color: #0284c7; padding: 1px 6px; border-radius: 4px; font-weight: 700;">40/30/15/15</span>
+                        <span>策略一 · 加密核心三元</span>
+                        <span id="capCardCorePct" style="font-size: 10.5px; background: #e0f2fe; color: #0284c7; padding: 1px 6px; border-radius: 4px; font-weight: 800;">40.0%</span>
                     </div>
-                    <div class="metric-val" style="color: #0284c7; font-size: 21px;">1,500 USDT</div>
-                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
-                        核心 600U + bStock 單組7幣 450U + 現貨 DCA 250U + 預備金 200U。
+                    <div class="metric-val" id="capCardCoreAmt" style="color: #0284c7; font-size: 21px;">4,000 U</div>
+                    <div id="capCardCoreSub" style="font-size: 11px; color: #64748b; margin-top: 2px;">
+                        BTC 1,600U / ETH 1,600U / NEAR 800U (2%)
                     </div>
                 </div>
 
                 <div class="metric-card" style="border-left: 4px solid #10b981; background: #f0fdf4;">
                     <div class="metric-label" style="display: flex; justify-content: space-between; align-items: center;">
-                        <span>標準實戰配置 (推薦 · 6 台)</span>
-                        <span style="font-size: 10px; background: #dcfce7; color: #059669; padding: 1px 6px; border-radius: 4px; font-weight: 700;">攻守均衡</span>
+                        <span>策略三 · 美股 7 巨頭</span>
+                        <span id="capCardUsPct" style="font-size: 10.5px; background: #dcfce7; color: #059669; padding: 1px 6px; border-radius: 4px; font-weight: 800;">30.0%</span>
                     </div>
-                    <div class="metric-val" style="color: #059669; font-size: 21px;">3,000 USDT</div>
-                    <div style="font-size: 11px; color: #166534; margin-top: 2px;">
-                        核心 3倉 1,200U + bStock 單組7幣 900U + 現貨 DCA/Alpha 500U + 預備金 400U。
+                    <div class="metric-val" id="capCardUsAmt" style="color: #059669; font-size: 21px;">3,000 U</div>
+                    <div id="capCardUsSub" style="font-size: 11px; color: #166534; margin-top: 2px;">
+                        單組 7 幣 1% 閾值全腿零跳單
                     </div>
                 </div>
 
                 <div class="metric-card" style="border-left: 4px solid #8b5cf6; background: #ffffff;">
                     <div class="metric-label" style="display: flex; justify-content: space-between; align-items: center;">
-                        <span>進階充裕配置 (7 台)</span>
-                        <span style="font-size: 10px; background: #ede9fe; color: #7c3aed; padding: 1px 6px; border-radius: 4px; font-weight: 700;">單倉飽滿</span>
+                        <span>策略二 · Alpha 雙幣艦隊</span>
+                        <span id="capCardAlphaPct" style="font-size: 10.5px; background: #ede9fe; color: #7c3aed; padding: 1px 6px; border-radius: 4px; font-weight: 800;">20.0%</span>
                     </div>
-                    <div class="metric-val" style="color: #7c3aed; font-size: 21px;">5,000 USDT</div>
-                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
-                        核心 3倉 2,000U + bStock 單組7幣 1,500U + 現貨 DCA/Alpha 750U + 預備金 750U。
+                    <div class="metric-val" id="capCardAlphaAmt" style="color: #7c3aed; font-size: 21px;">2,000 U</div>
+                    <div id="capCardAlphaSub" style="font-size: 11px; color: #64748b; margin-top: 2px;">
+                        已解鎖 6 / 6 台 (60% 幣 + 40% PAXG, 2%)
                     </div>
                 </div>
 
                 <div class="metric-card" style="border-left: 4px solid #f59e0b; background: #ffffff;">
                     <div class="metric-label" style="display: flex; justify-content: space-between; align-items: center;">
-                        <span>全系統 11 組純現貨滿配</span>
-                        <span style="font-size: 10px; background: #fef3c7; color: #b45309; padding: 1px 6px; border-radius: 4px; font-weight: 700;">100% 現貨</span>
+                        <span>預備金與生息防禦</span>
+                        <span id="capCardResPct" style="font-size: 10.5px; background: #fef3c7; color: #b45309; padding: 1px 6px; border-radius: 4px; font-weight: 800;">10.0%</span>
                     </div>
-                    <div class="metric-val" style="color: #d97706; font-size: 21px;">5,850 USDT</div>
-                    <div style="font-size: 11px; color: #64748b; margin-top: 2px;">
-                        核心 2,000U + Alpha 6倉 2,100U + bStock 單組7幣 1,500U + 現貨 DCA 250U。
+                    <div class="metric-val" id="capCardResAmt" style="color: #d97706; font-size: 21px;">1,000 U</div>
+                    <div id="capCardResSub" style="font-size: 11px; color: #64748b; margin-top: 2px;">
+                        USDC 活存預備金 (抵禦插針＋待解鎖儲備)
                     </div>
                 </div>
             </div>
 
-            <!-- 一、底層限制與數學推導卡片 -->
+            <!-- 一、即時逐倉配置明細表 (動態依滑桿計算) -->
             <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-                <div style="font-weight: 800; font-size: 14.5px; color: #0f172a; margin-bottom: 10px;">
-                    <span>偏離調倉與最小本金推導公式 (策略一/二 2% vs 策略三單組7幣 1%)</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+                    <div style="font-weight: 800; font-size: 14.5px; color: #0f172a;">
+                        <span>目前資金逐台部署明細表（依序解鎖 · 加起來必等於總投入金額）</span>
+                    </div>
+                    <span style="font-size: 11px; color: #64748b; font-weight: 600;">含 5 USDT 最小委託門檻即時驗算</span>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; font-size: 13px; line-height: 1.6; color: #334155;">
-                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
-                        <strong style="color: #0f172a; display: block; margin-bottom: 3px;">1. 交易所最小委託面額 (Min Notional)</strong>
-                        幣安現貨單筆委託下限為 <strong>5 USDT</strong>；若單台機器人本金僅 100 USDT，2% 偏離時調倉金額僅 2 USDT（低於 5 USDT），系統將跳過該次再平衡。
-                    </div>
-                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
-                        <strong style="color: #0f172a; display: block; margin-bottom: 3px;">2. 單倉最低本金計算</strong>
-                        <code>單次調倉金額 = 單倉本金 &times; 2% &ge; 5 USDT</code><br>
-                        &rarr; 2% 閾值最低本金 = <code>5 &divide; 0.02 = 250 USDT</code>（建議 <strong>&ge; 350 USDT</strong>；若單倉僅 200~250U 可改設 <strong>3%</strong> 閾值）；策略三 7 幣單組採 <strong>1%</strong> 閾值建議 <strong>&ge; 1,500 USDT</strong>，2,500~3,000U 各配對腿零跳單。
-                    </div>
+                <div class="matrix-table-wrap">
+                    <table class="matrix-table" style="font-size: 12.5px;">
+                        <thead>
+                            <tr style="background: #1e293b;">
+                                <th>解鎖順序</th>
+                                <th>模組與標的組合</th>
+                                <th>部署通路</th>
+                                <th>配置金額 (USDT)</th>
+                                <th>佔比</th>
+                                <th>觸發條件 / 預估單次調倉額</th>
+                            </tr>
+                        </thead>
+                        <tbody id="capBreakdownBody">
+                            <!-- 由 JavaScript renderCapPlan() 動態生成 -->
+                        </tbody>
+                    </table>
                 </div>
             </div>
 
-            <!-- 二、散戶實戰 40 / 30 / 15 / 15 黃金資金分配表 -->
+            <!-- 二、全週期 0 U → 100,000 U+ 六階段依序解鎖總藍圖 -->
             <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
                 <div style="font-weight: 800; font-size: 14.5px; color: #0f172a; margin-bottom: 6px;">
-                    <span>散戶實戰「40 / 30 / 15 / 15」純現貨分級配置表（精簡機器人台數、避免資金碎片化）</span>
+                    <span>全週期六階段「依序解鎖」總藍圖 (0 U &rarr; 100,000 U+)</span>
                 </div>
                 <div style="font-size: 12px; color: #475569; margin-bottom: 10px;">
-                    實戰原則：全系統皆採用無槓桿現貨（無爆倉與資金費率風險）；單倉金額寧可飽滿也不要開過多小倉，策略二（6 大 Alpha）可依資金規模精選 1~2 組開啟，並保留約 15% 穩定幣活存作為大跌加倉子彈。
+                    設計鐵律：已開啟的機器人在升級階段時<strong>無須關閉重開</strong>，直接點「追加投資」補額度即可；嚴禁低於最低安全門檻強行拆分多幣。
                 </div>
                 <div class="matrix-table-wrap">
-                    <table class="matrix-table" style="font-size: 12.5px;">
+                    <table class="matrix-table" style="font-size: 12px;">
                         <thead>
                             <tr style="background: #1e293b;">
-                                <th>總本金檔位</th>
-                                <th>策略一：核心三元 (40%)</th>
-                                <th>策略三：美股七巨頭 (30%)</th>
-                                <th>策略二+四：Alpha / 現貨 DCA (~15%)</th>
-                                <th>穩定幣機動預備金 (~15%)</th>
+                                <th>階段</th>
+                                <th>總本金區間</th>
+                                <th>依序解鎖動作</th>
+                                <th>目標配置配比</th>
                                 <th>開啟台數</th>
+                                <th>核心風控重點</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>小資版 (1,500 U)</strong></td>
-                                <td><strong>600 U (1~2 倉)</strong><br>BTC 倉 400U (2%)、NEAR 倉 200U (3%)</td>
-                                <td><strong>450 U (1 倉)</strong><br>單組 7 幣 450U (2% 起步)</td>
-                                <td><strong>250 U (1 倉)</strong><br>ETH/FDUSD 現貨 DCA (250U)</td>
-                                <td><strong>200 U</strong><br>FDUSD / USDC 機動備用金 200U</td>
-                                <td><strong style="color: #0284c7;">3~4 台</strong></td>
-                            </tr>
-                            <tr style="background: #f0fdf4;">
-                                <td><strong style="color: #059669;">標準版 (3,000 U) ⭐</strong></td>
-                                <td><strong>1,200 U (3 倉)</strong><br>BTC 500U、ETH 400U、NEAR 300U (皆 2%)</td>
-                                <td><strong>900 U (1 倉)</strong><br>單組 7 幣 900U (1~2%)</td>
-                                <td><strong>500 U (2 倉)</strong><br>ETH/FDUSD 現貨 DCA (250U) + 精選 Alpha 1倉 (250U)</td>
-                                <td><strong>400 U</strong><br>FDUSD / USDC 機動定投池 400U</td>
-                                <td><strong style="color: #059669;">6 台</strong></td>
+                                <td><strong>Step 0</strong></td>
+                                <td><strong>0 ~ 500 U</strong></td>
+                                <td>不開機器人，先累積現貨 BTC / USDC</td>
+                                <td>100% 預備活存</td>
+                                <td>0 台</td>
+                                <td>杜絕 &lt; 500U 開三幣卡 5U 下單門檻跳單</td>
                             </tr>
                             <tr>
-                                <td><strong>進階版 (5,000 U)</strong></td>
-                                <td><strong>2,000 U (3 倉)</strong><br>BTC 800U、ETH 800U、NEAR 400U (皆 2%)</td>
-                                <td><strong>1,500 U (1 倉)</strong><br>單組 7 幣 1,500U (按比例 1%)</td>
-                                <td><strong>750 U (3 倉)</strong><br>ETH/FDUSD 現貨 DCA (250U) + 精選 Alpha 2倉 (各 250U)</td>
-                                <td><strong>750 U</strong><br>FDUSD / USDC 機動定投池 750U</td>
-                                <td><strong style="color: #7c3aed;">7 台</strong></td>
+                                <td><strong>Step 1</strong></td>
+                                <td><strong>500 ~ 1,500 U</strong></td>
+                                <td>解鎖<strong>策略一 BTC 三幣倉</strong> (BTC+QQQB+PAXG)</td>
+                                <td>核心 ~85% / 預備 ~15%</td>
+                                <td>1 台</td>
+                                <td>單倉一次納齊加密＋美股＋黃金；&lt;700U 用 3%，滿 700U 切 2%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Step 2</strong></td>
+                                <td><strong>1,500 ~ 4,000 U</strong></td>
+                                <td>依序補齊<strong>策略一 ETH 倉、NEAR 倉</strong></td>
+                                <td>核心 ~83% / 預備 ~17%</td>
+                                <td>2~3 台</td>
+                                <td>湊齊 2:2:1 三核，每台 &ge; 500U 穩跑 2% 閾值</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Step 3</strong></td>
+                                <td><strong>4,000 ~ 6,500 U</strong></td>
+                                <td>解鎖<strong>策略三 · 美股 7 巨頭單組 (1%)</strong></td>
+                                <td>核心 50% / 美股 30% / 預備 20%</td>
+                                <td>4 台</td>
+                                <td>等美股專款達 <strong>&ge; 1,500U</strong> 再開齊 7 幣，杜絕小資金硬塞跳單</td>
+                            </tr>
+                            <tr style="background: #f0f9ff;">
+                                <td><strong style="color: #0284c7;">Step 4 ⭐</strong></td>
+                                <td><strong>6,500 ~ 15,000 U</strong></td>
+                                <td>依「深度／體質」逐一解鎖 6 檔 Alpha 雙幣</td>
+                                <td><strong>40 / 30 / 20 / 10</strong></td>
+                                <td>5~10 台</td>
+                                <td>解鎖順序：<code>ZEC → UNI → LINK → RAY → HYPE → ENA</code>，滿 1 萬 U 全開</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Step 5</strong></td>
+                                <td><strong>15,000 ~ 30,000 U</strong></td>
+                                <td>不增台數，10 台全部直接追加投資</td>
+                                <td>40 / 30 / 20 / 10</td>
+                                <td>10 台</td>
+                                <td>單次調倉跨過極順區間；2 萬 U 起預備金可切 30% BNB 理財吃空投</td>
+                            </tr>
+                            <tr style="background: #fffbeb;">
+                                <td><strong style="color: #b45309;">Step 6 🏛️</strong></td>
+                                <td><strong>30,000 ~ 100,000 U+</strong></td>
+                                <td>啟動薄盤封頂＋冷錢包＋海外正規券商分流</td>
+                                <td>40 / 30 / 15 / 15</td>
+                                <td>10 台 + 離所</td>
+                                <td><code>RAY &le; 2k</code>、<code>ENA &le; 1.5k</code>；幣安核心封頂 2 萬、美股封頂 1.5 萬，超出離所</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <!-- 三、全策略模組資金需求詳細對照表 (11 組純現貨滿配基準) -->
+            <!-- 三、底層限制、數學公式與帳戶管理要點 -->
             <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
                 <div style="font-weight: 800; font-size: 14.5px; color: #0f172a; margin-bottom: 10px;">
-                    <span>四大純現貨策略模組滿配規格對照表 (11 組全開基準)</span>
+                    <span>最小委託面額推導公式與執行要點（三大純現貨體系）</span>
                 </div>
-                <div class="matrix-table-wrap">
-                    <table class="matrix-table" style="font-size: 12.5px;">
-                        <thead>
-                            <tr style="background: #1e293b;">
-                                <th>策略模組</th>
-                                <th>子組合數量與結構</th>
-                                <th>最低臨界門檻</th>
-                                <th>標準建議配置</th>
-                                <th>資金分配明細</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>策略一：核心資產配置</strong></td>
-                                <td>3 組三幣組合 (BTC / ETH / NEAR)</td>
-                                <td><strong style="color: #dc2626;">700 USDT</strong></td>
-                                <td><strong style="color: #059669; font-size: 13.5px;">2,000 USDT</strong></td>
-                                <td>標準配置：BTC 800U、ETH 800U、NEAR 400U (對應 2:2:1 權重)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>策略二：Alpha 雙幣配置</strong></td>
-                                <td>6 組雙幣 60/40 組合 (UNI/HYPE/ENA/ZEC/RAY/LINK)</td>
-                                <td><strong style="color: #dc2626;">1,500 USDT</strong></td>
-                                <td><strong style="color: #059669; font-size: 13.5px;">2,100 USDT</strong></td>
-                                <td>標準配置：6 組各 350U (單次 2% 調倉金額約 7.0 USDT；小資可精選 1~2 組)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>策略三：美股 bStock 配置</strong></td>
-                                <td>1 組全互通 7 巨頭單組 (1% 閾值)</td>
-                                <td><strong style="color: #dc2626;">1,000 USDT</strong></td>
-                                <td><strong style="color: #059669; font-size: 13.5px;">1,500 USDT</strong></td>
-                                <td>標準配置：單組 1,500U (NVDAB/SPCXB/MSFTB/GOOGLB/AAPLB/AMZNB 各 15% + ANTB 10%，按比例 1%；建議 &ge; 2,500U 全腿飽滿)</td>
-                            </tr>
-                            <tr>
-                                <td><strong>策略四：現貨 DCA 網格</strong></td>
-                                <td>1 組無槓桿現貨 DCA (ETH/FDUSD)</td>
-                                <td><strong style="color: #dc2626;">60 FDUSD</strong></td>
-                                <td><strong style="color: #059669; font-size: 13.5px;">250 FDUSD</strong></td>
-                                <td>標準配置：現貨 250 FDUSD 全額部署 (12 階覆蓋 -32.88% 跌幅，0% Maker 手續費)</td>
-                            </tr>
-                            <tr style="background: #f8fafc; font-weight: 800;">
-                                <td colspan="2" style="font-size: 13px; color: #0f172a; text-align: right; padding-right: 18px;">
-                                    <strong>全系統純現貨滿配合計 (11 組配置)</strong>
-                                </td>
-                                <td><strong style="color: #dc2626; font-size: 14px;">~3,260 USDT</strong></td>
-                                <td><strong style="color: #059669; font-size: 14.5px;">5,850 USDT</strong></td>
-                                <td style="font-size: 11.5px; color: #475569;">散戶建議優先採用上方「40/30/15/15」分級表部署</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- 三、帳戶管理注意事項 -->
-            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px;">
-                <div style="font-weight: 800; font-size: 14.5px; color: #0f172a; margin-bottom: 8px;">
-                    <span>執行與帳戶管理要點</span>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; font-size: 12.5px; line-height: 1.65; color: #334155; margin-bottom: 12px;">
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
+                        <strong style="color: #0f172a; display: block; margin-bottom: 3px;">1. 交易所最小委託面額 (5 USDT 約束)</strong>
+                        幣安現貨每腿買賣下限為 <strong>5 USDT</strong>（部分對建議 10U）：<br>
+                        &bull; <code>2%</code> 雙幣/三幣：理論下限 <code>250U</code>，安全建議 <strong>&ge; 330~500U</strong>（Alpha / 核心）；<br>
+                        &bull; 策略三 7 幣單組 (<code>1%</code>)：門檻 <strong>&ge; 1,500U</strong>，達 <strong>2,500~3,000U</strong> 各腿全無跳單。
+                    </div>
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
+                        <strong style="color: #0f172a; display: block; margin-bottom: 3px;">2. 薄盤封頂與大資金離所分流 (&gt; 30,000U)</strong>
+                        &bull; Alpha 薄盤防滑點封頂：<strong><code>RAY &le; 2,000U</code></strong>、<strong><code>ENA &le; 1,500U</code></strong>；<br>
+                        &bull; 幣安總交易倉位隨本金拉高同步收斂至 <strong>~50%</strong> 內，超額核心轉入冷錢包、超額美股轉海外券商買原生股領股息。
+                    </div>
                 </div>
                 <div style="font-size: 12.5px; line-height: 1.7; color: #334155;">
                     <ol style="margin: 0; padding-left: 18px;">
-                        <li style="margin-bottom: 4px;">
-                            <strong>手續費折抵</strong>：建議於現貨帳戶保留少量 BNB 並開啟 25% 手續費折抵，降低 2% 再平衡摩擦成本。
+                        <li style="margin-bottom: 3px;">
+                            <strong>手續費折抵</strong>：於現貨帳戶保留少量 BNB 並開啟 25% 手續費折抵，可顯著壓低 1%～2% 高頻再平衡摩擦成本。
                         </li>
-                        <li style="margin-bottom: 4px;">
-                            <strong>純現貨零槓桿隔離</strong>：四大策略全數運行於現貨帳戶（1.0x 無強平價、零資金費率）；智能持倉以 USDT 計價，現貨 DCA 則獨立以 FDUSD 計價享 0% Maker 掛單費率，資金互不干擾。
+                        <li style="margin-bottom: 3px;">
+                            <strong>純現貨零槓桿隔離</strong>：三大策略全數運行於現貨帳戶（1.0x 無強平價、零資金費率），統一以 USDT / USDC 體系結算。
                         </li>
                         <li>
-                            <strong>追加資金</strong>：後續欲擴大部位時，可直接於機器人詳情頁點選「追加投資」，系統將按當前目標比例自動分配買入，無須關閉重開。
+                            <strong>無痛升級追加</strong>：資金增加跨過新階段門檻時，對既有機器人直接執行「追加投資」即可自動按目標比例配平，無須平倉重開。
                         </li>
                     </ol>
                 </div>
@@ -1656,6 +1504,8 @@
         if (modal) {
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
+            const curInput = document.getElementById('capPlanInput');
+            renderCapPlan(curInput ? curInput.value : 10000);
         }
     }
 
@@ -1675,9 +1525,9 @@
         if (e.key === 'Escape') closeCapitalModal();
     });
 
-    // --- 四大投資策略頂部導航 Tab 切換系統 ---
+    // --- 三大投資策略頂部導航 Tab 切換系統 ---
     function switchStrategy(tabKey) {
-        const validTabs = ['macro', 'alpha', 'bstock', 'dca'];
+        const validTabs = ['macro', 'alpha', 'bstock'];
         if (!validTabs.includes(tabKey)) tabKey = 'macro';
 
         // Update nav buttons
@@ -1745,29 +1595,313 @@
         }
     }
 
-    // --- 現貨 DCA 資金等比即時動態換算引擎 ---
-    function setDcaSpotCapital(amount) {
-        amount = Math.round(Number(amount));
-        const slider = document.getElementById('dcaSpotCapitalSlider');
-        const input = document.getElementById('dcaSpotCapitalInput');
-        if (slider) slider.value = amount;
-        if (input) input.value = amount;
-        onDcaSpotCapitalChange(amount);
+    // --- 全週期 0 U → 100,000 U+ 漸進資金試算引擎 ---
+    const CAP_SLIDER_KNOTS = [
+        [0, 0], [10, 500], [25, 1500], [40, 4000],
+        [55, 6500], [70, 15000], [85, 30000], [100, 100000]
+    ];
+
+    const ALPHA_UNLOCK_ORDER = [
+        { sym: 'ZEC',  name: 'Alpha · ZEC + PAXG',  note: '60/40 隱私價值儲存（深盤 0.4bps）' },
+        { sym: 'UNI',  name: 'Alpha · UNI + PAXG',  note: '60/40 以太坊 DEX（深盤 2.1bps）' },
+        { sym: 'LINK', name: 'Alpha · LINK + PAXG', note: '60/40 預言機與 CCIP 跨鏈（1.1bps）' },
+        { sym: 'RAY',  name: 'Alpha · RAY + PAXG',  note: '60/40 SOL 生態 DEX（薄盤封頂 ≤ 2,000U）' },
+        { sym: 'HYPE', name: 'Alpha · HYPE + PAXG', note: '60/40 PerpDEX 龍頭（留意後續解鎖）' },
+        { sym: 'ENA',  name: 'Alpha · ENA + PAXG',  note: '60/40 基差協議（高點差封頂 ≤ 1,500U）' }
+    ];
+
+    function fmtU(n) {
+        return Math.round(n).toLocaleString('en-US') + ' U';
     }
 
-    function onDcaSpotCapitalChange(val) {
+    function fmtPct(part, total) {
+        if (!total || total <= 0) return '0.0%';
+        return ((part / total) * 100).toFixed(1) + '%';
+    }
+
+    function sliderPosToCap(pos) {
+        const p = Math.min(100, Math.max(0, Number(pos) || 0));
+        for (let i = 0; i < CAP_SLIDER_KNOTS.length - 1; i++) {
+            const [p0, v0] = CAP_SLIDER_KNOTS[i];
+            const [p1, v1] = CAP_SLIDER_KNOTS[i + 1];
+            if (p <= p1) {
+                const raw = v0 + ((p - p0) / (p1 - p0)) * (v1 - v0);
+                if (raw < 500) return Math.round(raw / 50) * 50;
+                if (raw < 4000) return Math.round(raw / 100) * 100;
+                if (raw < 15000) return Math.round(raw / 250) * 250;
+                if (raw < 30000) return Math.round(raw / 500) * 500;
+                return Math.round(raw / 1000) * 1000;
+            }
+        }
+        return 100000;
+    }
+
+    function capToSliderPos(cap) {
+        const c = Math.max(0, Number(cap) || 0);
+        if (c >= 100000) return 100;
+        for (let i = 0; i < CAP_SLIDER_KNOTS.length - 1; i++) {
+            const [p0, v0] = CAP_SLIDER_KNOTS[i];
+            const [p1, v1] = CAP_SLIDER_KNOTS[i + 1];
+            if (c <= v1) {
+                return Math.round(p0 + ((c - v0) / (v1 - v0)) * (p1 - p0));
+            }
+        }
+        return 100;
+    }
+
+    function splitEqualInt(total, count) {
+        const base = Math.floor(total / count);
+        const rem = total - base * count;
+        const arr = [];
+        for (let i = 0; i < count; i++) arr.push(base + (i < rem ? 1 : 0));
+        return arr;
+    }
+
+    function computeProgressiveAllocation(rawCap) {
+        const cap = Math.max(0, Math.min(1000000, Math.round(Number(rawCap) || 0)));
+        let stepTitle = '';
+        let nextHint = '';
+        let botCount = 0;
+
+        let coreTotal = 0, coreBinance = 0, coreCold = 0;
+        let btcAmt = 0, ethAmt = 0, nearAmt = 0;
+        let usTotal = 0, usBinance = 0, usBroker = 0;
+        let alphaPool = 0, alphaCount = 0;
+        let alphaAlloc = {};
+        let reserveTotal = 0, bnbEarn = 0, usdcCash = 0;
+
+        if (cap < 500) {
+            stepTitle = 'Step 0 · 種子累積期 (0 ~ 500U)';
+            reserveTotal = cap;
+            usdcCash = cap;
+            nextHint = cap > 0
+                ? `還差 ${fmtU(500 - cap)} 即可啟動第 1 台（BTC 核心三幣倉）`
+                : '達 500U 即解鎖第 1 台：BTC + QQQB + PAXG 三幣組合';
+        } else if (cap < 1500) {
+            stepTitle = 'Step 1 · 單核起手期 (500 ~ 1,500U)';
+            btcAmt = Math.min(cap, Math.max(500, Math.round(cap * 0.85)));
+            coreTotal = btcAmt;
+            coreBinance = btcAmt;
+            reserveTotal = cap - coreTotal;
+            usdcCash = reserveTotal;
+            botCount = 1;
+            nextHint = `已開啟核心 #1；達 1,500U 解鎖 ETH 倉（差 ${fmtU(1500 - cap)}）`;
+        } else if (cap < 2500) {
+            stepTitle = 'Step 2a · 雙核推進期 (1,500 ~ 2,500U)';
+            reserveTotal = Math.min(Math.round(cap * 0.15), cap - 1200);
+            coreTotal = cap - reserveTotal;
+            coreBinance = coreTotal;
+            btcAmt = Math.ceil(coreTotal / 2);
+            ethAmt = coreTotal - btcAmt;
+            usdcCash = reserveTotal;
+            botCount = 2;
+            nextHint = `已開啟 BTC/ETH 雙核；達 2,500U 補齊 NEAR 成 3 核（差 ${fmtU(2500 - cap)}）`;
+        } else if (cap < 4000) {
+            stepTitle = 'Step 2b · 核心三元成軍期 (2,500 ~ 4,000U)';
+            coreTotal = Math.min(2500, Math.max(2100, Math.round(cap * 0.8333)));
+            coreBinance = coreTotal;
+            nearAmt = Math.max(500, Math.round(coreTotal * 0.20));
+            btcAmt = Math.ceil((coreTotal - nearAmt) / 2);
+            ethAmt = coreTotal - nearAmt - btcAmt;
+            reserveTotal = cap - coreTotal;
+            usdcCash = reserveTotal;
+            botCount = 3;
+            nextHint = `三核心就位；達 4,000U 解鎖策略三美股 7 巨頭 1% 單組（差 ${fmtU(4000 - cap)}）`;
+        } else if (cap < 6500) {
+            stepTitle = 'Step 3 · 美股 7 巨頭啟動期 (4,000 ~ 6,500U)';
+            usTotal = Math.max(1500, Math.round(cap * 0.30));
+            usBinance = usTotal;
+            coreTotal = Math.min(2600, Math.max(2100, Math.round(cap * 0.50)));
+            coreBinance = coreTotal;
+            nearAmt = Math.max(500, Math.round(coreTotal * 0.20));
+            btcAmt = Math.ceil((coreTotal - nearAmt) / 2);
+            ethAmt = coreTotal - nearAmt - btcAmt;
+            reserveTotal = cap - coreTotal - usTotal;
+            usdcCash = reserveTotal;
+            botCount = 4;
+            nextHint = `加密核心＋美股 7 巨頭齊備；達 6,500U 開始逐台解鎖 Alpha（差 ${fmtU(6500 - cap)}）`;
+        } else if (cap < 15000) {
+            stepTitle = 'Step 4 · Alpha 艦隊依序擴張期 (6,500 ~ 15,000U)';
+            coreTotal = Math.round(cap * 0.40);
+            coreBinance = coreTotal;
+            nearAmt = Math.max(500, Math.round(coreTotal * 0.20));
+            btcAmt = Math.ceil((coreTotal - nearAmt) / 2);
+            ethAmt = coreTotal - nearAmt - btcAmt;
+            usTotal = Math.round(cap * 0.30);
+            usBinance = usTotal;
+            alphaPool = Math.round(cap * 0.20);
+            reserveTotal = cap - coreTotal - usTotal - alphaPool;
+            usdcCash = reserveTotal;
+            alphaCount = Math.min(6, Math.max(1, Math.floor(alphaPool / 330)));
+            const slices = splitEqualInt(alphaPool, alphaCount);
+            for (let i = 0; i < alphaCount; i++) {
+                alphaAlloc[ALPHA_UNLOCK_ORDER[i].sym] = slices[i];
+            }
+            botCount = 4 + alphaCount;
+            nextHint = alphaCount < 6
+                ? `已解鎖 ${alphaCount}/6 台 Alpha；達 ${fmtU((alphaCount + 1) * 330 * 5)} 可解鎖第 ${alphaCount + 1} 台`
+                : `10 台全數解鎖完畢！達 15,000U 起免增台數直接追加投資`;
+        } else if (cap <= 30000) {
+            stepTitle = 'Step 5 · 黃金比例全艦隊複利期 (15,000 ~ 30,000U)';
+            coreTotal = Math.round(cap * 0.40);
+            coreBinance = coreTotal;
+            nearAmt = Math.round(coreTotal * 0.20);
+            btcAmt = Math.ceil((coreTotal - nearAmt) / 2);
+            ethAmt = coreTotal - nearAmt - btcAmt;
+            usTotal = Math.round(cap * 0.30);
+            usBinance = usTotal;
+            alphaPool = Math.round(cap * 0.20);
+            alphaCount = 6;
+            const slices = splitEqualInt(alphaPool, 6);
+            ALPHA_UNLOCK_ORDER.forEach((a, idx) => { alphaAlloc[a.sym] = slices[idx]; });
+            reserveTotal = cap - coreTotal - usTotal - alphaPool;
+            if (cap >= 20000) {
+                bnbEarn = Math.round(reserveTotal * 0.30);
+                usdcCash = reserveTotal - bnbEarn;
+            } else {
+                usdcCash = reserveTotal;
+            }
+            botCount = 10;
+            nextHint = '全 10 台順暢運作中；超過 30,000U 將自動啟動薄盤封頂與冷錢包／海外券商分流';
+        } else {
+            stepTitle = 'Step 6 · 大戶薄盤封頂與跨平台分流期 (30,000U+)';
+            coreTotal = Math.round(cap * 0.40);
+            coreBinance = Math.min(20000, Math.round(12000 + (coreTotal - 12000) * (8000 / 28000)));
+            coreCold = coreTotal - coreBinance;
+            nearAmt = Math.round(coreBinance * 0.20);
+            btcAmt = Math.ceil((coreBinance - nearAmt) / 2);
+            ethAmt = coreBinance - nearAmt - btcAmt;
+
+            usTotal = Math.round(cap * 0.30);
+            usBinance = Math.min(15000, Math.round(9000 + (usTotal - 9000) * (6000 / 21000)));
+            usBroker = usTotal - usBinance;
+
+            alphaPool = Math.min(15000, Math.round(cap * 0.20));
+            alphaCount = 6;
+            if (alphaPool <= 9000) {
+                const slices = splitEqualInt(alphaPool, 6);
+                ALPHA_UNLOCK_ORDER.forEach((a, idx) => { alphaAlloc[a.sym] = slices[idx]; });
+            } else {
+                const enaAmt = 1500;
+                const rayAmt = Math.min(2000, Math.round((alphaPool - 1500) / 5));
+                const remPool = alphaPool - enaAmt - rayAmt;
+                const deep4 = ['ZEC', 'UNI', 'LINK', 'HYPE'];
+                const slicesD = splitEqualInt(remPool, 4);
+                alphaAlloc['ENA'] = enaAmt;
+                alphaAlloc['RAY'] = rayAmt;
+                deep4.forEach((s, idx) => { alphaAlloc[s] = slicesD[idx]; });
+            }
+
+            reserveTotal = cap - coreTotal - usTotal - alphaPool;
+            bnbEarn = Math.round(reserveTotal / 3);
+            usdcCash = reserveTotal - bnbEarn;
+            botCount = 10;
+            nextHint = '已啟用交易所 ~50% 上限防護、薄盤封頂 (RAY ≤ 2k / ENA ≤ 1.5k) 及冷錢包／券商隔離';
+        }
+
+        const rows = [];
+        let seq = 1;
+        if (btcAmt > 0) {
+            const th = btcAmt < 700 ? '按比例 3% (滿700U切2%)' : '按比例 2%';
+            rows.push({ order: `#${seq++}`, label: '策略一 · BTC + QQQB + PAXG', venue: '幣安智能持倉', amt: btcAmt, trigger: `${th}（單次 ~${(btcAmt * (btcAmt < 700 ? 0.03 : 0.02)).toFixed(1)}U）` });
+        } else {
+            rows.push({ order: '預備 #1', label: '策略一 · BTC + QQQB + PAXG', venue: '幣安智能持倉', amt: 0, trigger: '達 500U 解鎖', locked: true });
+        }
+
+        if (ethAmt > 0) {
+            const th = ethAmt < 700 ? '按比例 2~3%' : '按比例 2%';
+            rows.push({ order: `#${seq++}`, label: '策略一 · ETH + QQQB + PAXG', venue: '幣安智能持倉', amt: ethAmt, trigger: `${th}（單次 ~${(ethAmt * 0.02).toFixed(1)}U）` });
+        } else if (cap >= 500) {
+            rows.push({ order: '預備 #2', label: '策略一 · ETH + QQQB + PAXG', venue: '幣安智能持倉', amt: 0, trigger: '達 1,500U 解鎖', locked: true });
+        }
+
+        if (nearAmt > 0) {
+            const th = nearAmt < 700 ? '按比例 2%' : '按比例 2%';
+            rows.push({ order: `#${seq++}`, label: '策略一 · NEAR + QQQB + PAXG', venue: '幣安智能持倉', amt: nearAmt, trigger: `${th}（單次 ~${(nearAmt * 0.02).toFixed(1)}U）` });
+        } else if (cap >= 500) {
+            rows.push({ order: '預備 #3', label: '策略一 · NEAR + QQQB + PAXG', venue: '幣安智能持倉', amt: 0, trigger: '達 2,500U 解鎖', locked: true });
+        }
+
+        if (coreCold > 0) {
+            rows.push({ order: '離所', label: '策略一超額現貨 · BTC / ETH 原生現貨', venue: '硬體冷錢包', amt: coreCold, trigger: '長抱防單一平台風險（不放交易所）', isOffExchange: true });
+        }
+
+        if (usBinance > 0) {
+            rows.push({ order: `#${seq++}`, label: '策略三 · 美股 7 巨頭單組（含 ANTB 10%）', venue: '幣安智能持倉', amt: usBinance, trigger: `按比例 1%（單次 ~${(usBinance * 0.01).toFixed(1)}U）` });
+        } else if (cap >= 500) {
+            rows.push({ order: '預備 #4', label: '策略三 · 美股 7 巨頭單組 (1%)', venue: '幣安智能持倉', amt: 0, trigger: '達 4,000U（專款滿 1,500U）解鎖', locked: true });
+        }
+
+        if (usBroker > 0) {
+            rows.push({ order: '離所', label: '策略三超額配置 · 原生美股 (NVDA/MSFT 等)', venue: '海外正規券商', amt: usBroker, trigger: '免 bStock 週末點差＋領實體股息', isOffExchange: true });
+        }
+
+        if (alphaCount > 0) {
+            for (let i = 0; i < alphaCount; i++) {
+                const a = ALPHA_UNLOCK_ORDER[i];
+                const amt = alphaAlloc[a.sym] || 0;
+                rows.push({ order: `#${seq++}`, label: `${a.name}`, venue: '幣安智能持倉', amt, trigger: `按比例 2%（單次 ~${(amt * 0.02).toFixed(1)}U）· ${a.note}` });
+            }
+            if (alphaCount < 6) {
+                const nextA = ALPHA_UNLOCK_ORDER[alphaCount];
+                rows.push({ order: `預備 #${4 + alphaCount + 1}`, label: `${nextA.name} 等剩餘 ${6 - alphaCount} 台`, venue: '幣安智能持倉', amt: 0, trigger: `每再增 ~1,650U 總資金依序解鎖下一台`, locked: true });
+            }
+        } else if (cap >= 500) {
+            rows.push({ order: '預備 #5', label: '策略二 · Alpha 6 大獨立雙幣艦隊', venue: '幣安智能持倉', amt: 0, trigger: '達 6,500U 起依序解鎖 ZEC→UNI→LINK→RAY→HYPE→ENA', locked: true });
+        }
+
+        if (bnbEarn > 0) {
+            rows.push({ order: '生息', label: '防禦資產 · BNB 現貨理財倉', venue: '幣安 Simple Earn', amt: bnbEarn, trigger: '雙吃 Launchpool＋HODLer 空投＋交易費 75 折' });
+        }
+        if (usdcCash > 0 || cap === 0) {
+            rows.push({ order: '活水', label: '機動預備金 · USDC / 美元短債儲備', venue: cap > 30000 ? '幣安 / 鏈上·美債' : '幣安現貨 / 活存', amt: usdcCash, trigger: cap < 500 ? '累積達 500U 即啟動第 1 台機器人' : '遇極端插針或升級階段時補充用' });
+        }
+
+        const botsTotal = coreBinance + usBinance + alphaPool;
+        return {
+            cap, stepTitle, nextHint, botCount, botsTotal,
+            offExchangeTotal: coreCold + usBroker,
+            coreTotal, coreBinance, coreCold, btcAmt, ethAmt, nearAmt,
+            usTotal, usBinance, usBroker,
+            alphaPool, alphaCount, alphaAlloc,
+            reserveTotal, bnbEarn, usdcCash,
+            rows
+        };
+    }
+
+    function setCapPlanPreset(amount) {
+        const clean = Math.max(0, Math.round(Number(amount) || 0));
+        const input = document.getElementById('capPlanInput');
+        const slider = document.getElementById('capPlanSlider');
+        if (input) input.value = clean;
+        if (slider) slider.value = capToSliderPos(clean);
+        renderCapPlan(clean);
+    }
+
+    function onCapSliderChange(pos) {
+        const cap = sliderPosToCap(pos);
+        const input = document.getElementById('capPlanInput');
+        if (input) input.value = cap;
+        renderCapPlan(cap);
+    }
+
+    function onCapInputChange(val) {
         let cap = parseFloat(val);
-        if (isNaN(cap) || cap < 60) cap = 60;
-        if (cap > 5000) cap = 5000;
+        if (isNaN(cap) || cap < 0) cap = 0;
+        if (cap > 1000000) cap = 1000000;
+        cap = Math.round(cap);
+        const slider = document.getElementById('capPlanSlider');
+        if (slider) slider.value = capToSliderPos(cap);
+        renderCapPlan(cap);
+    }
 
-        const slider = document.getElementById('dcaSpotCapitalSlider');
-        const input = document.getElementById('dcaSpotCapitalInput');
-        if (slider && slider.value != cap) slider.value = Math.min(2000, cap);
-        if (input && input.value != cap && document.activeElement !== input) input.value = cap;
+    function renderCapPlan(rawCap) {
+        const plan = computeProgressiveAllocation(rawCap);
+        const c = plan.cap;
 
-        // Button active class
-        document.querySelectorAll('.dca-spot-cap-btn').forEach(btn => {
-            if (btn.getAttribute('data-cap') == cap) {
+        document.querySelectorAll('.cap-preset-btn').forEach(btn => {
+            const pVal = Number(btn.getAttribute('data-cap'));
+            if (pVal === c) {
                 btn.style.background = '#0284c7';
                 btn.style.color = '#ffffff';
                 btn.style.borderColor = '#0284c7';
@@ -1780,63 +1914,90 @@
             }
         });
 
-        // Table cap title badges
-        document.querySelectorAll('.spot-table-cap-title').forEach(el => {
-            el.innerText = Math.round(cap) + 'U';
-        });
+        const elTitle = document.getElementById('capStageTitle');
+        const elBots = document.getElementById('capBotCountBadge');
+        const elEx = document.getElementById('capExchangeShare');
+        const elHint = document.getElementById('capNextHint');
+        if (elTitle) elTitle.innerText = plan.stepTitle;
+        if (elBots) elBots.innerText = `開啟 ${plan.botCount} 台機器人`;
+        if (elEx) {
+            elEx.innerText = c > 30000
+                ? `幣安機器人倉：${fmtU(plan.botsTotal)} (${fmtPct(plan.botsTotal, c)}) ｜ 離所分流：${fmtU(plan.offExchangeTotal)} (${fmtPct(plan.offExchangeTotal, c)})`
+                : `自動化機器人：${fmtU(plan.botsTotal)} (${fmtPct(plan.botsTotal, c)}) ｜ 預備金：${fmtU(plan.reserveTotal)}`;
+        }
+        if (elHint) elHint.innerText = plan.nextHint;
 
-        const s = cap / 250.0;
+        const elCoreA = document.getElementById('capCardCoreAmt');
+        const elCoreP = document.getElementById('capCardCorePct');
+        const elCoreS = document.getElementById('capCardCoreSub');
+        if (elCoreA) elCoreA.innerText = fmtU(plan.coreTotal);
+        if (elCoreP) elCoreP.innerText = fmtPct(plan.coreTotal, c);
+        if (elCoreS) {
+            if (plan.coreTotal === 0) elCoreS.innerText = '累積至 500U 後開啟第 1 台 BTC 倉';
+            else if (plan.coreCold > 0) elCoreS.innerText = `幣安 3倉 ${fmtU(plan.coreBinance)} (${fmtU(plan.btcAmt)}/${fmtU(plan.ethAmt)}/${fmtU(plan.nearAmt)}) ＋ 冷錢包 ${fmtU(plan.coreCold)}`;
+            else if (plan.nearAmt > 0) elCoreS.innerText = `BTC ${fmtU(plan.btcAmt)} / ETH ${fmtU(plan.ethAmt)} / NEAR ${fmtU(plan.nearAmt)}`;
+            else if (plan.ethAmt > 0) elCoreS.innerText = `BTC ${fmtU(plan.btcAmt)} / ETH ${fmtU(plan.ethAmt)}（滿 2,500U 加 NEAR）`;
+            else elCoreS.innerText = `BTC+QQQB+PAXG 單倉 ${fmtU(plan.btcAmt)}`;
+        }
 
-        // Mathematical scaling (12 tiers)
-        // Binance minimum notional per order is 5 FDUSD
-        let baseInt = Math.max(5, Math.round(10 * s));
-        let dcaInt = Math.max(5, Math.round((cap - baseInt) / 12));
-        let totalInt = baseInt + dcaInt * 12;
+        const elUsA = document.getElementById('capCardUsAmt');
+        const elUsP = document.getElementById('capCardUsPct');
+        const elUsS = document.getElementById('capCardUsSub');
+        if (elUsA) elUsA.innerText = fmtU(plan.usTotal);
+        if (elUsP) elUsP.innerText = fmtPct(plan.usTotal, c);
+        if (elUsS) {
+            if (plan.usTotal === 0) elUsS.innerText = '待 Step 3 (4,000U) 專款滿 1,500U 解鎖';
+            else if (plan.usBroker > 0) elUsS.innerText = `幣安 7 巨頭 ${fmtU(plan.usBinance)} (1%) ＋ 海外券商 ${fmtU(plan.usBroker)}`;
+            else elUsS.innerText = `單組 7 巨頭 1% 閾值（單次調倉 ~${(plan.usBinance * 0.01).toFixed(1)}U）`;
+        }
 
-        let baseExact = Math.max(5.0, +(15.88 * s).toFixed(2));
-        let dcaExact = Math.max(5.0, +((cap - baseExact) / 12.0).toFixed(2));
-        let totalExact = +(baseExact + dcaExact * 12.0).toFixed(2);
+        const elAlpA = document.getElementById('capCardAlphaAmt');
+        const elAlpP = document.getElementById('capCardAlphaPct');
+        const elAlpS = document.getElementById('capCardAlphaSub');
+        if (elAlpA) elAlpA.innerText = fmtU(plan.alphaPool);
+        if (elAlpP) elAlpP.innerText = fmtPct(plan.alphaPool, c);
+        if (elAlpS) {
+            if (plan.alphaCount === 0) elAlpS.innerText = '待 Step 4 (6,500U) 起逐台解鎖';
+            else if (c > 45000) elAlpS.innerText = `6 台已封頂分配（RAY ≤ 2,000U / ENA ≤ 1,500U）`;
+            else elAlpS.innerText = `已解鎖 ${plan.alphaCount} / 6 台（60% 幣 + 40% PAXG, 2%）`;
+        }
 
-        const profit = (59.66 * s).toFixed(2);
-        const minEquity = (209.15 * s).toFixed(2);
+        const elResA = document.getElementById('capCardResAmt');
+        const elResP = document.getElementById('capCardResPct');
+        const elResS = document.getElementById('capCardResSub');
+        if (elResA) elResA.innerText = fmtU(plan.reserveTotal);
+        if (elResP) elResP.innerText = fmtPct(plan.reserveTotal, c);
+        if (elResS) {
+            if (plan.bnbEarn > 0) elResS.innerText = `USDC 活水 ${fmtU(plan.usdcCash)} ＋ BNB 理財空投 ${fmtU(plan.bnbEarn)}`;
+            else elResS.innerText = 'USDC 活存預備金（抵禦插針＋升級子彈）';
+        }
 
-        // Update DOM
-        const pill = document.getElementById('spotPillFunds');
-        if (pill) pill.innerText = `${Math.round(cap)} FDUSD 全額部署 (12 階覆蓋 -32.88% 跌幅)`;
-
-        const narrCap = document.getElementById('spotNarrativeCapital');
-        if (narrCap) narrCap.innerText = `${Math.round(cap)} FDUSD 本金`;
-
-        const cardProf = document.getElementById('spotCardProfit');
-        if (cardProf) cardProf.innerText = `+$${profit}`;
-
-        const cardMinEq = document.getElementById('spotCardMinEq');
-        if (cardMinEq) cardMinEq.innerText = `$${minEquity}`;
-
-        // Table elements
-        const tblBaseInt = document.getElementById('spotTblBaseInt');
-        if (tblBaseInt) tblBaseInt.innerText = `${baseInt.toFixed(2)} FDUSD`;
-        const tblBaseExact = document.getElementById('spotTblBaseExact');
-        if (tblBaseExact) tblBaseExact.innerText = `${baseExact.toFixed(2)} FDUSD`;
-
-        const tblDcaInt = document.getElementById('spotTblDcaInt');
-        if (tblDcaInt) tblDcaInt.innerText = `${dcaInt.toFixed(2)} FDUSD`;
-        const tblDcaExact = document.getElementById('spotTblDcaExact');
-        if (tblDcaExact) tblDcaExact.innerText = `${dcaExact.toFixed(2)} FDUSD`;
-
-        const tblTotalInt = document.getElementById('spotTblTotalInt');
-        if (tblTotalInt) tblTotalInt.innerText = `${totalInt.toFixed(2)} FDUSD`;
-        const tblTotalExact = document.getElementById('spotTblTotalExact');
-        if (tblTotalExact) tblTotalExact.innerText = `${totalExact.toFixed(2)} FDUSD`;
-
-        const tblFormula = document.getElementById('spotTblFormula');
-        if (tblFormula) tblFormula.innerHTML = `整數 $${baseInt} + (${dcaInt} &times; 12) = ${totalInt}U ｜ 精確 $${baseExact.toFixed(2)} + (${dcaExact.toFixed(2)} &times; 12) = ${totalExact.toFixed(2)} FDUSD`;
-
-        const tblDcaNote = document.getElementById('spotTblDcaNote');
-        if (tblDcaNote) tblDcaNote.innerText = `${dcaInt.toFixed(2)}`;
-
-        const auditCap = document.querySelectorAll('.spot-dynamic-cap');
-        auditCap.forEach(el => { el.innerText = Math.round(cap) + 'U'; });
+        const tbody = document.getElementById('capBreakdownBody');
+        if (tbody) {
+            let html = '';
+            plan.rows.forEach(r => {
+                const rowStyle = r.locked
+                    ? 'color: #94a3b8; background: #f8fafc;'
+                    : (r.isOffExchange ? 'background: #fffbeb;' : '');
+                const amtStr = r.locked ? '尚未解鎖' : `<strong>${fmtU(r.amt)}</strong>`;
+                const pctStr = r.locked ? '--' : fmtPct(r.amt, c);
+                html += `<tr style="${rowStyle}">
+                    <td><strong>${r.order}</strong></td>
+                    <td>${r.label}</td>
+                    <td>${r.venue}</td>
+                    <td>${amtStr}</td>
+                    <td>${pctStr}</td>
+                    <td style="white-space: normal; min-width: 210px;">${r.trigger}</td>
+                </tr>`;
+            });
+            html += `<tr style="background: #f1f5f9; font-weight: 800; border-top: 2px solid #cbd5e1;">
+                <td colspan="3" style="text-align: right; color: #0f172a;">合計總資產配置（${plan.botCount} 台機器人${plan.offExchangeTotal > 0 ? ' ＋ 離所分流' : ''}）</td>
+                <td style="color: #0284c7; font-size: 13.5px;">${fmtU(c)}</td>
+                <td style="color: #0284c7;">${c > 0 ? '100.0%' : '0.0%'}</td>
+                <td style="color: #475569; font-weight: 600;">所有活躍項目加總與總資金完全閉合</td>
+            </tr>`;
+            tbody.innerHTML = html;
+        }
     }
 
     // --- 6-Zone 階梯配置定義 ---
@@ -1847,8 +2008,7 @@
             ratios: {
                 CORE_BTC: { coin: 0.65, equity: 0.25, paxg: 0.10 },
                 CORE_ETH: { coin: 0.65, equity: 0.25, paxg: 0.10 },
-                CORE_NEAR: { coin: 0.65, equity: 0.25, paxg: 0.10 },
-                SAT_CELL: { coin: 0.65, equity: 0.25, paxg: 0.10 }
+                CORE_NEAR: { coin: 0.65, equity: 0.25, paxg: 0.10 }
             }
         },
         1: {
@@ -1857,8 +2017,7 @@
             ratios: {
                 CORE_BTC: { coin: 0.50, equity: 0.30, paxg: 0.20 },
                 CORE_ETH: { coin: 0.50, equity: 0.30, paxg: 0.20 },
-                CORE_NEAR: { coin: 0.50, equity: 0.30, paxg: 0.20 },
-                SAT_CELL: { coin: 0.50, equity: 0.30, paxg: 0.20 }
+                CORE_NEAR: { coin: 0.50, equity: 0.30, paxg: 0.20 }
             }
         },
         2: {
@@ -1867,8 +2026,7 @@
             ratios: {
                 CORE_BTC: { coin: 0.45, equity: 0.35, paxg: 0.20 },
                 CORE_ETH: { coin: 0.40, equity: 0.35, paxg: 0.25 },
-                CORE_NEAR: { coin: 0.35, equity: 0.35, paxg: 0.30 },
-                SAT_CELL: { coin: 0.35, equity: 0.35, paxg: 0.30 }
+                CORE_NEAR: { coin: 0.35, equity: 0.35, paxg: 0.30 }
             }
         },
         3: {
@@ -1877,8 +2035,7 @@
             ratios: {
                 CORE_BTC: { coin: 0.30, equity: 0.35, paxg: 0.35 },
                 CORE_ETH: { coin: 0.25, equity: 0.35, paxg: 0.40 },
-                CORE_NEAR: { coin: 0.20, equity: 0.40, paxg: 0.40 },
-                SAT_CELL: { coin: 0.20, equity: 0.40, paxg: 0.40 }
+                CORE_NEAR: { coin: 0.20, equity: 0.40, paxg: 0.40 }
             }
         },
         4: {
@@ -1887,8 +2044,7 @@
             ratios: {
                 CORE_BTC: { coin: 0.05, equity: 0.35, paxg: 0.60 },
                 CORE_ETH: { coin: 0.05, equity: 0.35, paxg: 0.60 },
-                CORE_NEAR: { coin: 0.05, equity: 0.35, paxg: 0.60 },
-                SAT_CELL: { coin: 0.00, equity: 0.35, paxg: 0.65 }
+                CORE_NEAR: { coin: 0.05, equity: 0.35, paxg: 0.60 }
             }
         },
         5: {
@@ -1897,8 +2053,7 @@
             ratios: {
                 CORE_BTC: { coin: 0.00, equity: 0.35, paxg: 0.65 },
                 CORE_ETH: { coin: 0.00, equity: 0.35, paxg: 0.65 },
-                CORE_NEAR: { coin: 0.00, equity: 0.35, paxg: 0.65 },
-                SAT_CELL: { coin: 0.00, equity: 0.35, paxg: 0.65 }
+                CORE_NEAR: { coin: 0.00, equity: 0.35, paxg: 0.65 }
             }
         }
     };
@@ -1994,23 +2149,21 @@
     let currentZone = 2;
     let activeEquitySym = 'QQQB';
     let latestPrices = {
-        BTC: 75710,
-        ETH: 2231,
-        PAXG: 4085,
-        QQQB: 646.3,
-        UNI: 6.82,
-        NEAR: 3.67,
-        HYPE: 82.5,
-        ZEC: 1319.4,
-        RAY: 1.66,
-        SOL: 90.2,
-        LINK: 10.90,
-        ENA: 0.1018
+        BTC: 59300,
+        ETH: 1645,
+        PAXG: 3652,
+        QQQB: 650,
+        UNI: 4.70,
+        NEAR: 2.94,
+        HYPE: 62.6,
+        ZEC: 726,
+        RAY: 1.28,
+        LINK: 9.08,
+        ENA: 0.1005
     };
     let latest24hChange = {};
-    let currentMa200 = 69538;
+    let currentMa200 = 71665;
     let wsSpotInstance = null;
-    let wsFuturesInstance = null;
 
     // --- 週期歷史記憶狀態 (純前端 0 後端，由幣安歷史 K 線即時動態重構) ---
     let cyclePeakPrice = 0;
@@ -2233,9 +2386,8 @@
         queuePriceUpdate(sym, curPrice, chg);
     }
 
-    // --- WebSocket 即時秒級串流 (Binance Spot & Futures) ---
+    // --- WebSocket 即時秒級串流 (Binance Spot) ---
     let reconnectSpotTimer = null;
-    let reconnectFuturesTimer = null;
 
     function initWebSocketStream() {
         if (reconnectSpotTimer) {
@@ -2249,9 +2401,9 @@
         }
 
         const spotSymbols = [
-            'btcusdt', 'ethusdt', 'paxgusdt', 'taousdt', 'qqqbusdt',
+            'btcusdt', 'ethusdt', 'paxgusdt', 'qqqbusdt',
             'uniusdt', 'nearusdt', 'rayusdt', 'zecusdt',
-            'solusdt', 'linkusdt', 'suiusdt', 'enausdt', 'hypeusdt',
+            'linkusdt', 'enausdt', 'hypeusdt',
             'nvdabusdt', 'spcxbusdt', 'msftbusdt', 'googlbusdt', 'aaplbusdt', 'amznbusdt', 'antbusdt'
         ];
         const streams = spotSymbols.map(s => `${s}@ticker`).join('/');
@@ -2280,34 +2432,6 @@
         } catch (e) {
             fallbackPoll();
         }
-
-        if (reconnectFuturesTimer) {
-            clearTimeout(reconnectFuturesTimer);
-            reconnectFuturesTimer = null;
-        }
-        if (wsFuturesInstance) {
-            wsFuturesInstance.onclose = null;
-            wsFuturesInstance.onerror = null;
-            try { wsFuturesInstance.close(); } catch(e) {}
-        }
-
-        try {
-            wsFuturesInstance = new WebSocket('wss://fstream.binance.com/ws/hypeusdt@ticker');
-            wsFuturesInstance.onmessage = (event) => {
-                const data = JSON.parse(event.data);
-                if (data && data.c) {
-                    const curPrice = parseFloat(data.c);
-                    const chg = parseFloat(data.P);
-                    updateTickerUI('HYPE', curPrice, chg);
-                }
-            };
-            wsFuturesInstance.onerror = () => {};
-            wsFuturesInstance.onclose = () => {
-                if (!reconnectFuturesTimer) {
-                    reconnectFuturesTimer = setTimeout(initWebSocketStream, 5000);
-                }
-            };
-        } catch (e) {}
     }
 
     // --- 核心三本柱 (Core Big 3) 配置 ---
@@ -2730,9 +2854,9 @@
     async function fallbackPoll() {
         try {
             const spotSymbols = [
-                "BTCUSDT", "ETHUSDT", "TAOUSDT", "PAXGUSDT", "QQQBUSDT",
-                "UNIUSDT", "NEARUSDT", "RAYUSDT", "ZECUSDT", "SOLUSDT",
-                "LINKUSDT", "SUIUSDT", "ENAUSDT", "HYPEUSDT"
+                "BTCUSDT", "ETHUSDT", "PAXGUSDT", "QQQBUSDT",
+                "UNIUSDT", "NEARUSDT", "RAYUSDT", "ZECUSDT",
+                "LINKUSDT", "ENAUSDT", "HYPEUSDT"
             ];
             const res = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(spotSymbols))}`);
             if (res.ok) {
@@ -2749,22 +2873,13 @@
                 }
             }
         } catch (e) {}
-
-        try {
-            const resHype = await fetch('https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=HYPEUSDT');
-            if (resHype.ok) {
-                const t = await resHype.json();
-                const curPrice = parseFloat(t.lastPrice);
-                const chg = parseFloat(t.priceChangePercent);
-                updateTickerUI('HYPE', curPrice, chg);
-            }
-        } catch (e) {}
     }
 
     // --- 初始化 ---
     document.addEventListener('DOMContentLoaded', () => {
         renderCoreCards();
         renderCPortfolioMatrix();
+        renderCapPlan(10000);
         updateTablePriceRanges(currentMa200);
         renderTableColumns();
         syncMa200();
@@ -2777,7 +2892,7 @@
         if (initialHash === 'capital') {
             switchStrategy('macro');
             openCapitalModal();
-        } else if (['macro', 'alpha', 'bstock', 'dca'].includes(initialHash)) {
+        } else if (['macro', 'alpha', 'bstock'].includes(initialHash)) {
             switchStrategy(initialHash);
         } else {
             switchStrategy('macro');

@@ -1,5 +1,5 @@
-// Service Worker v19 - Pure Spot Architecture (REST Snapshot + WebSocket Stream)
-const CACHE_NAME = '5zone-pwa-v19';
+// Service Worker v20 - Pure Spot Architecture (3 Core Strategies + Progressive 0-100k Capital Slide Bar)
+const CACHE_NAME = '5zone-pwa-v20';
 const ASSETS = [
   './',
   './index.html',
