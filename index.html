@@ -1024,7 +1024,7 @@
             </div>
         </div>
 
-        <!-- 美股科技宏觀熔斷雷達 (QQQB / MA200) -->
+        <!-- 美股科技宏觀趨勢雷達 (QQQB / MA200) -->
         <div class="bstock-risk-radar" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
             <div style="display: flex; align-items: center; gap: 10px;">
                 <div>
@@ -1038,7 +1038,7 @@
                 </div>
             </div>
             <div style="font-size: 11.5px; color: #64748b; line-height: 1.5; text-align: right; max-width: 460px;">
-                ※ <strong>風控準則</strong>：當 QQQB / MA200 &ge; 1.00 時維持常態 1% 再平衡；若日線收盤跌破 1.00 連續 3 日，建議暫停機器人並轉入防禦資產。
+                ※ <strong>風控準則</strong>：當 QQQB / MA200 &ge; 1.00 時維持常態 1% 再平衡並可按計畫追加；若日線收盤跌破 1.00 連續 3 日，改為停止追加新資金（既有 7 巨頭機器人不強制清倉停機，長抱穿越震盪）。
             </div>
         </div>
 
@@ -2144,10 +2144,10 @@
                 elRadarBadge.style.color = '#059669';
                 elRadarBadge.style.borderColor = '#a7f3d0';
             } else {
-                elRadarBadge.innerText = '跌破均線警戒';
-                elRadarBadge.style.background = '#fef2f2';
-                elRadarBadge.style.color = '#dc2626';
-                elRadarBadge.style.borderColor = '#fecaca';
+                elRadarBadge.innerText = '破線停加碼 · 續抱運行';
+                elRadarBadge.style.background = '#fffbeb';
+                elRadarBadge.style.color = '#b45309';
+                elRadarBadge.style.borderColor = '#fde68a';
             }
         }
     }
