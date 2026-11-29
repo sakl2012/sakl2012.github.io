@@ -1,5 +1,5 @@
-// Service Worker v20 - Pure Spot Architecture (3 Core Strategies + Progressive 0-100k Capital Slide Bar)
-const CACHE_NAME = '5zone-pwa-v20';
+// Service Worker v21 - Pure Spot Architecture (Streamlined Copy + 0-100k Slide Bar)
+const CACHE_NAME = '5zone-pwa-v21';
 const ASSETS = [
   './',
   './index.html',
@@ -10,17 +10,13 @@ const ASSETS = [
   './icons/btc.png',
   './icons/eth.png',
   './icons/paxg.png',
-  './icons/tao.svg',
-  './icons/uni.png',
   './icons/near.png',
+  './icons/uni.png',
   './icons/hype.png',
-  './icons/ondo.png',
-  './icons/pendle.png',
-  './icons/sol.png',
-  './icons/aave.png',
-  './icons/link.png',
-  './icons/sui.png',
-  './icons/ena.png'
+  './icons/ena.png',
+  './icons/zec.png',
+  './icons/ray.png',
+  './icons/link.png'
 ];
 
 self.addEventListener('install', (e) => {
