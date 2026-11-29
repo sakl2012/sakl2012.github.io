@@ -1,5 +1,5 @@
-// Service Worker v21 - Pure Spot Architecture (Streamlined Copy + 0-100k Slide Bar)
-const CACHE_NAME = '5zone-pwa-v21';
+// Service Worker v22 - Pure Spot Architecture (6 Core Alpha + Niulai/PAXG Lottery Slot)
+const CACHE_NAME = '5zone-pwa-v22';
 const ASSETS = [
   './',
   './index.html',
@@ -16,7 +16,8 @@ const ASSETS = [
   './icons/ena.png',
   './icons/zec.png',
   './icons/ray.png',
-  './icons/link.png'
+  './icons/link.png',
+  './icons/niulai.svg'
 ];
 
 self.addEventListener('install', (e) => {

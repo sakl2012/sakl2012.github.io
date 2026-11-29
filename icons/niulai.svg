@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="niulaiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="32" fill="url(#niulaiGrad)"/>
+  <!-- Stylized geometric bull horns and head -->
+  <path fill="#ffffff" d="M13 18c-1.8 6.8 1.5 13.5 8.5 16.5l-1.5 9.5c-.4 2.8 1.8 5 4.6 5h14.8c2.8 0 5-2.2 4.6-5l-1.5-9.5c7-3 10.3-9.7 8.5-16.5-1.2 4.3-4.8 7-9.5 7.4L38 22h-12l-3.5 3.4C17.8 25 14.2 22.3 13 18zm11.5 17a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm15 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm-11.5 7.5h8v3h-8v-3z"/>
+</svg>

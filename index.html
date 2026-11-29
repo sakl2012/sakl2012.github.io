@@ -965,12 +965,12 @@
     <section class="strategy-section" id="sec-strategy-alpha">
         <div class="strategy-banner" style="background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); border-color: #3730a3;">
             <div class="strategy-banner-title" style="color: #a5b4fc;">
-                <span>策略二：Alpha 雙幣配置 (60/40)</span>
-                <span style="font-size: 11.5px; background: rgba(165, 180, 252, 0.15); color: #c7d2fe; border: 1px solid rgba(165, 180, 252, 0.3); padding: 2px 8px; border-radius: 9999px;">加密倉 50% · 6 組雙幣</span>
+                <span>策略二：Alpha 雙幣配置 (6 主力 + 1 彩票)</span>
+                <span style="font-size: 11.5px; background: rgba(165, 180, 252, 0.15); color: #c7d2fe; border: 1px solid rgba(165, 180, 252, 0.3); padding: 2px 8px; border-radius: 9999px;">加密倉 50% · 6 主力 + 1 彩票</span>
                 <button onclick="openCapitalModal()" style="background: rgba(255, 255, 255, 0.12); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 9999px; padding: 2px 8px; font-size: 11px; font-weight: 600; cursor: pointer;">資金試算 ➔</button>
             </div>
             <div class="strategy-banner-desc">
-                精選 6 檔賽道龍頭（UNI, HYPE, ENA, ZEC, RAY, LINK，各 ~8.33%）；Zone 0~3 固定 <strong>60% 標的＋40% PAXG</strong>，2% 再平衡（單倉 &ge; 350U）。
+                6 檔賽道龍頭（各 ~8.33%，Zone 0~3 固定 <strong>60% 標的＋40% PAXG</strong> · 2%，單倉 &ge; 350U）；另設高波 Meme 彩票倉 <strong>牛來 50%＋PAXG 50%</strong>（3% 再平衡、封頂 500U）。
             </div>
         </div>
 
@@ -979,23 +979,24 @@
             <div class="c-matrix-top-bar">
                 <div>
                     <div class="c-matrix-title">
-                        <span>Alpha 6 大賽道雙幣矩陣</span>
+                        <span>Alpha 雙幣矩陣 (6 主力 + 1 彩票)</span>
                     </div>
                     <div class="c-matrix-subtitle">
-                        路徑：幣安 ➔ 智能持倉 ➔ <code>標的 60% + PAXG 40%</code> ➔ 按比例 2%
+                        主力 6 檔：<code>60/40 · 2%</code> ｜ 彩票倉牛來：<code>50/50 · 3% · 封頂 500U</code>
                     </div>
                 </div>
                 <div class="c-badges-wrap">
-                    <span class="c-pill c-pill-green">單倉 8.33% (&ge; 350U)</span>
-                    <span class="c-pill" style="background: #f5f3ff; color: #7c3aed; border: 1px solid #ddd6fe; border-radius: 9999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700;">60/40 雙幣</span>
+                    <span class="c-pill c-pill-green">主力 60/40 (&ge; 350U)</span>
+                    <span class="c-pill" style="background: #fef3c7; color: #b45309; border: 1px solid #fde68a; border-radius: 9999px; padding: 4px 10px; font-size: 11.5px; font-weight: 700;">彩票 50/50 (3% · &le; 500U)</span>
                 </div>
             </div>
 
             <!-- 梯隊快速分類篩選標籤 -->
             <div class="c-filter-tabs">
-                <button class="c-filter-btn active" data-filter="all" onclick="filterSatFleet('all')">全部 (6)</button>
+                <button class="c-filter-btn active" data-filter="all" onclick="filterSatFleet('all')">全部 (7)</button>
                 <button class="c-filter-btn" data-filter="defi" onclick="filterSatFleet('defi')">DEX 協議 (UNI, HYPE, RAY)</button>
                 <button class="c-filter-btn" data-filter="infra" onclick="filterSatFleet('infra')">基差 / 隱私 / 預言機 (ENA, ZEC, LINK)</button>
+                <button class="c-filter-btn" data-filter="meme" onclick="filterSatFleet('meme')">高波彩票倉 (牛來)</button>
             </div>
 
             <!-- 雙幣卡片網格 -->
@@ -1426,24 +1427,24 @@
                                 <td><strong>6.5k ~ 15k</strong></td>
                                 <td>逐台開 6 檔 Alpha 雙幣</td>
                                 <td><strong>40/30/20/10</strong></td>
-                                <td>5~10 台</td>
-                                <td>依序 <code>ZEC→UNI→LINK→RAY→HYPE→ENA</code></td>
+                                <td>5~11 台</td>
+                                <td>依序 <code>ZEC→UNI→LINK→RAY→HYPE→ENA</code>，滿 12k 開牛來彩票</td>
                             </tr>
                             <tr>
                                 <td><strong>Step 5</strong></td>
                                 <td><strong>15k ~ 30k</strong></td>
-                                <td>10 台直接追加免新開</td>
+                                <td>11 台直接追加免新開</td>
                                 <td>40/30/20/10</td>
-                                <td>10 台</td>
-                                <td>20k 起預備金可切 30% BNB 吃空投</td>
+                                <td>11 台</td>
+                                <td>11 台直接追加（牛來封頂 500U）；20k 起切 BNB</td>
                             </tr>
                             <tr style="background: #fffbeb;">
                                 <td><strong style="color: #b45309;">Step 6 🏛️</strong></td>
                                 <td><strong>30k ~ 100k+</strong></td>
                                 <td>薄盤封頂＋冷錢包／券商分流</td>
                                 <td>40/30/15/15</td>
-                                <td>10 台+離所</td>
-                                <td><code>RAY≤2k</code>、<code>ENA≤1.5k</code>；超額轉冷錢包/券商</td>
+                                <td>11 台+離所</td>
+                                <td><code>RAY≤2k</code>、<code>ENA≤1.5k</code>、<code>牛來≤500U</code>；超額轉冷錢包/券商</td>
                             </tr>
                         </tbody>
                     </table>
@@ -1455,7 +1456,7 @@
                 <div style="font-weight: 800; font-size: 14px; color: #0f172a; margin-bottom: 8px;">執行與風控要點</div>
                 <ul style="margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.7; color: #334155;">
                     <li><strong>5U 門檻</strong>：2% 雙／三幣建議 &ge; 330~500U；策略三 7 幣 1% 門檻 &ge; 1,500U（2.5k+ 零跳單）。</li>
-                    <li><strong>大資金分流 (&gt;30k)</strong>：RAY &le; 2k、ENA &le; 1.5k；幣安倉位收斂至 ~50%，超額轉冷錢包／海外券商。</li>
+                    <li><strong>大資金分流 (&gt;30k)</strong>：RAY &le; 2k、ENA &le; 1.5k、牛來 &le; 500U；幣安倉位收斂至 ~50%，超額轉冷錢包／海外券商。</li>
                     <li><strong>無痛升級</strong>：跨階時對既有機器人直接「追加投資」，免關倉重開。</li>
                     <li><strong>帳務紀律</strong>：純現貨 1x 無槓桿；備少量 BNB 開 25% 手續費折抵。</li>
                 </ul>
@@ -1635,7 +1636,7 @@
         let coreTotal = 0, coreBinance = 0, coreCold = 0;
         let btcAmt = 0, ethAmt = 0, nearAmt = 0;
         let usTotal = 0, usBinance = 0, usBroker = 0;
-        let alphaPool = 0, alphaCount = 0;
+        let alphaPool = 0, alphaCount = 0, niulaiAmt = 0;
         let alphaAlloc = {};
         let reserveTotal = 0, bnbEarn = 0, usdcCash = 0;
 
@@ -1701,15 +1702,26 @@
             alphaPool = Math.round(cap * 0.20);
             reserveTotal = cap - coreTotal - usTotal - alphaPool;
             usdcCash = reserveTotal;
-            alphaCount = Math.min(6, Math.max(1, Math.floor(alphaPool / 330)));
-            const slices = splitEqualInt(alphaPool, alphaCount);
-            for (let i = 0; i < alphaCount; i++) {
-                alphaAlloc[ALPHA_UNLOCK_ORDER[i].sym] = slices[i];
+            if (cap >= 12000) {
+                alphaCount = 6;
+                niulaiAmt = Math.min(500, Math.max(300, Math.round((300 + (cap - 12000) * (200 / 6000)) / 50) * 50));
+                const mainAlphaPool = alphaPool - niulaiAmt;
+                const slices = splitEqualInt(mainAlphaPool, 6);
+                ALPHA_UNLOCK_ORDER.forEach((a, idx) => { alphaAlloc[a.sym] = slices[idx]; });
+                alphaAlloc['NIULAI'] = niulaiAmt;
+                botCount = 11;
+                nextHint = '11 台全開（含牛來彩票）；15k 起直接追加';
+            } else {
+                alphaCount = Math.min(6, Math.max(1, Math.floor(alphaPool / 330)));
+                const slices = splitEqualInt(alphaPool, alphaCount);
+                for (let i = 0; i < alphaCount; i++) {
+                    alphaAlloc[ALPHA_UNLOCK_ORDER[i].sym] = slices[i];
+                }
+                botCount = 4 + alphaCount;
+                nextHint = alphaCount < 6
+                    ? `已開 ${alphaCount}/6 Alpha；滿 ${fmtU((alphaCount + 1) * 330 * 5)} 開第 ${alphaCount + 1} 台`
+                    : '10 台主力全開；滿 12k 解鎖牛來彩票倉';
             }
-            botCount = 4 + alphaCount;
-            nextHint = alphaCount < 6
-                ? `已開 ${alphaCount}/6 Alpha；滿 ${fmtU((alphaCount + 1) * 330 * 5)} 開第 ${alphaCount + 1} 台`
-                : `10 台全開！15k 起直接追加免增台數`;
         } else if (cap <= 30000) {
             stepTitle = 'Step 5 · 滿配複利 (15k–30k)';
             coreTotal = Math.round(cap * 0.40);
@@ -1721,8 +1733,11 @@
             usBinance = usTotal;
             alphaPool = Math.round(cap * 0.20);
             alphaCount = 6;
-            const slices = splitEqualInt(alphaPool, 6);
+            niulaiAmt = Math.min(500, Math.max(300, Math.round((300 + (cap - 12000) * (200 / 6000)) / 50) * 50));
+            const mainAlphaPool = alphaPool - niulaiAmt;
+            const slices = splitEqualInt(mainAlphaPool, 6);
             ALPHA_UNLOCK_ORDER.forEach((a, idx) => { alphaAlloc[a.sym] = slices[idx]; });
+            alphaAlloc['NIULAI'] = niulaiAmt;
             reserveTotal = cap - coreTotal - usTotal - alphaPool;
             if (cap >= 20000) {
                 bnbEarn = Math.round(reserveTotal * 0.30);
@@ -1730,8 +1745,8 @@
             } else {
                 usdcCash = reserveTotal;
             }
-            botCount = 10;
-            nextHint = '10 台全速運行；逾 30k 啟動薄盤封頂與離所分流';
+            botCount = 11;
+            nextHint = '11 台運行中（牛來封頂 500U）；逾 30k 啟動封頂與離所';
         } else {
             stepTitle = 'Step 6 · 封頂分流 (30k+)';
             coreTotal = Math.round(cap * 0.40);
@@ -1747,13 +1762,16 @@
 
             alphaPool = Math.min(15000, Math.round(cap * 0.20));
             alphaCount = 6;
-            if (alphaPool <= 9000) {
-                const slices = splitEqualInt(alphaPool, 6);
+            niulaiAmt = 500;
+            alphaAlloc['NIULAI'] = niulaiAmt;
+            const mainAlphaPool = alphaPool - niulaiAmt;
+            if (mainAlphaPool <= 9000) {
+                const slices = splitEqualInt(mainAlphaPool, 6);
                 ALPHA_UNLOCK_ORDER.forEach((a, idx) => { alphaAlloc[a.sym] = slices[idx]; });
             } else {
                 const enaAmt = 1500;
-                const rayAmt = Math.min(2000, Math.round((alphaPool - 1500) / 5));
-                const remPool = alphaPool - enaAmt - rayAmt;
+                const rayAmt = Math.min(2000, Math.round((mainAlphaPool - 1500) / 5));
+                const remPool = mainAlphaPool - enaAmt - rayAmt;
                 const deep4 = ['ZEC', 'UNI', 'LINK', 'HYPE'];
                 const slicesD = splitEqualInt(remPool, 4);
                 alphaAlloc['ENA'] = enaAmt;
@@ -1764,8 +1782,8 @@
             reserveTotal = cap - coreTotal - usTotal - alphaPool;
             bnbEarn = Math.round(reserveTotal / 3);
             usdcCash = reserveTotal - bnbEarn;
-            botCount = 10;
-            nextHint = '已啟用 ~50% 倉位保護、RAY≤2k/ENA≤1.5k 與冷錢包/券商隔離';
+            botCount = 11;
+            nextHint = '已啟用 ~50% 倉位保護、RAY≤2k/ENA≤1.5k/牛來≤500U 與離所隔離';
         }
 
         const rows = [];
@@ -1810,6 +1828,11 @@
                 const amt = alphaAlloc[a.sym] || 0;
                 rows.push({ order: `#${seq++}`, label: `${a.name}`, venue: '幣安機器人', amt, trigger: `2%（~${(amt * 0.02).toFixed(1)}U）· ${a.note}` });
             }
+            if (niulaiAmt > 0) {
+                rows.push({ order: `#${seq++}`, label: '彩票 · 牛來 + PAXG', venue: '幣安機器人', amt: niulaiAmt, trigger: `50/50 · 3%（~${(niulaiAmt * 0.03).toFixed(1)}U）· 高波封頂 ≤500U` });
+            } else if (alphaCount === 6) {
+                rows.push({ order: '預備 #11', label: '彩票 · 牛來 + PAXG', venue: '幣安機器人', amt: 0, trigger: '滿 12k 解鎖（50/50 · 3% · 封頂 500U）', locked: true });
+            }
             if (alphaCount < 6) {
                 const nextA = ALPHA_UNLOCK_ORDER[alphaCount];
                 rows.push({ order: `預備 #${4 + alphaCount + 1}`, label: `${nextA.name} 等剩餘 ${6 - alphaCount} 台`, venue: '幣安機器人', amt: 0, trigger: '每增 ~1,650U 依序解鎖', locked: true });
@@ -1831,7 +1854,7 @@
             offExchangeTotal: coreCold + usBroker,
             coreTotal, coreBinance, coreCold, btcAmt, ethAmt, nearAmt,
             usTotal, usBinance, usBroker,
-            alphaPool, alphaCount, alphaAlloc,
+            alphaPool, alphaCount, alphaAlloc, niulaiAmt,
             reserveTotal, bnbEarn, usdcCash,
             rows
         };
@@ -1926,8 +1949,9 @@
         if (elAlpP) elAlpP.innerText = fmtPct(plan.alphaPool, c);
         if (elAlpS) {
             if (plan.alphaCount === 0) elAlpS.innerText = '滿 6.5k 起逐台解鎖';
-            else if (c > 45000) elAlpS.innerText = '6 台封頂（RAY ≤ 2k / ENA ≤ 1.5k）';
-            else elAlpS.innerText = `已解鎖 ${plan.alphaCount}/6 台 (60/40 · 2%)`;
+            else if (plan.alphaPool > 9500) elAlpS.innerText = '6 主力封頂＋牛來 500U (RAY≤2k/ENA≤1.5k)';
+            else if (plan.niulaiAmt > 0) elAlpS.innerText = `6 主力 (60/40) ＋ 牛來 ${fmtU(plan.niulaiAmt)} (50/50·3%)`;
+            else elAlpS.innerText = `已解鎖 ${plan.alphaCount}/6 主力（滿 12k 開牛來彩票）`;
         }
 
         const elResA = document.getElementById('capCardResAmt');
@@ -2111,6 +2135,26 @@
             baseWeight: 0.0833,
             isSpot: true,
             active: true
+        },
+        {
+            sym: 'NIULAI',
+            name: '牛來',
+            icon: 'icons/niulai.svg',
+            rank: '7',
+            rankClass: 'rank-top3',
+            badgeLabel: '彩票倉 #7',
+            tier: '中文 Meme 龍二 (高波彩票)',
+            capitalPct: '封頂 500U',
+            title: 'BNB Chain 小市值高彈性迷因',
+            quote: '高換手小市值迷因（牛来USDT），50/50 搭 PAXG 設 3% 寬調倉，輕倉硬封頂 500U。',
+            coinPct: 50,
+            paxgPct: 50,
+            rebalancePct: 3,
+            footerText: '50/50 · 3% 再平衡 (300–500U 封頂)',
+            isLottery: true,
+            baseWeight: 0,
+            isSpot: true,
+            active: true
         }
     ];
 
@@ -2127,7 +2171,8 @@
         ZEC: 726,
         RAY: 1.28,
         LINK: 9.08,
-        ENA: 0.1005
+        ENA: 0.1005,
+        NIULAI: 0.0454
     };
     let latest24hChange = {};
     let currentMa200 = 71665;
@@ -2371,10 +2416,10 @@
         const spotSymbols = [
             'btcusdt', 'ethusdt', 'paxgusdt', 'qqqbusdt',
             'uniusdt', 'nearusdt', 'rayusdt', 'zecusdt',
-            'linkusdt', 'enausdt', 'hypeusdt',
+            'linkusdt', 'enausdt', 'hypeusdt', '牛来usdt',
             'nvdabusdt', 'spcxbusdt', 'msftbusdt', 'googlbusdt', 'aaplbusdt', 'amznbusdt', 'antbusdt'
         ];
-        const streams = spotSymbols.map(s => `${s}@ticker`).join('/');
+        const streams = spotSymbols.map(s => `${encodeURIComponent(s)}@ticker`).join('/');
         const wsUrl = `wss://stream.binance.com:9443/stream?streams=${streams}`;
 
         try {
@@ -2384,7 +2429,8 @@
                 const msg = JSON.parse(event.data);
                 if (msg && msg.data) {
                     const data = msg.data;
-                    const sym = data.s.replace('USDT', '');
+                    const rawSym = data.s.replace('USDT', '');
+                    const sym = rawSym === '牛来' ? 'NIULAI' : rawSym;
                     const curPrice = parseFloat(data.c);
                     const chg = parseFloat(data.P);
                     updateTickerUI(sym, curPrice, chg);
@@ -2544,12 +2590,6 @@
     function renderCPortfolioMatrix() {
         const grid = document.getElementById('cMatrixGrid');
         if (!grid) return;
-        let coinPct = 60;
-        let paxgPct = 40;
-        if (currentZone === 4 || currentZone === 5) {
-            coinPct = 0;
-            paxgPct = 100;
-        }
 
         const pPaxg = latestPrices.PAXG || 0;
         const paxgPriceStr = '$' + Math.round(pPaxg).toLocaleString();
@@ -2559,7 +2599,11 @@
             let match = true;
             if (currentFleetFilter === 'defi') match = ['UNI', 'HYPE', 'RAY'].includes(c.sym);
             else if (currentFleetFilter === 'infra') match = ['ENA', 'ZEC', 'LINK'].includes(c.sym);
+            else if (currentFleetFilter === 'meme') match = c.sym === 'NIULAI';
             if (!match) return;
+
+            const coinPct = (currentZone === 4 || currentZone === 5) ? 0 : (c.coinPct || 60);
+            const paxgPct = (currentZone === 4 || currentZone === 5) ? 100 : (c.paxgPct || 40);
 
             const p = latestPrices[c.sym] || 0;
             const chg = latest24hChange[c.sym];
@@ -2575,25 +2619,31 @@
             const toggleBtnClass = c.active ? 'active' : 'inactive';
             const toggleBtnText = c.active ? '配置啟用' : '備選觀察';
             const spotBadge = !c.isSpot ? `<span style="font-size:10px; color:#d97706; background:rgba(245,158,11,0.12); padding:1px 6px; border-radius:4px; font-weight:700;">衍生品/DEX</span>` : '';
+            const cardAccent = c.isLottery ? ' style="border-top: 3px solid #f59e0b;"' : '';
+            const rightBadge = c.isLottery
+                ? '<span style="font-size:10px; color:#b45309; background:#fef3c7; border:1px solid #fde68a; padding:1px 6px; border-radius:4px; font-weight:700;">50/50 · 3% · 封頂500U</span>'
+                : spotBadge;
+            const rankLabel = c.badgeLabel || `Alpha #${c.rank}`;
+            const footerLabel = c.footerText || '60/40 · 2% 再平衡 (&ge; 350U)';
 
             html += `
-                <div class="c-pair-card ${activeClass}" id="cpair-${c.sym}">
+                <div class="c-pair-card ${activeClass}" id="cpair-${c.sym}"${cardAccent}>
                     <div class="c-card-header">
-                        <span class="c-rank-badge ${c.rankClass}">Alpha #${c.rank}</span>
+                        <span class="c-rank-badge ${c.rankClass}">${rankLabel}</span>
                         <span class="c-tier-text">${c.tier}</span>
                     </div>
                     <div class="c-card-coin-row">
                         <div class="c-pair-name" style="font-size: 15px;">
                             <span style="display: inline-flex; align-items: center; gap: 6px;">
-                                <img src="${c.icon}" alt="${c.sym}" style="width: 20px; height: 20px; border-radius: 50%; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">
-                                <span>${c.sym} + PAXG</span>
+                                <img src="${c.icon}" alt="${c.name}" style="width: 20px; height: 20px; border-radius: 50%; vertical-align: middle; box-shadow: 0 1px 3px rgba(0,0,0,0.12);">
+                                <span>${c.name} + PAXG</span>
                             </span>
-                            ${spotBadge}
+                            ${rightBadge}
                         </div>
                     </div>
                     <div class="c-tri-prices" style="grid-template-columns: repeat(2, 1fr);">
                         <div class="c-tri-price-item">
-                            <span style="color:#059669;">${c.sym} 現價</span>
+                            <span style="color:#059669;">${c.name} 現價</span>
                             <strong id="cprice-${c.sym}">${priceStr}${chgStr}</strong>
                         </div>
                         <div class="c-tri-price-item">
@@ -2603,7 +2653,7 @@
                     </div>
                     <div class="c-ratio-display">
                         <div class="c-ratio-labels">
-                            <span style="color: #059669; display: inline-flex; align-items: center; gap: 4px;"><img src="${c.icon}" alt="${c.sym}" style="width: 12px; height: 12px; border-radius: 50%;"> ${c.sym}: ${coinPct}%</span>
+                            <span style="color: #059669; display: inline-flex; align-items: center; gap: 4px;"><img src="${c.icon}" alt="${c.name}" style="width: 12px; height: 12px; border-radius: 50%;"> ${c.name}: ${coinPct}%</span>
                             <span style="color: #d97706; display: inline-flex; align-items: center; gap: 4px;"><img src="icons/paxg.png" alt="PAXG" style="width: 12px; height: 12px; border-radius: 50%;"> PAXG: ${paxgPct}%</span>
                         </div>
                         <div class="c-prog-track">
@@ -2615,7 +2665,7 @@
                         <strong>機制：</strong>${c.quote}
                     </div>
                     <div class="c-card-footer">
-                        <span>60/40 · 2% 再平衡 (&ge; 350U)</span>
+                        <span>${footerLabel}</span>
                         <button class="c-toggle-btn ${toggleBtnClass}" onclick="toggleCPair(${idx})">${toggleBtnText}</button>
                     </div>
                 </div>
@@ -2824,13 +2874,14 @@
             const spotSymbols = [
                 "BTCUSDT", "ETHUSDT", "PAXGUSDT", "QQQBUSDT",
                 "UNIUSDT", "NEARUSDT", "RAYUSDT", "ZECUSDT",
-                "LINKUSDT", "ENAUSDT", "HYPEUSDT"
+                "LINKUSDT", "ENAUSDT", "HYPEUSDT", "牛来USDT"
             ];
             const res = await fetch(`https://api.binance.com/api/v3/ticker/24hr?symbols=${encodeURIComponent(JSON.stringify(spotSymbols))}`);
             if (res.ok) {
                 const tickers = await res.json();
                 tickers.forEach(t => {
-                    const sym = t.symbol.replace('USDT', '');
+                    const rawSym = t.symbol.replace('USDT', '');
+                    const sym = rawSym === '牛来' ? 'NIULAI' : rawSym;
                     const curPrice = parseFloat(t.lastPrice);
                     const chg = parseFloat(t.priceChangePercent);
                     updateTickerUI(sym, curPrice, chg);
