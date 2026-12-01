@@ -1,5 +1,5 @@
-// Service Worker v23 - Dynamic QQQBUSDT Weekday MA200 Stitch + Streak & Drawdown Radar
-const CACHE_NAME = '5zone-pwa-v23';
+// Service Worker v24 - Replace RAY with PUMP & Reorder 6 Alpha Slots (UNI->LINK->HYPE->ENA->PUMP->ZEC)
+const CACHE_NAME = '5zone-pwa-v24';
 const ASSETS = [
   './',
   './index.html',
@@ -15,7 +15,7 @@ const ASSETS = [
   './icons/hype.png',
   './icons/ena.png',
   './icons/zec.png',
-  './icons/ray.png',
+  './icons/pump.png',
   './icons/link.png',
   './icons/niulai.svg'
 ];
