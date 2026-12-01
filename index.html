@@ -1024,12 +1024,16 @@
         <div class="bstock-risk-radar" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
             <div style="display: flex; align-items: center; gap: 10px;">
                 <div>
-                    <div style="font-weight: 700; font-size: 13.5px; color: #1e293b; display: flex; align-items: center; gap: 8px;">
+                    <div style="font-weight: 700; font-size: 13.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                         <span>納指風控雷達 (QQQB / MA200)</span>
                         <span id="qqqRiskBadge" style="font-size: 11px; padding: 2px 8px; border-radius: 9999px; background: #ecfdf5; color: #059669; font-weight: 700; border: 1px solid #a7f3d0;">均線上方運行</span>
+                        <span id="radarQqqSource" style="font-size: 10.5px; padding: 2px 8px; border-radius: 9999px; background: #f8fafc; color: #64748b; font-weight: 600; border: 1px solid #e2e8f0;">同步中...</span>
                     </div>
-                    <div style="font-size: 12px; color: #64748b; margin-top: 3px;">
+                    <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
                         QQQB 現價 <strong id="radarQqqPrice" style="color: #6366f1;">$--</strong> ｜ 200日均線 <strong id="radarQqqMa200" style="color: #475569;">$--</strong> ｜ 比值 <strong id="radarQqqRatio" style="color: #059669;">--</strong> (偏離幅度 <span id="radarQqqBuffer" style="font-weight: 600; color: #059669;">--</span>)
+                    </div>
+                    <div style="font-size: 11.5px; color: #64748b; margin-top: 3px;">
+                        連破 MA200：<strong id="radarQqqStreak" style="color: #0f172a;">--</strong> ｜ 200日高點回撤：<strong id="radarQqqNowDd" style="color: #0f172a;">--</strong>（本波最大 <span id="radarQqqMaxDd" style="font-weight: 700;">--</span>，高 <span id="radarQqqPeak">$--</span> / 低 <span id="radarQqqTrough">$--</span>）
                     </div>
                 </div>
             </div>
@@ -2245,35 +2249,221 @@
         }
     }
 
-    // --- QQQB 納指 MA200 科技宏觀雷達 ---
-    let qqqHistory200 = [];
-    let currentQqqMa200 = 683.69;
-    let currentQqqRatio = 0.9522;
+    // --- QQQB 納指 MA200 科技宏觀雷達 (QQQ 原生基座 + 幣安 QQQBUSDT 平日 K 線動態拼接) ---
+    let qqqClosedCloses = [];
+    let qqqLastClosedDate = '';
+    let qqqPeakHigh200 = 0;
+    let qqqPostPeakLow200 = 0;
+    let qqqIntradayOpenBar = null;
+    let qqqDataSourceLabel = '預設估值';
+    let hasLiveQqqTick = false;
+    let currentQqqMa200 = 684.32;
+    let currentQqqRatio = 0.9791;
+
+    function computePeakAndTroughFromBars(bars) {
+        if (!bars || bars.length === 0) return { peak: 0, trough: 0 };
+        let peakIdx = 0;
+        for (let i = 1; i < bars.length; i++) {
+            if (bars[i].h > bars[peakIdx].h) peakIdx = i;
+        }
+        const peak = bars[peakIdx].h;
+        let trough = bars[peakIdx].l;
+        for (let i = peakIdx + 1; i < bars.length; i++) {
+            if (bars[i].l < trough) trough = bars[i].l;
+        }
+        return { peak, trough };
+    }
+
+    function computeBelowMa200Streak(closes) {
+        if (!closes || closes.length < 200) return { streak: 0, capped: false };
+        let streak = 0;
+        let rollingSum = 0;
+        for (let i = closes.length - 200; i < closes.length; i++) {
+            rollingSum += closes[i];
+        }
+        for (let idx = closes.length - 1; idx >= 199; idx--) {
+            const ma = rollingSum / 200;
+            if (closes[idx] < ma) {
+                streak++;
+                if (idx > 199) {
+                    rollingSum = rollingSum - closes[idx] + closes[idx - 200];
+                }
+            } else {
+                return { streak, capped: false };
+            }
+        }
+        return { streak, capped: true };
+    }
 
     async function syncQqqMa200() {
-        try {
-            const res = await fetch('./qqq_ma200.json');
-            if (res.ok) {
-                const data = await res.json();
-                if (data.history_200 && data.history_200.length >= 100) {
-                    qqqHistory200 = data.history_200;
-                }
-                if (data.ma200) currentQqqMa200 = parseFloat(data.ma200);
-                if (data.ratio) currentQqqRatio = parseFloat(data.ratio);
-            }
-        } catch(e) {
-            console.warn('Using default QQQ MA200:', e);
+        const nowMs = Date.now();
+        const [jsonRes, bnRes] = await Promise.allSettled([
+            fetch('./qqq_ma200.json', { cache: 'no-cache' }),
+            fetch('https://api.binance.com/api/v3/klines?symbol=QQQBUSDT&interval=1d&limit=1000')
+        ]);
+
+        let jsonData = null;
+        if (jsonRes.status === 'fulfilled' && jsonRes.value.ok) {
+            try { jsonData = await jsonRes.value.json(); } catch (e) {}
         }
+
+        let bnWeekdayClosed = [];
+        let bnOpenWeekday = null;
+        if (bnRes.status === 'fulfilled' && bnRes.value.ok) {
+            try {
+                const klines = await bnRes.value.json();
+                if (Array.isArray(klines)) {
+                    klines.forEach(k => {
+                        const openMs = Number(k[0]);
+                        const closeMs = Number(k[6]);
+                        const dt = new Date(openMs);
+                        const dow = dt.getUTCDay();
+                        if (dow >= 1 && dow <= 5) {
+                            const bar = {
+                                d: dt.toISOString().slice(0, 10),
+                                h: parseFloat(k[2]),
+                                l: parseFloat(k[3]),
+                                c: parseFloat(k[4])
+                            };
+                            if (closeMs < nowMs) {
+                                bnWeekdayClosed.push(bar);
+                            } else {
+                                bnOpenWeekday = bar;
+                            }
+                        }
+                    });
+                }
+            } catch (e) {}
+        }
+
+        qqqIntradayOpenBar = bnOpenWeekday;
+
+        const baseCloses = jsonData
+            ? ((Array.isArray(jsonData.history_250) && jsonData.history_250.length >= 200)
+                ? jsonData.history_250.map(Number)
+                : (Array.isArray(jsonData.history_200) ? jsonData.history_200.map(Number) : []))
+            : [];
+        const baseDate = (jsonData && jsonData.latest_date) ? String(jsonData.latest_date) : '';
+
+        if (bnWeekdayClosed.length >= 200 && (!baseDate || bnWeekdayClosed[bnWeekdayClosed.length - 1].d >= baseDate) && baseCloses.length < 200) {
+            qqqClosedCloses = bnWeekdayClosed.map(b => b.c);
+            qqqLastClosedDate = bnWeekdayClosed[bnWeekdayClosed.length - 1].d;
+            const pt = computePeakAndTroughFromBars(bnWeekdayClosed.slice(-200));
+            qqqPeakHigh200 = pt.peak;
+            qqqPostPeakLow200 = pt.trough;
+            qqqDataSourceLabel = '幣安 QQQBUSDT 平日 K 線';
+        } else if (baseCloses.length >= 200) {
+            const extras = baseDate ? bnWeekdayClosed.filter(b => b.d > baseDate) : [];
+            if (extras.length >= 200) {
+                qqqClosedCloses = extras.map(b => b.c);
+                qqqLastClosedDate = extras[extras.length - 1].d;
+                const pt = computePeakAndTroughFromBars(extras.slice(-200));
+                qqqPeakHigh200 = pt.peak;
+                qqqPostPeakLow200 = pt.trough;
+                qqqDataSourceLabel = '幣安 QQQBUSDT 平日 K 線';
+            } else {
+                qqqClosedCloses = baseCloses.concat(extras.map(b => b.c));
+                qqqLastClosedDate = extras.length > 0 ? extras[extras.length - 1].d : baseDate;
+
+                let peak = Number(jsonData.peak_high_200);
+                let trough = Number(jsonData.post_peak_low_200);
+                const w200 = baseCloses.slice(-200);
+                if (!peak || isNaN(peak)) peak = Math.max(...w200);
+                if (!trough || isNaN(trough)) {
+                    const pIdx = w200.indexOf(Math.max(...w200));
+                    trough = Math.min(...w200.slice(pIdx));
+                }
+                extras.forEach(b => {
+                    if (b.h > peak) {
+                        peak = b.h;
+                        trough = b.l;
+                    } else if (b.l < trough) {
+                        trough = b.l;
+                    }
+                });
+                qqqPeakHigh200 = peak;
+                qqqPostPeakLow200 = trough;
+                qqqDataSourceLabel = extras.length > 0
+                    ? `QQQ基座 + 幣安補齊 ${extras.length} 日`
+                    : 'QQQ原生 + 幣安即時';
+            }
+
+            if (!hasLiveQqqTick && jsonData && jsonData.latest_close && extras.length === 0) {
+                latestPrices['QQQB'] = parseFloat(jsonData.latest_close);
+            } else if (!hasLiveQqqTick && extras.length > 0) {
+                latestPrices['QQQB'] = extras[extras.length - 1].c;
+            }
+        } else if (bnWeekdayClosed.length > 0) {
+            qqqClosedCloses = bnWeekdayClosed.map(b => b.c);
+            qqqLastClosedDate = bnWeekdayClosed[bnWeekdayClosed.length - 1].d;
+            const pt = computePeakAndTroughFromBars(bnWeekdayClosed);
+            qqqPeakHigh200 = pt.peak;
+            qqqPostPeakLow200 = pt.trough;
+            qqqDataSourceLabel = `幣安平日K線 (${bnWeekdayClosed.length}日)`;
+        }
+
+        if (jsonData && jsonData.ma200 && qqqClosedCloses.length < 200) {
+            currentQqqMa200 = parseFloat(jsonData.ma200);
+        }
+        if (jsonData && jsonData.ratio && qqqClosedCloses.length < 200) {
+            currentQqqRatio = parseFloat(jsonData.ratio);
+        }
+
         updateQqqMetrics();
     }
 
     function updateQqqMetrics() {
-        const liveQqqPrice = latestPrices['QQQB'] || 650.99;
-        if (qqqHistory200 && qqqHistory200.length >= 199) {
-            const sumPrior = qqqHistory200.slice(-199).reduce((a, b) => a + b, 0);
-            currentQqqMa200 = (sumPrior + liveQqqPrice) / 200;
+        const fallbackClose = qqqClosedCloses.length > 0 ? qqqClosedCloses[qqqClosedCloses.length - 1] : 670.01;
+        const liveQqqPrice = latestPrices['QQQB'] || fallbackClose;
+
+        const nowDt = new Date();
+        const todayUtc = nowDt.toISOString().slice(0, 10);
+        const dowUtc = nowDt.getUTCDay();
+        const isWeekday = dowUtc >= 1 && dowUtc <= 5;
+        const isUnclosedWeekday = isWeekday && (!qqqLastClosedDate || todayUtc > qqqLastClosedDate);
+
+        if (qqqClosedCloses.length >= 200) {
+            let effectiveCloses;
+            if (isWeekday && todayUtc === qqqLastClosedDate) {
+                effectiveCloses = qqqClosedCloses.slice(0, -1).concat([liveQqqPrice]);
+            } else if (isUnclosedWeekday) {
+                effectiveCloses = qqqClosedCloses.concat([liveQqqPrice]);
+            } else {
+                effectiveCloses = qqqClosedCloses;
+            }
+            const last200 = effectiveCloses.slice(-200);
+            const sum200 = last200.reduce((a, b) => a + b, 0);
+            currentQqqMa200 = sum200 / 200;
+            currentQqqRatio = liveQqqPrice / currentQqqMa200;
+        } else if (qqqClosedCloses.length > 0) {
+            const sumAvail = qqqClosedCloses.reduce((a, b) => a + b, 0);
+            currentQqqMa200 = sumAvail / qqqClosedCloses.length;
             currentQqqRatio = liveQqqPrice / currentQqqMa200;
         }
+
+        const { streak: closedBelowStreak, capped: streakCapped } = computeBelowMa200Streak(qqqClosedCloses);
+        const isLiveBelow = currentQqqRatio < 1.00;
+        const bufferPct = ((currentQqqRatio - 1.0) * 100).toFixed(1);
+
+        let effPeak = qqqPeakHigh200 || liveQqqPrice;
+        let effTrough = qqqPostPeakLow200 || liveQqqPrice;
+        if (qqqIntradayOpenBar && (!qqqLastClosedDate || qqqIntradayOpenBar.d > qqqLastClosedDate)) {
+            if (qqqIntradayOpenBar.h > effPeak) {
+                effPeak = qqqIntradayOpenBar.h;
+                effTrough = qqqIntradayOpenBar.l;
+            } else if (qqqIntradayOpenBar.l < effTrough) {
+                effTrough = qqqIntradayOpenBar.l;
+            }
+        }
+        if (liveQqqPrice > effPeak) {
+            effPeak = liveQqqPrice;
+            effTrough = liveQqqPrice;
+        } else if (liveQqqPrice < effTrough) {
+            effTrough = liveQqqPrice;
+        }
+
+        const nowDdPct = effPeak > 0 ? ((liveQqqPrice - effPeak) / effPeak) * 100 : 0;
+        const maxDdPct = effPeak > 0 ? ((effTrough - effPeak) / effPeak) * 100 : 0;
 
         const elMa = document.getElementById('liveQqqbMa200');
         const elRatio = document.getElementById('liveQqqbRatio');
@@ -2282,15 +2472,23 @@
         const elRadarRatio = document.getElementById('radarQqqRatio');
         const elRadarBuffer = document.getElementById('radarQqqBuffer');
         const elRadarBadge = document.getElementById('qqqRiskBadge');
+        const elRadarSource = document.getElementById('radarQqqSource');
+        const elRadarStreak = document.getElementById('radarQqqStreak');
+        const elRadarNowDd = document.getElementById('radarQqqNowDd');
+        const elRadarMaxDd = document.getElementById('radarQqqMaxDd');
+        const elRadarPeak = document.getElementById('radarQqqPeak');
+        const elRadarTrough = document.getElementById('radarQqqTrough');
 
         if (elMa) elMa.innerText = '$' + currentQqqMa200.toFixed(2);
-        
-        const isBull = currentQqqRatio >= 1.00;
-        const bufferPct = ((currentQqqRatio - 1.0) * 100).toFixed(1);
 
+        const isBull = !isLiveBelow;
+        const streakPlus = streakCapped ? '+' : '';
         if (elRatio) {
             elRatio.style.color = isBull ? '#059669' : '#dc2626';
-            elRatio.innerHTML = `${currentQqqRatio.toFixed(3)} <span style="font-size:11px; color:${isBull ? '#059669':'#dc2626'}; font-weight:normal;">(${isBull ? '均線上方' : '跌破均線'})</span>`;
+            const statusHint = isBull
+                ? '均線上方'
+                : (closedBelowStreak >= 3 ? `連破${closedBelowStreak}${streakPlus}日` : `初破${closedBelowStreak}日`);
+            elRatio.innerHTML = `${currentQqqRatio.toFixed(3)} <span style="font-size:11px; color:${isBull ? '#059669' : '#dc2626'}; font-weight:normal;">(${statusHint})</span>`;
         }
 
         if (elRadarPrice) elRadarPrice.innerText = '$' + liveQqqPrice.toFixed(2);
@@ -2300,8 +2498,13 @@
             elRadarRatio.style.color = isBull ? '#059669' : '#dc2626';
         }
         if (elRadarBuffer) {
-            elRadarBuffer.innerText = (bufferPct >= 0 ? `+${bufferPct}%` : `${bufferPct}%`);
+            elRadarBuffer.innerText = (Number(bufferPct) >= 0 ? `+${bufferPct}%` : `${bufferPct}%`);
             elRadarBuffer.style.color = isBull ? '#059669' : '#dc2626';
+        }
+        if (elRadarSource) {
+            elRadarSource.innerText = qqqLastClosedDate
+                ? `${qqqDataSourceLabel} · 收盤至 ${qqqLastClosedDate}`
+                : qqqDataSourceLabel;
         }
         if (elRadarBadge) {
             if (isBull) {
@@ -2309,13 +2512,38 @@
                 elRadarBadge.style.background = '#ecfdf5';
                 elRadarBadge.style.color = '#059669';
                 elRadarBadge.style.borderColor = '#a7f3d0';
-            } else {
-                elRadarBadge.innerText = '破線停加碼 · 續抱運行';
+            } else if (closedBelowStreak >= 3) {
+                elRadarBadge.innerText = `連破 ${closedBelowStreak}${streakPlus} 日 · 停加碼續抱`;
                 elRadarBadge.style.background = '#fffbeb';
                 elRadarBadge.style.color = '#b45309';
                 elRadarBadge.style.borderColor = '#fde68a';
+            } else {
+                elRadarBadge.innerText = `初破均線 (${closedBelowStreak}日，連3日停加碼)`;
+                elRadarBadge.style.background = '#fefce8';
+                elRadarBadge.style.color = '#a16207';
+                elRadarBadge.style.borderColor = '#fde047';
             }
         }
+        if (elRadarStreak) {
+            if (closedBelowStreak > 0) {
+                const liveTag = (isUnclosedWeekday && isLiveBelow) ? '（今日盤中續低）' : '';
+                elRadarStreak.innerText = `已連破 ${closedBelowStreak}${streakPlus} 交易日${liveTag}`;
+                elRadarStreak.style.color = closedBelowStreak >= 3 ? '#b45309' : '#a16207';
+            } else {
+                elRadarStreak.innerText = (isUnclosedWeekday && isLiveBelow) ? '0 日（今日盤中初破）' : '0 日（站穩上方）';
+                elRadarStreak.style.color = isLiveBelow ? '#a16207' : '#059669';
+            }
+        }
+        if (elRadarNowDd) {
+            elRadarNowDd.innerText = `${nowDdPct.toFixed(2)}%`;
+            elRadarNowDd.style.color = nowDdPct <= -10 ? '#dc2626' : '#0f172a';
+        }
+        if (elRadarMaxDd) {
+            elRadarMaxDd.innerText = `${maxDdPct.toFixed(2)}%`;
+            elRadarMaxDd.style.color = maxDdPct <= -20 ? '#b91c1c' : '#475569';
+        }
+        if (elRadarPeak) elRadarPeak.innerText = '$' + effPeak.toFixed(2);
+        if (elRadarTrough) elRadarTrough.innerText = '$' + effTrough.toFixed(2);
     }
 
     // --- 批次 DOM 更新調度器 (Batch DOM Updates via requestAnimationFrame) ---
@@ -2323,6 +2551,7 @@
     let rafScheduled = false;
 
     function queuePriceUpdate(sym, curPrice, chg) {
+        if (sym === 'QQQB') hasLiveQqqTick = true;
         latestPrices[sym] = curPrice;
         if (typeof chg === 'number') latest24hChange[sym] = chg;
         pendingPriceUpdates[sym] = { curPrice, chg };

@@ -1,5 +1,5 @@
-// Service Worker v22 - Pure Spot Architecture (6 Core Alpha + Niulai/PAXG Lottery Slot)
-const CACHE_NAME = '5zone-pwa-v22';
+// Service Worker v23 - Dynamic QQQBUSDT Weekday MA200 Stitch + Streak & Drawdown Radar
+const CACHE_NAME = '5zone-pwa-v23';
 const ASSETS = [
   './',
   './index.html',
