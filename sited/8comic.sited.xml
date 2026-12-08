@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<sited>
+<sited ver="2">
     <meta>
         <title>無限動漫</title>
         <intro>8comic僅作為免費閱覽平臺，如涉及他方權益，請聯絡：comictocomic@hotmail.com</intro>
@@ -80,14 +80,61 @@
     function list_parse(url, html) {
         const $ = cheerio.load(html);
         var list = [];
-        $('.row a.comicpic_col6, .row a[title]').each(function(index) {
-            var $$ = cheerio.load($(this).html());
-			list.push({
-				name: gbk2big5.traditionalized($$('.comicpic_col6_name, .cat2_list_name').text().trim()),
-				logo: 'https://www.8comic.com' + $$('img').attr('src'),
-				url: "https://www.8comic.com" + $(this).attr('href')
-			});
+        var seen = {};
+
+        function normalizeUrl(u) {
+            if (!u) return '';
+            if (u.startsWith('http://') || u.startsWith('https://')) return u;
+            if (u.startsWith('//')) return 'https:' + u;
+            return 'https://www.8comic.com' + (u.startsWith('/') ? u : '/' + u);
+        }
+
+        $('.cu-card').each(function() {
+            var card = $(this);
+            var $$ = cheerio.load(card.html() || '');
+            var href = card.attr('href') || $$('a.cu-cover').attr('href') || $$('a.cu-title').attr('href') || $$('a').attr('href') || '';
+            if (!href) return;
+
+            var fullUrl = normalizeUrl(href);
+            if (seen[fullUrl]) return;
+
+            var name = ($$('.cu-title').text() || $$('a.cu-cover').attr('title') || $$('img').attr('alt') || '').trim();
+            if (!name) return;
+
+            var imgEl = $$('img');
+            var rawSrc = imgEl.attr('data-cc-src') || imgEl.attr('data-src') || imgEl.attr('src') || '';
+            if (rawSrc.includes('cover-placeholder')) {
+                rawSrc = imgEl.attr('data-cc-src') || imgEl.attr('data-src') || '';
+            }
+
+            seen[fullUrl] = true;
+            var item = {
+                name: gbk2big5.traditionalized(name),
+                url: fullUrl
+            };
+            if (rawSrc) {
+                item.logo = normalizeUrl(rawSrc);
+            }
+            list.push(item);
         });
+
+        // 舊版排版後備
+        if (list.length === 0) {
+            $('.row a.comicpic_col6, .row a[title]').each(function() {
+                var $$ = cheerio.load($(this).html() || '');
+                var href = $(this).attr('href');
+                var name = $$('.comicpic_col6_name, .cat2_list_name').text().trim();
+                var src = $$('img').attr('src');
+                if (href && name) {
+                    list.push({
+                        name: gbk2big5.traditionalized(name),
+                        logo: normalizeUrl(src),
+                        url: normalizeUrl(href)
+                    });
+                }
+            });
+        }
+
         return JSON.stringify(list);
     }
 
