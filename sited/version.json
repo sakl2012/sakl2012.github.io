@@ -20,13 +20,6 @@
       "ver": 2
     },
     {
-      "fileName": "anime1.sited.xml",
-      "url": "anime1.me",
-      "updateUrl": "https://sakl2012.github.io/sited/anime1.sited.xml",
-      "sha256": "fc71d5ee97728d5673cfc408003832ecd72d88e78e2cb6a29aa1b6b4498c1743",
-      "ver": 2
-    },
-    {
       "fileName": "av01.sited.xml",
       "url": "av01.media",
       "updateUrl": "https://sakl2012.github.io/sited/av01.sited.xml",
@@ -93,8 +86,8 @@
       "fileName": "ttkan.sited.xml",
       "url": "ttkan.co",
       "updateUrl": "https://sakl2012.github.io/sited/ttkan.sited.xml",
-      "sha256": "81826783074af96907f343c7d4520eb5e92d6597e993e77a8eca2fd6c0836c48",
-      "ver": 1
+      "sha256": "13e72505bd72834a128453a6d3902ac5d34f8bae6e7f15933a7c57c53b44771b",
+      "ver": 2
     },
     {
       "fileName": "wnacg.sited.xml",

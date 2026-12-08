@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<sited>
+<sited ver="2">
     <meta>
         <title>天天看小說</title>
         <intro></intro>
@@ -29,7 +29,7 @@
             <item title="現言" url="https://www.ttkan.co/api/nq/amp_novel_list?type=yanqing&amp;page=@page&amp;limit=100&amp;language=tw"/>
             <item title="其它" url="https://www.ttkan.co/api/nq/amp_novel_list?type=qita&amp;page=@page&amp;limit=100&amp;language=tw"/>
         </tags>
-        <book parse="book_parse_api_response"/>
+        <book parseUrl="book_parse_url" parse="book_parse_api_response"/>
         <section parse="section_parse"/>
     </main>
 
@@ -62,16 +62,49 @@
         return JSON.stringify(list);
     }
 
+    function book_parse_url(url, html) {
+        const match = url.match(/\/chapters\/([^/?#]+)/);
+        if (match && match[1]) {
+            return JSON.stringify([
+                url,
+                "https://www.ttkan.co/api/nq/amp_novel_chapters?language=tw&novel_id=" + match[1]
+            ]);
+        }
+        return JSON.stringify([url]);
+    }
+
     function book_parse_api_response(url, html) {
+        if (url.indexOf("amp_novel_chapters") !== -1 || html.trim().charAt(0) === "{") {
+            try {
+                const data = JSON.parse(html);
+                const m = url.match(/novel_id=([^&]+)/);
+                const novelId = m ? m[1] : "";
+                const items = Array.isArray(data.items) ? data.items : [];
+                const sections = items.map(function(item) {
+                    return {
+                        name: gbk2big5.traditionalized(item.chapter_name || ("第" + item.chapter_id + "章")),
+                        url: "https://www.ttkan.co/novel/pagea/" + novelId + "_" + item.chapter_id + ".html"
+                    };
+                });
+                return JSON.stringify({
+                    name: "",
+                    sections: sections
+                });
+            } catch (e) {
+                return JSON.stringify({ name: "", sections: [] });
+            }
+        }
+
         var $ = cheerio.load(html);
         var sections = [];
         $(".full_chapters a").each(function(){
-            if ($(this).attr("href").match(/https/)) sections.push({name: $(this).text(), url: $(this).attr("href")});
+            var href = $(this).attr("href") || "";
+            if (href.match(/https/)) sections.push({name: gbk2big5.traditionalized($(this).text()), url: href});
         });
         var book = {
             name: gbk2big5.traditionalized($("h1").text().trim()),
-			logo: $(".novel_info amp-img").attr('src'),
-			intro: gbk2big5.traditionalized($(".description").text().trim()),
+            logo: $(".novel_info amp-img").attr('src'),
+            intro: gbk2big5.traditionalized($(".description").text().trim()),
             sections: sections
         };
         return JSON.stringify(book);
@@ -81,10 +114,11 @@
         var $ = cheerio.load(html);
         var data = [];
         $("h1").each(function(){
-            data.push({t: "text", d: $(this).text().trim(), b:1, a:"center", s:2});
+            data.push({t: "text", d: gbk2big5.traditionalized($(this).text().trim()), b:1, a:"center", s:2});
         });
         $(".content p").each(function(){
-            data.push({t: "text", d: $(this).text().trim()});
+            var txt = $(this).text().trim();
+            if (txt) data.push({t: "text", d: gbk2big5.traditionalized(txt)});
         });
         return JSON.stringify({type:"article", data: data});
     }
