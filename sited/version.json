@@ -1,9 +1,9 @@
 {
-  "versionCode": 17,
-  "versionName": "1.2.14",
+  "versionCode": 18,
+  "versionName": "1.2.15",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "1cda79b12f0805bbcef8ccf00327ce67b1d3597604526e502e2da91c991025ba",
-  "changelog": "1. 修復 BT/原生影片全螢幕播放時，頂部標題狀態列與右下角下一章按鈕不會自動隱藏的問題（改為跟隨播放器控制列自動顯示/隱藏）\n2. 修復含 URL 編碼或磁力連結參數的章節（如蜜柑計畫）因導航雙重解碼導致比對失敗、點選任意集數都跳回最後一集的問題",
+  "apkSha256": "a40716f3436cd431052ab1c81fcf881e6c7bf9ec25c10894974718638d5fe124",
+  "changelog": "1. 全面更新 App 啟動圖示為全新設計的「戴眼鏡看書灰色倉鼠」Adaptive Icon 與全解析度 mipmap 圖示",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
