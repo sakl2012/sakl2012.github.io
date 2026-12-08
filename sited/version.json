@@ -1,9 +1,9 @@
 {
-  "versionCode": 14,
-  "versionName": "1.2.11",
+  "versionCode": 15,
+  "versionName": "1.2.12",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "05bbc5851785038536af7bafb9d62aa3ed5a73fed200cb4120eb7c968187af39",
-  "changelog": "1. 最佳化 BT 原生閃退診斷器：完整讀取系統 Tombstone 並過濾非崩潰系統執行緒，精準提取 libtorrent4j.so C++ 函式符號與前後堆疊以鎖定 SIGSEGV 根因",
+  "apkSha256": "bbb9a2e22bb596ba89eb9a8044b68fca87c1b39640af81cd8c2ca4c32fe999f5",
+  "changelog": "1. 修復 BT 磁連原生 SIGSEGV (torrent_handle_is_valid) 閃退：不再快取 AddTorrentAlert / MetadataReceivedAlert 回傳的暫時性非擁有指標 TorrentHandle，改存 InfoHash 並透過 SessionManager.find(Sha1Hash) 即時取得受管句柄",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
