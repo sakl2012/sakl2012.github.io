@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<sited ver="1">
+<sited ver="2">
     <meta>
         <title>蜜柑計畫 Mikan</title>
         <intro>Mikan Project - 新番動漫磁力訂閱與邊下邊播平台</intro>
@@ -186,6 +186,26 @@
             return m && m[1] ? resolveUrl(m[1]) : null;
         }
 
+        function extractEpTag(name) {
+            if (!name) return "";
+            let m = name.match(/(?:^|[\s\[\【\-])(\d{1,3}\s*[\-~]\s*\d{1,3})(?=[\s\]\】]|$)/);
+            if (m && m[1]) return "【第" + m[1].replace(/\s+/g, "") + "集 合集】 ";
+
+            m = name.match(/第\s*(\d{1,4}(?:\.\d+)?)\s*[話话集]/);
+            if (m && m[1]) return "【第" + m[1] + "集】 ";
+
+            m = name.match(/\s-\s*(\d{1,4}(?:\.\d+)?(?:v\d+)?)(?=\s|[\[\【]|$)/i);
+            if (m && m[1]) return "【第" + m[1] + "集】 ";
+
+            m = name.match(/[\[\【]\s*(\d{1,4}(?:\.\d+)?(?:v\d+)?)\s*[\]\】]/i);
+            if (m && m[1]) return "【第" + m[1] + "集】 ";
+
+            m = name.match(/\b(EP|E|SP|OVA)(\d{1,4}(?:v\d+)?)\b/i);
+            if (m && m[1] && m[2]) return "【" + m[1].toUpperCase() + m[2] + "】 ";
+
+            return "";
+        }
+
         function book_parse(url, html) {
             const $ = cheerio.load(html);
 
@@ -236,6 +256,7 @@
             $('table.table-striped').each(function(tableIdx) {
                 const groupName = subgroupNames[tableIdx] || "字幕組資源";
                 const $$ = cheerio.load($(this).html() || "");
+                let groupSections = [];
                 $$('tr').each(function() {
                     const $$$ = cheerio.load($$(this).html() || "");
                     const epLink = $$$('a.magnet-link-wrap').first();
@@ -247,16 +268,23 @@
 
                     if (epName && magnetUrl) {
                         const cleanMag = magnetUrl.replace(/&amp;/g, '&');
-                        const displayTitle = (sizeText && (sizeText.indexOf("MB") !== -1 || sizeText.indexOf("GB") !== -1))
-                            ? "[" + sizeText + "] " + epName
-                            : epName;
-                        sections.push({
+                        const epTag = extractEpTag(epName);
+                        const shortName = epName.replace(/^[\[\【][^\]\】]+[\]\】]\s*/, '').trim() || epName;
+                        const sizePrefix = (sizeText && (sizeText.indexOf("MB") !== -1 || sizeText.indexOf("GB") !== -1))
+                            ? "[" + sizeText + "] "
+                            : "";
+                        const displayTitle = epTag + sizePrefix + shortName;
+                        groupSections.push({
                             group: groupName,
                             name: gbk2big5.traditionalized(displayTitle),
                             url: cleanMag
                         });
                     }
                 });
+                groupSections.reverse();
+                for (let k = 0; k < groupSections.length; k++) {
+                    sections.push(groupSections[k]);
+                }
             });
 
             return JSON.stringify({
