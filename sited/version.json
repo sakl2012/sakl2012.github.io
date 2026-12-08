@@ -1,9 +1,9 @@
 {
-  "versionCode": 25,
-  "versionName": "1.2.22",
+  "versionCode": 26,
+  "versionName": "1.2.23",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "e34b2ae13a22b3127a0a585a94977b8adcabb3892c8e14caa9a0fc1e66ee3378",
-  "changelog": "移除插件側邊欄上方冗餘的「快速切換插件」橫向頭像列，保留簡潔的垂直插件清單，提升遙控器上下選取體驗",
+  "apkSha256": "e8666d68d6e75f47acbb3d1d92fe828c5cab890dc233c87f6739ceee778480c4",
+  "changelog": "1. 修復 AV01.tv 影片串流無法播放問題（補上 segment_path=hls 參數以對應 CDN 新路徑，並支援點擊重試時重新取得授權 Token）\n2. 為內建影片播放器加上自動隱藏的頂部標題列（含返回鍵、影片名稱與橫豎螢幕切換按鈕，與播放器控制列同步顯示／隱藏）",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
