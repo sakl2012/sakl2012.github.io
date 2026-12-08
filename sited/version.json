@@ -1,9 +1,9 @@
 {
-  "versionCode": 6,
-  "versionName": "1.2.3",
+  "versionCode": 7,
+  "versionName": "1.2.4",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "20d482f5154ff2d9a05a4684d9b8dfbb9b4aa120626a91968d05978f035613f8",
-  "changelog": "1. 修復內建影片播放器全螢幕時上方標題欄與系統狀態列未隱藏，以及全螢幕視窗背景半透明變暗遮罩問題\n2. 修復無限動漫 (8comic) 新版網頁排版解析\n3. 影片播放器僅在真的有下一集時顯示「下一章」按鈕",
+  "apkSha256": "3d7c3f512dee0806b8d83303ee52ecdf27e910a6b5a4c9dacf78fc8a1dee632b",
+  "changelog": "1. 修復 AV01.tv 嗅探到的 .m3u8 無法以內建播放器播放的問題（自動解析 CDN 授權令牌與最高畫質分流，並過濾無效分片）\n2. 修復內建影片播放器全螢幕時上方標題欄與系統狀態列未隱藏，以及全螢幕視窗背景半透明變暗遮罩問題\n3. 修復無限動漫 (8comic) 新版網頁排版解析",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
