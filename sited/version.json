@@ -1,9 +1,9 @@
 {
-  "versionCode": 12,
-  "versionName": "1.2.9",
+  "versionCode": 13,
+  "versionName": "1.2.10",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "bcbc04103c23308fde542194968e7232713563a0fdcf6f97bd5d33b57ad5534c",
-  "changelog": "1. 升級 libtorrent4j 至 2.1.0-39 並切換為 POSIX Disk I/O（SessionParams.setPosixDiskIO），避免 Android mmap 造成的原生閃退\n2. 將種子 Metadata 解析完全移出 AlertListener 原生執行緒，並改為每次即時透過 TorrentHandle 取得有效 TorrentInfo（不長期快取非擁有指標），修復解析 Metadata 後閃退問題",
+  "apkSha256": "775edf2b0b8993bdca9f1aa4ce0b370ffa0097cda51dcf31c10981fedc8e05d5",
+  "changelog": "1. 新增免權限 BT 閃退診斷記錄器（記錄 P2P 各階段追蹤點、Java 未捕獲例外與 Android 11+ 原生崩潰訊號/堆疊），並在磁連畫面提供一鍵「複製診斷紀錄」以利精準定位閃退根因",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
