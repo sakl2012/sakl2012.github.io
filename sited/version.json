@@ -1,9 +1,9 @@
 {
-  "versionCode": 22,
-  "versionName": "1.2.19",
+  "versionCode": 23,
+  "versionName": "1.2.20",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "77f2c3a278cb956c125477ffdb2c67d4db70d0c8a0910e3b9f0b2bd3fce4357f",
-  "changelog": "1. 新增 Google TV 全域高對比遙控器焦點框（3dp 亮天藍外框＋微亮底色），按鈕、導覽列、卡片移動焦點一目了然\n2. 修復 Google TV 詳情／選集頁無法用遙控器往下滑動的問題（縮減橫向／電視版封面高度並自動將初始焦點移入內容區）\n3. 在電視模式下自動停用手指下拉重整（PullToRefreshBox），根除按上鍵時誤彈出重整轉圈圖示的問題",
+  "apkSha256": "b60fb58a0c0ed886a8fb34c27c098f7f500e4dec5de7244a8552c188828ba6c4",
+  "changelog": "1. 修復插件側邊欄未開啟時遙控器按左鍵會誤選到隱藏按鈕的問題\n2. 為頂部列、導覽列、插件側邊欄、搜尋頁（麥克風／搜尋按鈕／新增按鈕與已建立的搜尋標籤）加上醒目 3dp 亮天藍焦點外框\n3. 為影片播放器所有控制按鈕與進度條加上亮天藍焦點外框，並支援遙控器焦點移至進度條直接按左右鍵調整播放進度（每次 10 秒）\n4. 修復蜜柑動畫各季度新番標籤解析失敗問題（支援插件自訂 tagParse 並升級 mikan.sited.xml v3）\n5. 修復設定頁面遙控器移至「網格欄數」滑桿後無法繼續往下選擇內容快取與版本更新的問題，並為設定頁所有選項加上亮天藍焦點外框",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
@@ -65,8 +65,8 @@
       "fileName": "mikan.sited.xml",
       "url": "mikanani.me",
       "updateUrl": "https://sakl2012.github.io/sited/mikan.sited.xml",
-      "sha256": "e1b7f9d1946041f0ad5be450ba9152760f0363a7bb38e78a6fc67edc51f33970",
-      "ver": 2
+      "sha256": "fccdbefbe913124cc99dcafe625cf8b300cf602654d8ae0761add4cfbfc48efe",
+      "ver": 3
     },
     {
       "fileName": "nyaa.sited.xml",

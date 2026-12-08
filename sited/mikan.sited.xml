@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<sited ver="2">
+<sited ver="3">
     <meta>
         <title>蜜柑計畫 Mikan</title>
         <intro>Mikan Project - 新番動漫磁力訂閱與邊下邊播平台</intro>
@@ -129,6 +129,10 @@
                 return JSON.stringify(list);
             }
             return home_list_parse(url, html);
+        }
+
+        function list_parse(url, html) {
+            return tag_list_parse(url, html);
         }
 
         function search_parse(url, html) {
