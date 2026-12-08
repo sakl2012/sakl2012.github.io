@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<sited ver="1">
+<sited ver="2">
     <meta>
         <title>AV01.tv</title>
         <intro>AV01.tv 高畫質免費日本AV線上串流</intro>
@@ -114,6 +114,14 @@
         }
 
         function section_parse(url, html) {
+            const match = url.match(/\/video\/(\d+)/);
+            if (match && match[1]) {
+                return JSON.stringify({
+                    type: "video",
+                    data: "https://www.av01.media/api/v1/videos/" + match[1] + "/manifest/master.m3u8",
+                    referer: "https://www.av01.media/"
+                });
+            }
             return JSON.stringify({
                 type: "webview",
                 data: url
