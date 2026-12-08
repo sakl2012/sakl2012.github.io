@@ -1,9 +1,9 @@
 {
-  "versionCode": 15,
-  "versionName": "1.2.12",
+  "versionCode": 16,
+  "versionName": "1.2.13",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "bbb9a2e22bb596ba89eb9a8044b68fca87c1b39640af81cd8c2ca4c32fe999f5",
-  "changelog": "1. 修復 BT 磁連原生 SIGSEGV (torrent_handle_is_valid) 閃退：不再快取 AddTorrentAlert / MetadataReceivedAlert 回傳的暫時性非擁有指標 TorrentHandle，改存 InfoHash 並透過 SessionManager.find(Sha1Hash) 即時取得受管句柄",
+  "apkSha256": "0dff22e34d0dc579ad60de94e491f76df8a25c1c18a3ffe571de74236c2d5b38",
+  "changelog": "1. 最佳化 BT P2P 節點探索設定：顯式設定 DHT Bootstrap 節點、同時廣播所有 Tracker（announce_to_all_trackers / announce_to_all_tiers）、啟用 UPnP/NAT-PMP/LSD，並移除 AUTO_MANAGED/PAUSED 旗標\n2. 新增 DHT 路由表就緒後自動補發宣告與每 15 秒自動重試機制，並顯示即時狀態與候選節點數；診斷框新增關閉按鈕",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
