@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sited ver="1">
+    <meta>
+        <title>AV01.tv</title>
+        <intro>AV01.tv 高畫質免費日本AV線上串流</intro>
+        <author>sakl2012</author>
+        <encode>utf-8</encode>
+        <url>av01.media</url>
+        <updateUrl>https://sakl2012.github.io/sited/av01.sited.xml</updateUrl>
+        <hide/>
+    </meta>
+
+    <main>
+        <home url="https://www.av01.media/api/v1/videos/types/combined?hottest_page=1&amp;hottest_limit=20&amp;latest_page=1&amp;latest_limit=20" parse="home_list_parse" referer="https://www.av01.media/"/>
+        <tags tagParse="list_parse" referer="https://www.av01.media/">
+            <item group="精選榜單" title="最新上架" url="https://www.av01.media/api/v1/videos/types/latest?page=@page&amp;limit=20"/>
+            <item group="精選榜單" title="熱門排行" url="https://www.av01.media/api/v1/videos/types/hottest?page=@page&amp;limit=20"/>
+
+            <item group="熱門標籤" title="HD高畫質" url="https://www.av01.media/api/v1/videos/tag/314590?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="4K" url="https://www.av01.media/api/v1/videos/tag/527309?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="中出內射" url="https://www.av01.media/api/v1/videos/tag/1?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="巨乳" url="https://www.av01.media/api/v1/videos/tag/2?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="素人" url="https://www.av01.media/api/v1/videos/tag/424?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="人妻主婦" url="https://www.av01.media/api/v1/videos/tag/3?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="美少女" url="https://www.av01.media/api/v1/videos/tag/94?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="熟女" url="https://www.av01.media/api/v1/videos/tag/599?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="痴女" url="https://www.av01.media/api/v1/videos/tag/26?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="NTR戴綠帽" url="https://www.av01.media/api/v1/videos/tag/6?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="潮吹" url="https://www.av01.media/api/v1/videos/tag/127?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="口交" url="https://www.av01.media/api/v1/videos/tag/166?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="主觀視角" url="https://www.av01.media/api/v1/videos/tag/280?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="情色自拍" url="https://www.av01.media/api/v1/videos/tag/314685?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="3P・4P" url="https://www.av01.media/api/v1/videos/tag/4?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="女高中生" url="https://www.av01.media/api/v1/videos/tag/137?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="乳交" url="https://www.av01.media/api/v1/videos/tag/13?page=@page&amp;limit=20"/>
+            <item group="熱門標籤" title="騎乘位" url="https://www.av01.media/api/v1/videos/tag/106?page=@page&amp;limit=20"/>
+
+            <item group="熱門片商" title="FC2" url="https://www.av01.media/api/v1/videos/maker/52660?page=@page&amp;limit=20"/>
+            <item group="熱門片商" title="SOD" url="https://www.av01.media/api/v1/videos/maker/66?page=@page&amp;limit=20"/>
+            <item group="熱門片商" title="MOODYZ" url="https://www.av01.media/api/v1/videos/maker/14?page=@page&amp;limit=20"/>
+            <item group="熱門片商" title="Madonna" url="https://www.av01.media/api/v1/videos/maker/112?page=@page&amp;limit=20"/>
+            <item group="熱門片商" title="PRESTIGE" url="https://www.av01.media/api/v1/videos/maker/31?page=@page&amp;limit=20"/>
+            <item group="熱門片商" title="S1" url="https://www.av01.media/api/v1/videos/maker/77?page=@page&amp;limit=20"/>
+            <item group="熱門片商" title="IDEA POCKET" url="https://www.av01.media/api/v1/videos/maker/43?page=@page&amp;limit=20"/>
+            <item group="熱門片商" title="ATTACKERS" url="https://www.av01.media/api/v1/videos/maker/588?page=@page&amp;limit=20"/>
+            <item group="熱門片商" title="Hunter" url="https://www.av01.media/api/v1/videos/maker/911?page=@page&amp;limit=20"/>
+            <item group="熱門片商" title="FALENO" url="https://www.av01.media/api/v1/videos/maker/14850?page=@page&amp;limit=20"/>
+        </tags>
+        <search method="post" parse="list_parse" referer="https://www.av01.media/" url="https://www.av01.media/api/v1/videos/search?lang=tw#post={&quot;query&quot;:&quot;@key&quot;,&quot;pagination&quot;:{&quot;page&quot;:@page,&quot;limit&quot;:20}}"/>
+        <section parse="section_parse"/>
+    </main>
+
+    <require>
+        <item url="https://sakl2012.github.io/sited/cheerio.js" lib="cheerio"/>
+        <item url="https://sakl2012.github.io/sited/gbk2big5.js" lib="gbk2big5"/>
+    </require>
+
+    <script>
+        <![CDATA[
+        function safeTraditionalize(text) {
+            if (!text) return "";
+            if (typeof gbk2big5 !== "undefined" && typeof gbk2big5.traditionalized === "function") {
+                return gbk2big5.traditionalized(text);
+            }
+            return text;
+        }
+
+        function formatVideo(v, group) {
+            const rawTitle = (v.title_translations && (v.title_translations.tw || v.title_translations.hk || v.title_translations.cn)) || v.title || "";
+            const fullTitle = v.dvd_id ? ("[" + v.dvd_id + "] " + rawTitle) : rawTitle;
+            const item = {
+                name: safeTraditionalize(fullTitle.trim()),
+                logo: "https://files.iw01.xyz/covers/" + v.id + "/640.jpg",
+                url: "https://www.av01.media/tw/video/" + v.id
+            };
+            if (group) {
+                item.group = group;
+            }
+            return item;
+        }
+
+        function home_list_parse(url, jsonText) {
+            try {
+                const data = JSON.parse(jsonText);
+                const list = [];
+                if (data.hottest_videos && Array.isArray(data.hottest_videos.videos)) {
+                    data.hottest_videos.videos.forEach(function(v) {
+                        list.push(formatVideo(v, "熱門排行"));
+                    });
+                }
+                if (data.latest_videos && Array.isArray(data.latest_videos.videos)) {
+                    data.latest_videos.videos.forEach(function(v) {
+                        list.push(formatVideo(v, "最新上架"));
+                    });
+                }
+                return JSON.stringify(list);
+            } catch (e) {
+                return JSON.stringify([]);
+            }
+        }
+
+        function list_parse(url, jsonText) {
+            try {
+                const data = JSON.parse(jsonText);
+                if (!data || !Array.isArray(data.videos)) {
+                    return JSON.stringify([]);
+                }
+                return JSON.stringify(data.videos.map(function(v) {
+                    return formatVideo(v, null);
+                }));
+            } catch (e) {
+                return JSON.stringify([]);
+            }
+        }
+
+        function section_parse(url, html) {
+            return JSON.stringify({
+                type: "webview",
+                data: url
+            });
+        }
+        ]]>
+    </script>
+
+    <WebViewInjection>
+        <![CDATA[
+        javascript:(function() {
+            var intervalId = null;
+
+            function runInjection() {
+                try {
+                    var player = document.querySelector('.plyr, .aspect-video, video');
+                    if (player) {
+                        document.body.style.visibility = 'hidden';
+                        document.body.style.background = '#000';
+
+                        var current = player;
+                        while (current && current.tagName !== 'BODY') {
+                            current.style.visibility = 'visible';
+                            var siblings = Array.from(current.parentNode.children);
+                            siblings.forEach(function(sibling) {
+                                if (sibling !== current) {
+                                    sibling.style.display = 'none';
+                                }
+                            });
+                            current = current.parentElement;
+                        }
+
+                        document.body.style.visibility = 'visible';
+                        document.body.style.margin = '0';
+                        document.body.style.padding = '0';
+                        return true;
+                    }
+                    return false;
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            intervalId = setInterval(function() {
+                if (runInjection()) {
+                    clearInterval(intervalId);
+                }
+            }, 1000);
+
+            setTimeout(function() {
+                if (intervalId !== null) {
+                    clearInterval(intervalId);
+                }
+            }, 15000);
+        })();
+        ]]>
+    </WebViewInjection>
+</sited>

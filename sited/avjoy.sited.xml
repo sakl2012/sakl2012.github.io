@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<sited ver="1">
+    <meta>
+        <title>AVJOY</title>
+        <intro>AVJOY 免費高清日本AV與中文字幕線上看</intro>
+        <author>sakl2012</author>
+        <encode>utf-8</encode>
+        <url>avjoy.me</url>
+        <updateUrl>https://sakl2012.github.io/sited/avjoy.sited.xml</updateUrl>
+        <hide/>
+    </meta>
+
+    <main>
+        <home url="https://avjoy.me/" parse="home_list_parse"/>
+        <tags tagParse="list_parse">
+            <item group="排序" title="最新" url="https://avjoy.me/videos?o=mr&amp;page=@page"/>
+            <item group="排序" title="最受歡迎" url="https://avjoy.me/videos?o=mv&amp;page=@page"/>
+            <item group="排序" title="最高評分" url="https://avjoy.me/videos?o=tr&amp;page=@page"/>
+            <item group="排序" title="最愛" url="https://avjoy.me/videos?o=tf&amp;page=@page"/>
+            <item group="排序" title="精選" url="https://avjoy.me/videos?type=featured&amp;page=@page"/>
+
+            <item group="分類" title="JAV・日本AV" url="https://avjoy.me/videos/jav?page=@page"/>
+            <item group="分類" title="China・中國" url="https://avjoy.me/videos/china?page=@page"/>
+            <item group="分類" title="Asian・亞洲" url="https://avjoy.me/videos/asian?page=@page"/>
+            <item group="分類" title="Japan・日本" url="https://avjoy.me/videos/japan?page=@page"/>
+            <item group="分類" title="Uncensored・無修正" url="https://avjoy.me/videos/uncensored?page=@page"/>
+            <item group="分類" title="Pornstar・AV女優" url="https://avjoy.me/videos/pornstar?page=@page"/>
+            <item group="分類" title="Big Tits・巨乳" url="https://avjoy.me/videos/big-tits?page=@page"/>
+            <item group="分類" title="Amateur・素人" url="https://avjoy.me/videos/amateur?page=@page"/>
+
+            <item group="熱門標籤" title="中文字幕" url="https://avjoy.me/search/videos/中文字幕?page=@page"/>
+            <item group="熱門標籤" title="無碼破解" url="https://avjoy.me/search/videos/無碼破解?page=@page"/>
+            <item group="熱門標籤" title="無碼中文字幕" url="https://avjoy.me/search/videos/無碼中文字幕?page=@page"/>
+            <item group="熱門標籤" title="台灣" url="https://avjoy.me/search/videos/台灣?page=@page"/>
+            <item group="熱門標籤" title="國產AV" url="https://avjoy.me/search/videos/國產av?page=@page"/>
+            <item group="熱門標籤" title="FC2" url="https://avjoy.me/search/videos/fc2?page=@page"/>
+            <item group="熱門標籤" title="SWAG" url="https://avjoy.me/search/videos/Swag?page=@page"/>
+            <item group="熱門標籤" title="自拍" url="https://avjoy.me/search/videos/自拍?page=@page"/>
+        </tags>
+        <search parse="list_parse" url="https://avjoy.me/search/videos/@key?page=@page"/>
+        <section parse="section_parse"/>
+    </main>
+
+    <require>
+        <item url="https://sakl2012.github.io/sited/cheerio.js" lib="cheerio"/>
+        <item url="https://sakl2012.github.io/sited/gbk2big5.js" lib="gbk2big5"/>
+    </require>
+
+    <script>
+        <![CDATA[
+        const baseUrl = "https://avjoy.me";
+
+        function safeTraditionalize(text) {
+            if (!text) return "";
+            if (typeof gbk2big5 !== "undefined" && typeof gbk2big5.traditionalized === "function") {
+                return gbk2big5.traditionalized(text);
+            }
+            return text;
+        }
+
+        function normalizeUrl(href) {
+            if (!href) return "";
+            if (href.startsWith("http://") || href.startsWith("https://")) return href;
+            if (href.startsWith("//")) return "https:" + href;
+            return baseUrl + (href.startsWith("/") ? href : "/" + href);
+        }
+
+        function extractCards($container, groupName, seenMap) {
+            const items = [];
+            $container('a[href*="/video/"]').each(function() {
+                const a = $container(this);
+                const innerHtml = a.html() || "";
+                if (!innerHtml.includes("thumb-overlay")) return;
+
+                const $$ = cheerio.load(innerHtml);
+                const img = $$("img");
+                const href = a.attr("href");
+                const fullUrl = normalizeUrl(href);
+                if (!fullUrl) return;
+
+                const dedupKey = (groupName || "") + "::" + fullUrl;
+                if (seenMap[dedupKey]) return;
+                seenMap[dedupKey] = true;
+
+                let title = (img.attr("title") || img.attr("alt") || a.attr("title") || "").trim();
+                if (!title) {
+                    const slug = fullUrl.split("/").pop() || "";
+                    title = decodeURIComponent(slug).replace(/-/g, " ").trim();
+                }
+                if (!title) return;
+
+                const logo = img.attr("data-original") || img.attr("data-src") || img.attr("src") || "";
+                const item = {
+                    name: safeTraditionalize(title),
+                    url: fullUrl
+                };
+                if (logo) {
+                    item.logo = normalizeUrl(logo);
+                }
+                if (groupName) {
+                    item.group = safeTraditionalize(groupName);
+                }
+                items.push(item);
+            });
+            return items;
+        }
+
+        function home_list_parse(url, html) {
+            const $ = cheerio.load(html);
+            const list = [];
+            const seen = {};
+
+            $(".container.mt-3.mb-3").each(function() {
+                const sectionHtml = $(this).html() || "";
+                const $$ = cheerio.load(sectionHtml);
+                const groupTitle = $$("h1").first().text().trim();
+                if (!groupTitle) return;
+                const cards = extractCards($$, groupTitle, seen);
+                for (let i = 0; i < cards.length; i++) {
+                    list.push(cards[i]);
+                }
+            });
+
+            if (list.length === 0) {
+                return list_parse(url, html);
+            }
+            return JSON.stringify(list);
+        }
+
+        function list_parse(url, html) {
+            const $ = cheerio.load(html);
+            const seen = {};
+            const list = extractCards($, null, seen);
+            return JSON.stringify(list);
+        }
+
+        function section_parse(url, html) {
+            const $ = cheerio.load(html);
+            let videoUrl = "";
+            let bestScore = -1;
+
+            $("video source, source").each(function() {
+                const src = $(this).attr("src") || "";
+                if (!src || (!src.includes(".mp4") && !src.includes(".m3u8"))) return;
+                const label = ($(this).attr("label") || $(this).attr("res") || src).toLowerCase();
+                let score = 0;
+                if (label.includes("1080")) score = 1080;
+                else if (label.includes("720")) score = 720;
+                else if (label.includes("480")) score = 480;
+                else if (src.includes(".m3u8")) score = 500;
+                if (score > bestScore) {
+                    bestScore = score;
+                    videoUrl = src;
+                }
+            });
+
+            if (!videoUrl) {
+                const m = html.match(/https?:\/\/[^"'\s]+\.(?:mp4|m3u8)[^"'\s]*/i);
+                if (m && m[0]) {
+                    videoUrl = m[0];
+                }
+            }
+
+            if (videoUrl) {
+                return JSON.stringify({
+                    type: "video",
+                    data: normalizeUrl(videoUrl),
+                    referer: "https://avjoy.me/"
+                });
+            }
+
+            return JSON.stringify({
+                type: "webview",
+                data: url
+            });
+        }
+        ]]>
+    </script>
+
+    <WebViewInjection>
+        <![CDATA[
+        javascript:(function() {
+            function maximizePlayer() {
+                try {
+                    var player = document.querySelector('.video-container, #player, video');
+                    if (player) {
+                        document.body.style.margin = '0';
+                        document.body.style.padding = '0';
+                        document.body.style.overflow = 'hidden';
+                        document.body.style.background = '#000';
+
+                        var current = player;
+                        while (current && current.tagName !== 'BODY') {
+                            current.style.visibility = 'visible';
+                            var siblings = Array.from(current.parentNode.children);
+                            siblings.forEach(function(sibling) {
+                                if (sibling !== current) {
+                                    sibling.style.display = 'none';
+                                }
+                            });
+                            current = current.parentElement;
+                        }
+                        player.style.position = 'fixed';
+                        player.style.top = '0';
+                        player.style.left = '0';
+                        player.style.width = '100vw';
+                        player.style.height = '100vh';
+                        player.style.zIndex = '999999';
+                        return true;
+                    }
+                    return false;
+                } catch (e) {
+                    return false;
+                }
+            }
+            var attempts = 0;
+            var intervalId = setInterval(function() {
+                attempts++;
+                if (maximizePlayer() || attempts >= 30) {
+                    clearInterval(intervalId);
+                }
+            }, 500);
+        })();
+        ]]>
+    </WebViewInjection>
+</sited>

@@ -1,8 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1.0",
+  "versionCode": 3,
+  "versionName": "1.2.0",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "changelog": "1. 新增磁力連結 (Magnet) P2P 邊下邊播與外部播放器支援\n2. 新增蜜柑計畫 (Mikan)、動漫花園 (DMHY)、Nyaa 與 Sukebei Nyaa (隱藏) 四款插件\n3. 新增啟動時插件自動熱更新與 App 版本自動檢查/一鍵升級功能\n4. 修復天天看小說 (ttkan) Gatekeeper PoW 驗證與卡卡洛普 (gamme) 相對網址解析",
+  "changelog": "1. 新增 AV01.tv 與 AVJOY 隱藏插件 (支援 POST JSON 搜尋、動態封面簽章與防盜鏈 Referer 原生串流)\n2. 新增磁力連結 (Magnet) P2P 邊下邊播與外部播放器支援\n3. 新增蜜柑計畫 (Mikan)、動漫花園 (DMHY)、Nyaa 與 Sukebei Nyaa (隱藏) 四款插件\n4. 新增啟動時插件自動熱更新與 App 版本自動檢查/一鍵升級功能",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
@@ -24,6 +24,20 @@
       "updateUrl": "https://sakl2012.github.io/sited/anime1.sited.xml",
       "sha256": "fc71d5ee97728d5673cfc408003832ecd72d88e78e2cb6a29aa1b6b4498c1743",
       "ver": 2
+    },
+    {
+      "fileName": "av01.sited.xml",
+      "url": "av01.media",
+      "updateUrl": "https://sakl2012.github.io/sited/av01.sited.xml",
+      "sha256": "8bceb4d02ccc68c60512892e61240b386d5231bdb97df7108663c8ae77b05e89",
+      "ver": 1
+    },
+    {
+      "fileName": "avjoy.sited.xml",
+      "url": "avjoy.me",
+      "updateUrl": "https://sakl2012.github.io/sited/avjoy.sited.xml",
+      "sha256": "a6396fe4ca6fa93a9c6ed2bce6892c8555cb0393d2e0497f6cecd2decd65f1b9",
+      "ver": 1
     },
     {
       "fileName": "clickme.sited.xml",
