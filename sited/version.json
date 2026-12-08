@@ -1,9 +1,9 @@
 {
-  "versionCode": 21,
-  "versionName": "1.2.18",
+  "versionCode": 22,
+  "versionName": "1.2.19",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "eeac30c6dbe57836c9278cc90ed27e21364c79801f0bf3517af4bd4836239e12",
-  "changelog": "1. 修復 MKV 內封字幕亂碼：自動偵測並轉換 GB18030/Big5 非 UTF-8 字幕、過濾 ASS 向量繪圖指令（\\p1 座標亂碼）、預設優先選用繁體中文字幕軌並加上清晰描邊樣式\n2. 新增 Google TV（Epson EF-61 等）完整支援：主畫面 LEANBACK_LAUNCHER、倉鼠 TV 橫幅圖示、遙控器方向鍵快轉/暫停播控\n3. 搜尋頁新增直接輸入欄與遙控器一鍵語音搜尋（麥克風）按鈕",
+  "apkSha256": "77f2c3a278cb956c125477ffdb2c67d4db70d0c8a0910e3b9f0b2bd3fce4357f",
+  "changelog": "1. 新增 Google TV 全域高對比遙控器焦點框（3dp 亮天藍外框＋微亮底色），按鈕、導覽列、卡片移動焦點一目了然\n2. 修復 Google TV 詳情／選集頁無法用遙控器往下滑動的問題（縮減橫向／電視版封面高度並自動將初始焦點移入內容區）\n3. 在電視模式下自動停用手指下拉重整（PullToRefreshBox），根除按上鍵時誤彈出重整轉圈圖示的問題",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
