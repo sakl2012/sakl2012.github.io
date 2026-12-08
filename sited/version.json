@@ -1,9 +1,9 @@
 {
-  "versionCode": 11,
-  "versionName": "1.2.8",
+  "versionCode": 12,
+  "versionName": "1.2.9",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "adc26ebc0b4b1523906485cbdd29ebc14d7823af76146a2cb3ffc1d92cd5c5b9",
-  "changelog": "1. 加固 BT 磁連串流引擎執行緒安全與原生事件防護（AlertListener 全域異常攔截、統一 nativeLock 同步鎖、Piece 邊界檢查與安全釋放順序），修復開始下載後閃退問題\n2. 延後至首個影片區塊實際通過驗證並寫入磁碟後才啟動播放器，避免過早讀取衝突",
+  "apkSha256": "bcbc04103c23308fde542194968e7232713563a0fdcf6f97bd5d33b57ad5534c",
+  "changelog": "1. 升級 libtorrent4j 至 2.1.0-39 並切換為 POSIX Disk I/O（SessionParams.setPosixDiskIO），避免 Android mmap 造成的原生閃退\n2. 將種子 Metadata 解析完全移出 AlertListener 原生執行緒，並改為每次即時透過 TorrentHandle 取得有效 TorrentInfo（不長期快取非擁有指標），修復解析 Metadata 後閃退問題",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
