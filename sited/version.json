@@ -1,9 +1,9 @@
 {
-  "versionCode": 20,
-  "versionName": "1.2.17",
+  "versionCode": 21,
+  "versionName": "1.2.18",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "cd7b3318b81540d8ea685b8841aa41ec62f23f70b7929e218ff48f3131f33bba",
-  "changelog": "1. 新增 Sukebei Nyaa 自動鏡像切換：當 https://sukebei.nyaa.si/ 遭到屏蔽或無法連線時，自動無縫轉跳至 https://sukebei.nyaa.net/ 并記憶鏡像狀態\n2. 同步更新 sukebei.sited.xml (v2) 相容雙站點 HTML 表格與詳情頁結構",
+  "apkSha256": "eeac30c6dbe57836c9278cc90ed27e21364c79801f0bf3517af4bd4836239e12",
+  "changelog": "1. 修復 MKV 內封字幕亂碼：自動偵測並轉換 GB18030/Big5 非 UTF-8 字幕、過濾 ASS 向量繪圖指令（\\p1 座標亂碼）、預設優先選用繁體中文字幕軌並加上清晰描邊樣式\n2. 新增 Google TV（Epson EF-61 等）完整支援：主畫面 LEANBACK_LAUNCHER、倉鼠 TV 橫幅圖示、遙控器方向鍵快轉/暫停播控\n3. 搜尋頁新增直接輸入欄與遙控器一鍵語音搜尋（麥克風）按鈕",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
