@@ -1,9 +1,9 @@
 {
-  "versionCode": 8,
-  "versionName": "1.2.5",
+  "versionCode": 9,
+  "versionName": "1.2.6",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "c7247d4cda66e17e2003a4f2fae09a5bc90937b748930a392d65bda9c88896e5",
-  "changelog": "1. 改用 TextureView 作為原生播放器底層渲染視圖，徹底解決 AVJOY 等影片「只有進度條但畫面全黑」的問題\n2. AV01.tv 插件升級為直接原生 HLS 串流播放（免開笨重網頁播放器，消除開片當機並強化生命周期防呆）\n3. 修復全螢幕狀態列、標題欄隱藏與背景暗化遮罩問題",
+  "apkSha256": "f608f3a0879647ecbe76d05726bd21a6c626d699804227e9b56476a4cbd30713",
+  "changelog": "1. 網頁播放器偵測到有效 .m3u8 串流時自動開啟原生播放器並暫停背景網頁音訊（支援 123AV、Anime1、Gimy 等）\n2. AVJOY 優先選用標準 H.264 串流並改用 TextureView 渲染，解決黑畫面問題\n3. AV01.tv 升級為直接原生 HLS 串流播放",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
