@@ -1,9 +1,9 @@
 {
-  "versionCode": 16,
-  "versionName": "1.2.13",
+  "versionCode": 17,
+  "versionName": "1.2.14",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "0dff22e34d0dc579ad60de94e491f76df8a25c1c18a3ffe571de74236c2d5b38",
-  "changelog": "1. 最佳化 BT P2P 節點探索設定：顯式設定 DHT Bootstrap 節點、同時廣播所有 Tracker（announce_to_all_trackers / announce_to_all_tiers）、啟用 UPnP/NAT-PMP/LSD，並移除 AUTO_MANAGED/PAUSED 旗標\n2. 新增 DHT 路由表就緒後自動補發宣告與每 15 秒自動重試機制，並顯示即時狀態與候選節點數；診斷框新增關閉按鈕",
+  "apkSha256": "1cda79b12f0805bbcef8ccf00327ce67b1d3597604526e502e2da91c991025ba",
+  "changelog": "1. 修復 BT/原生影片全螢幕播放時，頂部標題狀態列與右下角下一章按鈕不會自動隱藏的問題（改為跟隨播放器控制列自動顯示/隱藏）\n2. 修復含 URL 編碼或磁力連結參數的章節（如蜜柑計畫）因導航雙重解碼導致比對失敗、點選任意集數都跳回最後一集的問題",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
