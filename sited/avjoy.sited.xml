@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<sited ver="1">
+<sited ver="2">
     <meta>
         <title>AVJOY</title>
         <intro>AVJOY 免費高清日本AV與中文字幕線上看</intro>
@@ -142,12 +142,14 @@
             $("video source, source").each(function() {
                 const src = $(this).attr("src") || "";
                 if (!src || (!src.includes(".mp4") && !src.includes(".m3u8"))) return;
+                const typeAttr = ($(this).attr("type") || "").toLowerCase();
+                const isAv1 = typeAttr.includes("av01") || src.toLowerCase().includes("/av1/");
                 const label = ($(this).attr("label") || $(this).attr("res") || src).toLowerCase();
-                let score = 0;
-                if (label.includes("1080")) score = 1080;
-                else if (label.includes("720")) score = 720;
-                else if (label.includes("480")) score = 480;
-                else if (src.includes(".m3u8")) score = 500;
+                let score = isAv1 ? 0 : 10000;
+                if (label.includes("1080")) score += 1080;
+                else if (label.includes("720")) score += 720;
+                else if (label.includes("480")) score += 480;
+                else if (src.includes(".m3u8")) score += 500;
                 if (score > bestScore) {
                     bestScore = score;
                     videoUrl = src;
