@@ -1,9 +1,9 @@
 {
-  "versionCode": 4,
-  "versionName": "1.2.1",
+  "versionCode": 5,
+  "versionName": "1.2.2",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "9261449ac94c202671381dac137ab8afc60198feca8af06c6ec79b6cd042b3d6",
-  "changelog": "1. 安全性強化：APK 更新加入網域白名單與 SHA-256 校驗、關閉雲端備份、限制全域明文 HTTP、隔離 WebView 跨站 Cookie 與強制外掛腳本 HTTPS\n2. 新增 AV01.tv 與 AVJOY 隱藏插件\n3. 支援磁力連結 (Magnet) P2P 邊下邊播與外部播放器",
+  "apkSha256": "e93168b8bc50fe4782d40c5850a8e6152f529366f3651673d2c9ce7210dc0e5e",
+  "changelog": "1. 影片播放器僅在真的有下一集/下一章時顯示「下一章」懸浮按鈕\n2. 安全性強化：APK 更新網域白名單與 SHA-256 校驗、關閉雲端備份、限制全域明文 HTTP 與隔離 WebView Cookie\n3. 新增 AV01.tv 與 AVJOY 隱藏插件",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
