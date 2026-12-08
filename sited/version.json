@@ -1,9 +1,9 @@
 {
-  "versionCode": 18,
-  "versionName": "1.2.15",
+  "versionCode": 19,
+  "versionName": "1.2.16",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "a40716f3436cd431052ab1c81fcf881e6c7bf9ec25c10894974718638d5fe124",
-  "changelog": "1. 全面更新 App 啟動圖示為全新設計的「戴眼鏡看書灰色倉鼠」Adaptive Icon 與全解析度 mipmap 圖示",
+  "apkSha256": "4b7f16fd91f58b851e2331f9398895bdc26b79034e3692cc842e320fb179d307",
+  "changelog": "1. 修復深色模式下文章閱讀器文字對比度過低的問題（對齊實際背景色並提高 WCAG AA 4.5:1 對比門檻，且調亮極致黑主題文字色）\n2. 修復文章內「站內預覽」網頁無法上下滑動的問題（停用網頁預覽時的 BottomSheet 拖曳攔截並為 WebView 設定獨立捲動視窗與觸控優先權）",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
