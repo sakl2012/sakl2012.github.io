@@ -1,9 +1,9 @@
 {
-  "versionCode": 5,
-  "versionName": "1.2.2",
+  "versionCode": 6,
+  "versionName": "1.2.3",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "e93168b8bc50fe4782d40c5850a8e6152f529366f3651673d2c9ce7210dc0e5e",
-  "changelog": "1. 影片播放器僅在真的有下一集/下一章時顯示「下一章」懸浮按鈕\n2. 安全性強化：APK 更新網域白名單與 SHA-256 校驗、關閉雲端備份、限制全域明文 HTTP 與隔離 WebView Cookie\n3. 新增 AV01.tv 與 AVJOY 隱藏插件",
+  "apkSha256": "20d482f5154ff2d9a05a4684d9b8dfbb9b4aa120626a91968d05978f035613f8",
+  "changelog": "1. 修復內建影片播放器全螢幕時上方標題欄與系統狀態列未隱藏，以及全螢幕視窗背景半透明變暗遮罩問題\n2. 修復無限動漫 (8comic) 新版網頁排版解析\n3. 影片播放器僅在真的有下一集時顯示「下一章」按鈕",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
