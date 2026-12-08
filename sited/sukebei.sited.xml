@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<sited ver="1">
+<sited ver="2">
     <meta>
         <title>Sukebei Nyaa</title>
         <intro>Sukebei.nyaa.si - 成人裏番動畫、寫真與日本成人影視 (JAV) 磁力資源庫</intro>
@@ -44,13 +44,21 @@
         <![CDATA[
         const baseUrl = "https://sukebei.nyaa.si";
 
-        function resolveUrl(u) {
+        function getOrigin(pageUrl) {
+            if (pageUrl && pageUrl.indexOf("sukebei.nyaa.net") !== -1) {
+                return "https://sukebei.nyaa.net";
+            }
+            return baseUrl;
+        }
+
+        function resolveUrl(u, pageUrl) {
             if (!u) return null;
             u = u.trim();
             if (u.startsWith("http://") || u.startsWith("https://") || u.startsWith("magnet:")) return u;
+            const origin = getOrigin(pageUrl);
             if (u.startsWith("//")) return "https:" + u;
-            if (u.startsWith("/")) return baseUrl + u;
-            return baseUrl + "/" + u;
+            if (u.startsWith("/")) return origin + u;
+            return origin + "/" + u;
         }
 
         function cleanMagnet(mag) {
@@ -67,7 +75,7 @@
         function list_parse(url, html) {
             const $ = cheerio.load(html);
             let list = [];
-            $('table.torrent-list tbody tr').each(function() {
+            $('table.torrent-list tbody tr, table.torrent-table tbody tr').each(function() {
                 const $$ = cheerio.load($(this).html() || "");
                 const tds = $$('td');
                 if (tds.length < 6) return;
@@ -93,7 +101,7 @@
                     list.push({
                         group: category,
                         name: gbk2big5.traditionalized(metaPrefix + rawTitle),
-                        url: resolveUrl(viewHref)
+                        url: resolveUrl(viewHref, url)
                     });
                 }
             });
@@ -102,7 +110,7 @@
 
         function book_parse(url, html) {
             const $ = cheerio.load(html);
-            const title = $('h3.panel-title').first().text().trim() || "Sukebei Torrent";
+            const title = $('h3.panel-title, h1.view-title').first().text().trim() || "Sukebei Torrent";
 
             let author = "";
             let updateTime = "";
@@ -124,13 +132,13 @@
                 }
             });
 
-            const descRaw = $('#torrent-description').text() || "";
+            const descRaw = $('#torrent-description, .torrent-description').text() || "";
             let logo = extractImageUrl(descRaw);
             if (!logo) {
-                $('#torrent-description img').each(function() {
+                $('#torrent-description img, .panel-body img').each(function() {
                     if (!logo) {
                         const s = $(this).attr('src');
-                        if (s) logo = resolveUrl(s);
+                        if (s) logo = resolveUrl(s, url);
                     }
                 });
             }
@@ -159,7 +167,7 @@
                 });
             }
 
-            $('div.torrent-file-list li').each(function() {
+            $('div.torrent-file-list li, .file-list li').each(function() {
                 const fileText = $(this).text().trim();
                 const lower = fileText.toLowerCase();
                 if (fileText && (lower.includes('.mp4') || lower.includes('.mkv') || lower.includes('.avi') || lower.includes('.webm')) && primaryMagnet) {

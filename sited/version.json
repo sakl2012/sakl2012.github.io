@@ -1,9 +1,9 @@
 {
-  "versionCode": 19,
-  "versionName": "1.2.16",
+  "versionCode": 20,
+  "versionName": "1.2.17",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "4b7f16fd91f58b851e2331f9398895bdc26b79034e3692cc842e320fb179d307",
-  "changelog": "1. 修復深色模式下文章閱讀器文字對比度過低的問題（對齊實際背景色並提高 WCAG AA 4.5:1 對比門檻，且調亮極致黑主題文字色）\n2. 修復文章內「站內預覽」網頁無法上下滑動的問題（停用網頁預覽時的 BottomSheet 拖曳攔截並為 WebView 設定獨立捲動視窗與觸控優先權）",
+  "apkSha256": "cd7b3318b81540d8ea685b8841aa41ec62f23f70b7929e218ff48f3131f33bba",
+  "changelog": "1. 新增 Sukebei Nyaa 自動鏡像切換：當 https://sukebei.nyaa.si/ 遭到屏蔽或無法連線時，自動無縫轉跳至 https://sukebei.nyaa.net/ 并記憶鏡像狀態\n2. 同步更新 sukebei.sited.xml (v2) 相容雙站點 HTML 表格與詳情頁結構",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
@@ -79,8 +79,8 @@
       "fileName": "sukebei.sited.xml",
       "url": "sukebei.nyaa.si",
       "updateUrl": "https://sakl2012.github.io/sited/sukebei.sited.xml",
-      "sha256": "f961c608c94fbcad841317be4b09852238852a74691c9234af6099f5fef14791",
-      "ver": 1
+      "sha256": "300cc4abd474e50f026fa4820b44e55d2b0ae3848a19d46c3da6f8140725a873",
+      "ver": 2
     },
     {
       "fileName": "ttkan.sited.xml",
