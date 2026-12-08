@@ -1,9 +1,9 @@
 {
-  "versionCode": 9,
-  "versionName": "1.2.6",
+  "versionCode": 10,
+  "versionName": "1.2.7",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "f608f3a0879647ecbe76d05726bd21a6c626d699804227e9b56476a4cbd30713",
-  "changelog": "1. 網頁播放器偵測到有效 .m3u8 串流時自動開啟原生播放器並暫停背景網頁音訊（支援 123AV、Anime1、Gimy 等）\n2. AVJOY 優先選用標準 H.264 串流並改用 TextureView 渲染，解決黑畫面問題\n3. AV01.tv 升級為直接原生 HLS 串流播放",
+  "apkSha256": "1b3a8c12c786317188f04f1e64306dcf7be4c0c3bd64f8020f3880b057b8ab6e",
+  "changelog": "1. 修復 AV01.tv 搜尋失敗問題（保留 Search 節點的 POST 方法與標頭並自動識別 #post= JSON 請求）\n2. 網頁播放器偵測到有效 .m3u8 串流時自動開啟原生播放器並暫停背景網頁音訊\n3. AVJOY 優先選用標準 H.264 串流並改用 TextureView 渲染，解決黑畫面問題",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
