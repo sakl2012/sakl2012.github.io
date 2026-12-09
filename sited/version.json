@@ -1,9 +1,9 @@
 {
-  "versionCode": 28,
-  "versionName": "1.2.25",
+  "versionCode": 29,
+  "versionName": "1.2.26",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "f6abfdeffc21992a5f1bf87dd3c9a7a12d3c7cd61e1ed8a1306194ff76649aba",
-  "changelog": "修復播放器頂部標題列垂直偏移不準確的問題（消除沉浸全螢幕模式下 Scaffold 與 ReaderScreen 重複套用狀態列／挖孔高度的雙重留白，直向緊貼狀態列下方、橫向／電視端貼齊螢幕頂緣）",
+  "apkSha256": "646f05eb22c1f7bfc0dddde0e57deb96ffa8aba33c8f0c3f6d9e2a3d13f871b4",
+  "changelog": "1. 新增文章／漫畫／小說閱讀模式 TV 遙控器捲動與翻頁支援（上下鍵平滑捲動、PageUp/Down 大幅捲動、漫畫翻頁模式左右鍵翻頁、確認鍵喚出閱讀 HUD）\n2. 全面優化 TV 模式遙控器焦點分區（focusGroup）與邊界鎖定，並移除電視端卡片角落愛心按鈕的隱藏焦點陷阱，大幅改善各頁面切換方向鍵亂跳或焦點迷失的問題\n3. 補齊詳情頁（收藏／離線快取／開始閱讀）與收藏頁的亮天藍焦點外框",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
