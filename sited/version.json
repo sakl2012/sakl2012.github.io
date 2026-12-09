@@ -1,9 +1,9 @@
 {
-  "versionCode": 29,
-  "versionName": "1.2.26",
+  "versionCode": 30,
+  "versionName": "1.2.27",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "646f05eb22c1f7bfc0dddde0e57deb96ffa8aba33c8f0c3f6d9e2a3d13f871b4",
-  "changelog": "1. 新增文章／漫畫／小說閱讀模式 TV 遙控器捲動與翻頁支援（上下鍵平滑捲動、PageUp/Down 大幅捲動、漫畫翻頁模式左右鍵翻頁、確認鍵喚出閱讀 HUD）\n2. 全面優化 TV 模式遙控器焦點分區（focusGroup）與邊界鎖定，並移除電視端卡片角落愛心按鈕的隱藏焦點陷阱，大幅改善各頁面切換方向鍵亂跳或焦點迷失的問題\n3. 補齊詳情頁（收藏／離線快取／開始閱讀）與收藏頁的亮天藍焦點外框",
+  "apkSha256": "8e413b93af2645072f3eeb788881c05d4db7660a447de700d64162dec67d76e4",
+  "changelog": "修復影片播放器在 TV 模式下焦點迷失的問題：進入播放頁與控制列自動隱藏後一律將焦點歸還至 PlayerView（避免隱藏按鈕後遙控器失效）、重試按鈕自動聚焦並高亮，並防止 TV 模式按上鍵跳進自動隱藏的頂部標題列",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
