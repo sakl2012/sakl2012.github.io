@@ -1,9 +1,9 @@
 {
-  "versionCode": 26,
-  "versionName": "1.2.23",
+  "versionCode": 27,
+  "versionName": "1.2.24",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "e8666d68d6e75f47acbb3d1d92fe828c5cab890dc233c87f6739ceee778480c4",
-  "changelog": "1. 修復 AV01.tv 影片串流無法播放問題（補上 segment_path=hls 參數以對應 CDN 新路徑，並支援點擊重試時重新取得授權 Token）\n2. 為內建影片播放器加上自動隱藏的頂部標題列（含返回鍵、影片名稱與橫豎螢幕切換按鈕，與播放器控制列同步顯示／隱藏）",
+  "apkSha256": "e4b8e2c56bccbb3fb0f8913cbcfefba62abf18c2e7c48a61d3ab81fa8cab4f5c",
+  "changelog": "1. 修復播放器標題列在 AV01 等單片插件顯示「閱讀全文」的問題，改為正確顯示實際影片標題（多集番劇則顯示「作品名稱 - 集數」）\n2. 修復播放器頂部標題列與控制列有時不會自動隱藏的問題（開始播放後 3.2 秒無操作必定自動同步隱藏）",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
