@@ -1,9 +1,9 @@
 {
-  "versionCode": 27,
-  "versionName": "1.2.24",
+  "versionCode": 28,
+  "versionName": "1.2.25",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "e4b8e2c56bccbb3fb0f8913cbcfefba62abf18c2e7c48a61d3ab81fa8cab4f5c",
-  "changelog": "1. 修復播放器標題列在 AV01 等單片插件顯示「閱讀全文」的問題，改為正確顯示實際影片標題（多集番劇則顯示「作品名稱 - 集數」）\n2. 修復播放器頂部標題列與控制列有時不會自動隱藏的問題（開始播放後 3.2 秒無操作必定自動同步隱藏）",
+  "apkSha256": "f6abfdeffc21992a5f1bf87dd3c9a7a12d3c7cd61e1ed8a1306194ff76649aba",
+  "changelog": "修復播放器頂部標題列垂直偏移不準確的問題（消除沉浸全螢幕模式下 Scaffold 與 ReaderScreen 重複套用狀態列／挖孔高度的雙重留白，直向緊貼狀態列下方、橫向／電視端貼齊螢幕頂緣）",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
