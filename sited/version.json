@@ -1,9 +1,9 @@
 {
-  "versionCode": 32,
-  "versionName": "1.2.29",
+  "versionCode": 33,
+  "versionName": "1.2.30",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "2bcbed5b3cbd8236b6ea2937b894d29298991f710b5cb93c60b50583c994a797",
-  "changelog": "統一一般與 BT 影片播放器介面並優化 Google TV 焦點導覽；改寫 BT 滑動視窗串流與尋址預載演算法以加快起播與拖曳；重構 AppContainer、QuickJS 熱複用與 Room 閱讀紀錄遷移，並新增設定頁快取清理與多項安全穩定性修正",
+  "apkSha256": "f06dd93879eb4429cbbef665fd15f342a6735d71c1796f2693f2671f39ec48d0",
+  "changelog": "停用 R8 名稱混淆以降低 Google Play Protect 側載誤判機率（保留程式碼瘦身），並包含 v1.2.29 之播放器與 Google TV 優化、BT 滑動視窗串流與架構效能改進",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
