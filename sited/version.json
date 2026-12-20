@@ -1,9 +1,9 @@
 {
-  "versionCode": 33,
-  "versionName": "1.2.30",
+  "versionCode": 34,
+  "versionName": "1.2.31",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "f06dd93879eb4429cbbef665fd15f342a6735d71c1796f2693f2671f39ec48d0",
-  "changelog": "停用 R8 名稱混淆以降低 Google Play Protect 側載誤判機率（保留程式碼瘦身），並包含 v1.2.29 之播放器與 Google TV 優化、BT 滑動視窗串流與架構效能改進",
+  "apkSha256": "d36210a172028ffe18f6e47d5151cc6ca30af99c65cd6f77f34f679f74823817",
+  "changelog": "還原與 v1.2.28 一致的 R8 規則並移除冗餘 getPackageArchiveInfo 呼叫以排除 Play Protect 誤判（保留 HTTPS 白名單與 SHA-256 校驗），包含 v1.2.29 之播放器、Google TV 與 BT 串流優化",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
