@@ -1,9 +1,9 @@
 {
-  "versionCode": 34,
-  "versionName": "1.2.31",
+  "versionCode": 35,
+  "versionName": "1.2.32",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "d36210a172028ffe18f6e47d5151cc6ca30af99c65cd6f77f34f679f74823817",
-  "changelog": "還原與 v1.2.28 一致的 R8 規則並移除冗餘 getPackageArchiveInfo 呼叫以排除 Play Protect 誤判（保留 HTTPS 白名單與 SHA-256 校驗），包含 v1.2.29 之播放器、Google TV 與 BT 串流優化",
+  "apkSha256": "4824cd184fd5ebc60109225cbc612270e05e5cc53ebad870de0355abdefa10b2",
+  "changelog": "移除 REQUEST_INSTALL_PACKAGES 權限與 App 內 APK 安裝器，App 更新改由系統瀏覽器開啟下載以降低 Google Play Protect 誤判（外掛仍維持 App 內自動更新）",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
