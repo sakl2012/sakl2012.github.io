@@ -1,9 +1,9 @@
 {
-  "versionCode": 36,
-  "versionName": "2.0.0",
+  "versionCode": 37,
+  "versionName": "2.0.1",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "76aae85ef18d4fbfcd4e0944eaa637bb66aa31616bb9608d396ffd2a3e31068d",
-  "changelog": "SiteDs 2.0 重大更新：新增 Chromecast MP4 投放支援、影片斷點續播、BT 同種子外掛字幕自動掛載、繁中字幕軌自動選取、5 秒自動連播、字幕大小與底框設定、手機雙擊與亮度/音量手勢、10-bit 解碼降級與 BT 孤兒快取自動清理；修復內掛字幕亂碼、漫畫無法上下滑動、頁面切換向上跳動及多項核心穩定性問題；移除已停站 AVJOY 插件並瘦身 APK 至僅含 ARM 架構（約 36 MB）",
+  "apkSha256": "75da32c3b8686bf2510e981abfd84c9c7a297300b40e0082255a1e5980ec5ff9",
+  "changelog": "修復垂直漫畫閱讀頁圖片未依序載入與卡住的問題：為未載入圖片加入 420dp 佔位高度與頁碼載入指示（防止首幀一次拉取整章與誤觸下一章），並新增單頁載入失敗點擊重試按鈕",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
