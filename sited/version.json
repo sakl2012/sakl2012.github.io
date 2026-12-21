@@ -1,9 +1,9 @@
 {
-  "versionCode": 35,
-  "versionName": "1.2.32",
+  "versionCode": 36,
+  "versionName": "2.0.0",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "4824cd184fd5ebc60109225cbc612270e05e5cc53ebad870de0355abdefa10b2",
-  "changelog": "移除 REQUEST_INSTALL_PACKAGES 權限與 App 內 APK 安裝器，App 更新改由系統瀏覽器開啟下載以降低 Google Play Protect 誤判（外掛仍維持 App 內自動更新）",
+  "apkSha256": "76aae85ef18d4fbfcd4e0944eaa637bb66aa31616bb9608d396ffd2a3e31068d",
+  "changelog": "SiteDs 2.0 重大更新：新增 Chromecast MP4 投放支援、影片斷點續播、BT 同種子外掛字幕自動掛載、繁中字幕軌自動選取、5 秒自動連播、字幕大小與底框設定、手機雙擊與亮度/音量手勢、10-bit 解碼降級與 BT 孤兒快取自動清理；修復內掛字幕亂碼、漫畫無法上下滑動、頁面切換向上跳動及多項核心穩定性問題；移除已停站 AVJOY 插件並瘦身 APK 至僅含 ARM 架構（約 36 MB）",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
@@ -24,13 +24,6 @@
       "url": "av01.media",
       "updateUrl": "https://sakl2012.github.io/sited/av01.sited.xml",
       "sha256": "b429b60ea76597339f255267aee1a0b920fbc86b38bea76025b13551af07c104",
-      "ver": 2
-    },
-    {
-      "fileName": "avjoy.sited.xml",
-      "url": "avjoy.me",
-      "updateUrl": "https://sakl2012.github.io/sited/avjoy.sited.xml",
-      "sha256": "b2ed2eb3699cdbde621bb1676a4354fcd4d8e41ea8a8f87c158f7c30996280f6",
       "ver": 2
     },
     {
