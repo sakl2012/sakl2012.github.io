@@ -1,9 +1,9 @@
 {
-  "versionCode": 39,
-  "versionName": "2.0.3",
+  "versionCode": 40,
+  "versionName": "2.0.4",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "fbb291aa2fc9bc3eed2c339c78eca40f4b5dfabfc2ece3b9f3f8b482f5eb0a2f",
-  "changelog": "長標題與分集名稱全面支援跑馬燈捲動顯示（含頂部標題列、影片／磁力／Chromecast 播放器標題、閱讀器 HUD、詳情頁分集與收藏清單；Google TV 採聚焦觸發跑馬燈）",
+  "apkSha256": "f74514ccfd60e0aa93a33355f1e45f17ab4695eb129aa90837aa88ea4803cdee",
+  "changelog": "緊急修復內建 cheerio.js 的 .find() 漏掉直接子節點的相容性問題（修復動漫花園、Nyaa、卡卡洛普、紳士漫畫等首頁解析與蜜柑封面／字幕組名稱顯示），並強化蜜柑多字幕組與生肉分組名稱解析",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
@@ -58,7 +58,7 @@
       "fileName": "mikan.sited.xml",
       "url": "mikanani.me",
       "updateUrl": "https://sakl2012.github.io/sited/mikan.sited.xml",
-      "sha256": "bc65c053e5c2871c6ffa358f6e19012ba75c2776b2042850ee6bc2e351defecc",
+      "sha256": "40ecf4ba724bb8413a2b171446ef931153b98188342798cc2e3487a13efa1cf3",
       "ver": 3
     },
     {

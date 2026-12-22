@@ -248,9 +248,11 @@
             let subgroupNames = [];
             $('div.subgroup-text').each(function() {
                 const el = $(this);
-                let gName = el.find('a').first().text().trim();
+                let gName = el.find('a[href^="/Home/PublishGroup/"]').first().text().trim()
+                    || el.find('.dropdown-toggle span').first().text().trim()
+                    || el.find('a').first().text().trim();
                 if (!gName) {
-                    gName = el.text().split('\n')[0].trim() || "預設字幕組";
+                    gName = el.text().trim().split('\n')[0].trim() || "預設字幕組";
                 }
                 subgroupNames.push(gbk2big5.traditionalized(gName));
             });
