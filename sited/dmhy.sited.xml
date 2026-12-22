@@ -94,13 +94,13 @@
             const $ = cheerio.load(html);
             let list = [];
             $('table#topic_list tbody tr').each(function() {
-                const $$ = cheerio.load($(this).html() || "");
-                const tds = $$('td');
+                const row = $(this);
+                const tds = row.find('td');
                 if (tds.length < 5) return;
 
                 const category = tds.eq(1).text().trim();
-                const teamName = $$('span.tag a').first().text().trim();
-                const topicLink = $$('a[href^="/topics/view/"]').first();
+                const teamName = row.find('span.tag a').first().text().trim();
+                const topicLink = row.find('a[href^="/topics/view/"]').first();
                 const href = topicLink.attr('href');
                 const rawTitle = topicLink.text().trim();
                 const fileSize = tds.eq(4).text().trim();

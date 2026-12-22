@@ -1,78 +1,78 @@
 {
-  "versionCode": 37,
-  "versionName": "2.0.1",
+  "versionCode": 38,
+  "versionName": "2.0.2",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "75da32c3b8686bf2510e981abfd84c9c7a297300b40e0082255a1e5980ec5ff9",
-  "changelog": "修復垂直漫畫閱讀頁圖片未依序載入與卡住的問題：為未載入圖片加入 420dp 佔位高度與頁碼載入指示（防止首幀一次拉取整章與誤觸下一章），並新增單頁載入失敗點擊重試按鈕",
+  "apkSha256": "0ebf9d2f5265a455aa30c553dc67d952039eb60c0708ba904e8bc019a3ebc511",
+  "changelog": "優化 Google TV 與低階裝置頁面解析效能：重寫 gbk2big5.js 改採 O(n) 雜湊查表取代巨型正規表達式、全面移除內建外掛巢狀 cheerio.load() 重複解析 DOM，並放寬 TV 裝置 QuickJS 超時上限至 20 秒",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
       "url": "123av.com",
       "updateUrl": "https://sakl2012.github.io/sited/123av.sited.xml",
-      "sha256": "7cab925d1008f6c52652574f8b51e63ca1a1d13a317142ad3d05407a80ef472f",
+      "sha256": "348159c879b766082fa1dae3f4a515d07387aee283c1174ea4ca12281c3a0278",
       "ver": 2
     },
     {
       "fileName": "8comic.sited.xml",
       "url": "8comic.com",
       "updateUrl": "https://sakl2012.github.io/sited/8comic.sited.xml",
-      "sha256": "7013e589e27c93dbfc4dfb6d932634c822a5e9db36476d40397733ff8a764ee6",
+      "sha256": "0dc5d3447d84e0a0870e3404c07a74a09f7a36fee1ec37f7a616f6bcea079191",
       "ver": 2
     },
     {
       "fileName": "av01.sited.xml",
       "url": "av01.media",
       "updateUrl": "https://sakl2012.github.io/sited/av01.sited.xml",
-      "sha256": "b429b60ea76597339f255267aee1a0b920fbc86b38bea76025b13551af07c104",
+      "sha256": "b648020d16a0ba2fa969e782d69f6b9bc321848bf5b176e5eada931b9ede0eb4",
       "ver": 2
     },
     {
       "fileName": "clickme.sited.xml",
       "url": "clickme.net",
       "updateUrl": "https://sakl2012.github.io/sited/clickme.sited.xml",
-      "sha256": "b1fcab5cfc56383802faedf3d8c75e8df3a9c8e7b7a06f7ed1f88d0af365840c",
+      "sha256": "42f9ce210794e126db7f3ed5d891bb120bb962481003819b2c4c68f4dd84bac2",
       "ver": 1
     },
     {
       "fileName": "dmhy.sited.xml",
       "url": "share.dmhy.org",
       "updateUrl": "https://sakl2012.github.io/sited/dmhy.sited.xml",
-      "sha256": "415259ccf53232ad5cc554b1d3ce5c8773e61e26fa7996e098ea64eefa9f4e03",
+      "sha256": "5b56108f5d21eec458c167d3985b4a9c069177a2fb7e4abbfa9fd2140e4076f9",
       "ver": 1
     },
     {
       "fileName": "gamme.sited.xml",
       "url": "gamme.com.tw",
       "updateUrl": "https://sakl2012.github.io/sited/gamme.sited.xml",
-      "sha256": "2f0ba4ad9d41403da19b47be549b9f4b1429e864e6da62742965212abc93d732",
+      "sha256": "85d107afb874f2584c7bd421a17956f24128fb2fbed32cf2739f9bc1b937fc76",
       "ver": 2
     },
     {
       "fileName": "gimy.sited.xml",
       "url": "gimytw.cc",
       "updateUrl": "https://sakl2012.github.io/sited/gimy.sited.xml",
-      "sha256": "7aa92524ee42ae1578e505ae27deb16f9383cd44595829e70c01984992623843",
+      "sha256": "237ecd502020bff94d57458e5009ba12f12f47143dbb2fef41a9b45eb37d5bc7",
       "ver": 2
     },
     {
       "fileName": "mikan.sited.xml",
       "url": "mikanani.me",
       "updateUrl": "https://sakl2012.github.io/sited/mikan.sited.xml",
-      "sha256": "fccdbefbe913124cc99dcafe625cf8b300cf602654d8ae0761add4cfbfc48efe",
+      "sha256": "bc65c053e5c2871c6ffa358f6e19012ba75c2776b2042850ee6bc2e351defecc",
       "ver": 3
     },
     {
       "fileName": "nyaa.sited.xml",
       "url": "nyaa.si",
       "updateUrl": "https://sakl2012.github.io/sited/nyaa.sited.xml",
-      "sha256": "c4ee1e41dbc1755f83e423ec9def1d37f0d1129181499cd0a2612c33ce64ec54",
+      "sha256": "a50e3446e41ced3d8ad123ab2235f8685d8c3785a86cc9a6cbf9b4c3435e4f24",
       "ver": 1
     },
     {
       "fileName": "sukebei.sited.xml",
       "url": "sukebei.nyaa.si",
       "updateUrl": "https://sakl2012.github.io/sited/sukebei.sited.xml",
-      "sha256": "300cc4abd474e50f026fa4820b44e55d2b0ae3848a19d46c3da6f8140725a873",
+      "sha256": "9a6551a42d8814c78e370d96441d11160def36502bf2c1c4f2c5fcd7100dab3d",
       "ver": 2
     },
     {
@@ -86,7 +86,7 @@
       "fileName": "wnacg.sited.xml",
       "url": "wnacg.com",
       "updateUrl": "https://sakl2012.github.io/sited/wnacg.sited.xml",
-      "sha256": "0739484ae95a4b267d54a3d424b20b55b80a5a6569bb3c4234eb51071d5803bd",
+      "sha256": "427b30ed59e11c2cff0855f33fd297cfb78cd162cf6d93a8d634a2e643521f14",
       "ver": 1
     }
   ]

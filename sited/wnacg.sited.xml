@@ -52,18 +52,18 @@
         });
 
         $('.gallary_wrap').each(function(index) {
-            var $$ = cheerio.load($(this).html());
             const groupName = groups[index];
+            const tcGroup = gbk2big5.traditionalized(groupName);
 
-            $$('.pic_box').each(function() {
-                var $$$ = cheerio.load($$(this).html());
-                const linkElement = $$$('a'); // 'this' 是當前的 'a' 標籤
-                const itemTitle = linkElement.attr('title')?.trim(); // ?. 可避免 title 不存在時報錯
+            $(this).find('.pic_box').each(function() {
+                const box = $(this);
+                const linkElement = box.find('a');
+                const itemTitle = linkElement.attr('title')?.trim();
                 const itemUrl = linkElement.attr('href');
-                const imgSrc = $$$('img').attr('src');
+                const imgSrc = box.find('img').attr('src');
 
                 list.push({
-                    group: gbk2big5.traditionalized(groupName),
+                    group: tcGroup,
                     name: gbk2big5.traditionalized(itemTitle),
                     logo: 'https:' + imgSrc,
                     url: "https://www.wnacg.com" + itemUrl
@@ -79,14 +79,12 @@
         var list = [];
 
         $('.gallary_wrap').each(function(index) {
-            var $$ = cheerio.load($(this).html());
-
-            $$('.pic_box').each(function() {
-                var $$$ = cheerio.load($$(this).html());
-                const linkElement = $$$('a'); // 'this' 是當前的 'a' 標籤
-                const itemTitle = linkElement.attr('title')?.trim(); // ?. 可避免 title 不存在時報錯
+            $(this).find('.pic_box').each(function() {
+                const box = $(this);
+                const linkElement = box.find('a');
+                const itemTitle = linkElement.attr('title')?.trim();
                 const itemUrl = linkElement.attr('href');
-                const imgSrc = $$$('img').attr('src');
+                const imgSrc = box.find('img').attr('src');
 
                 list.push({
                     name: gbk2big5.traditionalized(itemTitle),
@@ -124,9 +122,9 @@
 
         const sections = [];
         $(".gallary_item").each(function(){
-            const $$ = cheerio.load($(this).html());
-            const sectionName = $$('.name', this).text().trim();
-            const sectionUrl = $$('a', this).attr("href");
+            const item = $(this);
+            const sectionName = item.find('.name').text().trim();
+            const sectionUrl = item.find('a').attr("href");
 
             // 確保成功取到值再 push
             if (sectionName && sectionUrl) {

@@ -51,7 +51,6 @@
     </main>
 
     <require>
-        <item url="https://sakl2012.github.io/sited/cheerio.js" lib="cheerio"/>
         <item url="https://sakl2012.github.io/sited/gbk2big5.js" lib="gbk2big5"/>
     </require>
 

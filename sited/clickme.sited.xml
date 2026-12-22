@@ -43,6 +43,23 @@
     </require>
     <script>
         <![CDATA[
+    function decodeHtmlEntities(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&#x([0-9a-fA-F]+);/g, function(_, hex) {
+                return String.fromCharCode(parseInt(hex, 16));
+            })
+            .replace(/&#([0-9]+);/g, function(_, dec) {
+                return String.fromCharCode(parseInt(dec, 10));
+            })
+            .replace(/&nbsp;/g, ' ')
+            .replace(/&quot;/g, '"')
+            .replace(/&#39;|&apos;/g, "'")
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&amp;/g, '&');
+    }
+
     // 核心的「內容列表」解析函式
     function list_parse(url, jsontext) {
         try {
@@ -181,7 +198,7 @@ function section_parse(url, html) {
             else if (part.startsWith('@@EMBED@@')) {
                 const text = part.replace('@@EMBED@@', '').replace('@@/EMBED@@', '').trim();
                 // 嵌入內容作為普通文本輸出
-                let decodedText = cheerio.load('<div>' + text + '</div>')('div').text();
+                let decodedText = decodeHtmlEntities(text);
                 data.push({ t: "iframe", d: gbk2big5.traditionalized(decodedText) });
             }
             // 處理文本 (可能包含粗體)
@@ -197,8 +214,7 @@ function section_parse(url, html) {
                     let partText = textPart.replace(/@@BOLD@@|@@\/BOLD@@/g, '').trim();
 
                     if (partText) {
-                        // 使用 Cheerio 解碼技巧
-                        let decodedText = cheerio.load('<div>' + partText + '</div>')('div').text();
+                        let decodedText = decodeHtmlEntities(partText);
 
                         let item = { t: "text", d: gbk2big5.traditionalized(decodedText) };
                         if (partIsBold) {

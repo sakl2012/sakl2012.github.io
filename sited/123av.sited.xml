@@ -56,39 +56,57 @@
     function home_list_parse(url, html){
         var $ = cheerio.load(html);
         var list = [];
+        var seen = {};
 
         // 1. 解析多區塊 (新發布、最近添加等)
-        $('section, .section, div').each(function() {
-            var $$ = cheerio.load($(this).html());
-            var group_name = $$('h2.section__title').first().text().trim();
-            if (group_name) {
-                var gName = gbk2big5.traditionalized(group_name);
-                $$('.card').each(function() {
-                    var card = cheerio(this);
-                    var link = card.find('a.card__cover, a.card__link');
-                    var href = link.attr('href');
-                    var title = card.find('.card__title').text().trim();
-                    var img = card.find('.card__img').attr('src') || card.find('.card__img').attr('data-src');
-                    if (href && title && list.none ? true : !list.some(function(item) { return item.url === baseUrl + href && item.group === gName; })) {
+        $('h2.section__title').each(function() {
+            var heading = $(this);
+            var group_name = heading.text().trim();
+            if (!group_name) return;
+
+            var container = heading.parent();
+            if (container.find('.card').length === 0) {
+                container = container.parent();
+            }
+            if (container.find('.card').length === 0) {
+                container = container.parent();
+            }
+            var cards = container.find('.card');
+            if (cards.length === 0) return;
+
+            var gName = gbk2big5.traditionalized(group_name);
+            cards.each(function() {
+                var card = $(this);
+                var link = card.find('a.card__cover, a.card__link');
+                var href = link.attr('href');
+                var title = card.find('.card__title').text().trim();
+                var imgEl = card.find('.card__img');
+                var img = imgEl.attr('src') || imgEl.attr('data-src');
+                if (href && title) {
+                    var fullUrl = baseUrl + href;
+                    var key = gName + '||' + fullUrl;
+                    if (!seen[key]) {
+                        seen[key] = true;
                         list.push({
                             group: gName,
-                            url: baseUrl + href,
+                            url: fullUrl,
                             name: gbk2big5.traditionalized(title),
                             logo: img
                         });
                     }
-                });
-            }
+                }
+            });
         });
 
         // 2. 若無分組，後備抓取所有卡片
         if (list.length === 0) {
             $('.card').each(function() {
-                var $$ = cheerio.load($(this).html());
-                var link = $$('.card__title a.card__link, a.card__cover');
+                var card = $(this);
+                var link = card.find('.card__title a.card__link, a.card__cover');
                 var href = link.attr('href');
-                var title = $$('.card__title').text().trim();
-                var img = $$('.card__img').attr('src') || $$('.card__img').attr('data-src');
+                var title = card.find('.card__title').text().trim();
+                var imgEl = card.find('.card__img');
+                var img = imgEl.attr('src') || imgEl.attr('data-src');
                 if (href && title) {
                     list.push({
                         group: "最新影片",
@@ -109,11 +127,12 @@
         var list = [];
 
         $('.card').each(function() {
-            var $$ = cheerio.load($(this).html());
-            var link = $$('.card__title a.card__link, a.card__cover');
+            var card = $(this);
+            var link = card.find('.card__title a.card__link, a.card__cover');
             var href = link.attr('href');
-            var title = $$('.card__title').text().trim();
-            var img = $$('.card__img').attr('src') || $$('.card__img').attr('data-src');
+            var title = card.find('.card__title').text().trim();
+            var imgEl = card.find('.card__img');
+            var img = imgEl.attr('src') || imgEl.attr('data-src');
             if (href && title) {
                 list.push({
                     url: baseUrl + href,

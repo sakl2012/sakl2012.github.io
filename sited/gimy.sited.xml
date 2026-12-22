@@ -70,12 +70,12 @@
             const $ = cheerio.load(html);
             let list = [];
             $('div.layout-box').each(function() {
-                const $$ = cheerio.load($(this).html());
-                const group_name_raw = $$('div.box-title h3').text().trim();
+                const box = $(this);
+                const group_name_raw = box.find('div.box-title h3').text().trim();
                 if (group_name_raw) {
                     const group_name = gbk2big5.traditionalized(group_name_raw);
-                    $$('a.video-pic').each(function() {
-                        const link = cheerio(this);
+                    box.find('a.video-pic').each(function() {
+                        const link = $(this);
                         const videoUrl = link.attr('href');
                         const name = link.attr('title');
                         const logo = link.attr('data-original') || link.attr('data-src');
@@ -97,7 +97,7 @@
             const $ = cheerio.load(html);
             let list = [];
             $('a.video-pic').each(function() {
-                const link = cheerio(this);
+                const link = $(this);
                 const videoUrl = link.attr('href');
                 const name = link.attr('title');
                 const logo = link.attr('data-original') || link.attr('data-src');
@@ -116,7 +116,7 @@
             const $ = cheerio.load(html);
             let list = [];
             $('a.video-pic').each(function() {
-                const link = cheerio(this);
+                const link = $(this);
                 const videoUrl = link.attr('href');
                 const name = link.attr('title');
                 const logo = link.attr('data-original') || link.attr('data-src');
@@ -135,14 +135,15 @@
             const $ = cheerio.load(html);
             let sections = [];
             $('div.playlist').each(function() {
-                const $$ = cheerio.load($(this).html());
-                const group = $$('.gico, .box-title').text().trim() || "集數列表";
-                $$('ul li a').each(function() {
-                    const episodeLink = cheerio(this);
+                const pl = $(this);
+                const group = pl.find('.gico, .box-title').text().trim() || "集數列表";
+                const tcGroup = gbk2big5.traditionalized(group);
+                pl.find('ul li a').each(function() {
+                    const episodeLink = $(this);
                     const episodeUrl = episodeLink.attr('href');
                     if (episodeUrl) {
                         sections.push({
-                            group: gbk2big5.traditionalized(group),
+                            group: tcGroup,
                             name: gbk2big5.traditionalized(episodeLink.text().trim()),
                             url: baseUrl + episodeUrl
                         });

@@ -76,15 +76,14 @@
                 const block = $(this);
                 const dow = block.attr('data-dayofweek') || "";
                 const groupName = dayMap[dow] || "當季番劇";
-                const $$ = cheerio.load(block.html() || "");
 
-                $$('ul.an-ul li').each(function() {
-                    const $$$ = cheerio.load($$(this).html() || "");
-                    const span = $$$('span').first();
+                block.find('ul.an-ul li').each(function() {
+                    const li = $(this);
+                    const span = li.find('span').first();
                     const dataSrc = span.attr('data-src');
                     const bangumiId = span.attr('data-bangumiid');
-                    const aTag = $$$('a.an-text').first();
-                    const divText = $$$('.an-text').first();
+                    const aTag = li.find('a.an-text').first();
+                    const divText = li.find('.an-text').first();
 
                     let itemUrl = aTag.attr('href');
                     if (!itemUrl && bangumiId) {
@@ -110,11 +109,11 @@
                 const $ = cheerio.load(html);
                 let list = [];
                 $('table.table-striped tbody tr').each(function() {
-                    const $$ = cheerio.load($(this).html() || "");
-                    const epLink = $$('a.magnet-link-wrap').first();
+                    const row = $(this);
+                    const epLink = row.find('a.magnet-link-wrap').first();
                     const href = epLink.attr('href');
                     const title = epLink.text().trim();
-                    const tds = $$('td');
+                    const tds = row.find('td');
                     const subGroup = tds.eq(1).text().trim();
                     const size = tds.eq(3).text().trim();
                     if (href && title) {
@@ -141,12 +140,12 @@
 
             // 1. 匹配的番劇作品海報
             $('ul.an-ul li').each(function() {
-                const $$ = cheerio.load($(this).html() || "");
-                const aTag = $$('a').first();
+                const el = $(this);
+                const aTag = el.find('a').first();
                 const href = aTag.attr('href');
-                const span = $$('span').first();
+                const span = el.find('span').first();
                 const dataSrc = span.attr('data-src');
-                const titleEl = $$('.an-text').first();
+                const titleEl = el.find('.an-text').first();
                 const title = titleEl.attr('title') || titleEl.text().trim();
 
                 if (href && title) {
@@ -163,11 +162,11 @@
             let epCount = 0;
             $('tr.js-search-results-row').each(function() {
                 if (epCount >= 80) return;
-                const $$ = cheerio.load($(this).html() || "");
-                const epLink = $$('a.magnet-link-wrap').first();
+                const el = $(this);
+                const epLink = el.find('a.magnet-link-wrap').first();
                 const href = epLink.attr('href');
                 const title = epLink.text().trim();
-                const tds = $$('td');
+                const tds = el.find('td');
                 const size = tds.eq(2).text().trim();
 
                 if (href && title) {
@@ -248,10 +247,10 @@
 
             let subgroupNames = [];
             $('div.subgroup-text').each(function() {
-                const $$ = cheerio.load($(this).html() || "");
-                let gName = $$('a').first().text().trim();
+                const el = $(this);
+                let gName = el.find('a').first().text().trim();
                 if (!gName) {
-                    gName = $(this).text().split('\n')[0].trim() || "預設字幕組";
+                    gName = el.text().split('\n')[0].trim() || "預設字幕組";
                 }
                 subgroupNames.push(gbk2big5.traditionalized(gName));
             });
@@ -259,15 +258,15 @@
             let sections = [];
             $('table.table-striped').each(function(tableIdx) {
                 const groupName = subgroupNames[tableIdx] || "字幕組資源";
-                const $$ = cheerio.load($(this).html() || "");
+                const table = $(this);
                 let groupSections = [];
-                $$('tr').each(function() {
-                    const $$$ = cheerio.load($$(this).html() || "");
-                    const epLink = $$$('a.magnet-link-wrap').first();
+                table.find('tr').each(function() {
+                    const row = $(this);
+                    const epLink = row.find('a.magnet-link-wrap').first();
                     const epName = epLink.text().trim();
-                    const magBtn = $$$('a.js-magnet').first();
+                    const magBtn = row.find('a.js-magnet').first();
                     const magnetUrl = magBtn.attr('data-clipboard-text');
-                    const tds = $$$('td');
+                    const tds = row.find('td');
                     const sizeText = tds.eq(1).text().trim() || tds.eq(2).text().trim();
 
                     if (epName && magnetUrl) {

@@ -76,20 +76,21 @@
             const $ = cheerio.load(html);
             let list = [];
             $('table.torrent-list tbody tr, table.torrent-table tbody tr').each(function() {
-                const $$ = cheerio.load($(this).html() || "");
-                const tds = $$('td');
+                const row = $(this);
+                const tds = row.find('td');
                 if (tds.length < 6) return;
 
-                const catLink = $$('a[href^="/?c="]').first();
+                const catLink = row.find('a[href^="/?c="]').first();
                 const category = catLink.attr('title') || "Sukebei";
 
                 let viewHref = null;
                 let rawTitle = null;
-                $$('a[href^="/view/"]').each(function() {
-                    const h = $$(this).attr('href') || "";
+                row.find('a[href^="/view/"]').each(function() {
+                    const a = $(this);
+                    const h = a.attr('href') || "";
                     if (h.indexOf("#comments") === -1) {
                         viewHref = h;
-                        rawTitle = $$(this).attr('title') || $$(this).text().trim();
+                        rawTitle = a.attr('title') || a.text().trim();
                     }
                 });
 
@@ -119,8 +120,7 @@
             let completed = "";
 
             $('div.panel-body div.row').each(function() {
-                const $$ = cheerio.load($(this).html() || "");
-                const cols = $$('div');
+                const cols = $(this).find('div');
                 for (let i = 0; i < cols.length - 1; i++) {
                     const label = cols.eq(i).text().trim();
                     const val = cols.eq(i + 1).text().trim();
@@ -158,11 +158,12 @@
                 }
             });
 
+            const tcTitle = gbk2big5.traditionalized(title);
             let sections = [];
             if (primaryMagnet) {
                 sections.push({
                     group: "磁力串流 (邊下邊播)",
-                    name: gbk2big5.traditionalized(title),
+                    name: tcTitle,
                     url: primaryMagnet
                 });
             }
@@ -182,7 +183,7 @@
             });
 
             return JSON.stringify({
-                name: gbk2big5.traditionalized(title),
+                name: tcTitle,
                 author: author,
                 updateTime: updateTime,
                 logo: logo,

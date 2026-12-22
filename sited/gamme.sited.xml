@@ -70,23 +70,38 @@
         return text; // 如果環境不支持轉換，則返回原文本
     }
 
+    function decodeHtmlEntities(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&#x([0-9a-fA-F]+);/g, function(_, hex) {
+                return String.fromCharCode(parseInt(hex, 16));
+            })
+            .replace(/&#([0-9]+);/g, function(_, dec) {
+                return String.fromCharCode(parseInt(dec, 10));
+            })
+            .replace(/&nbsp;/g, ' ')
+            .replace(/&quot;/g, '"')
+            .replace(/&#39;|&apos;/g, "'")
+            .replace(/&lt;/g, '<')
+            .replace(/&gt;/g, '>')
+            .replace(/&amp;/g, '&');
+    }
+
     // 核心的「內容列表」解析函式
     function list_parse(url, html) {
         const $ = cheerio.load(html);
         const list = [];
 
         const selector = '#category_new li, .main-article, .List-4';
+        const originMatch = url.match(/^(https?:\/\/[^\/]+)/i);
+        const baseOrigin = originMatch ? originMatch[1] : 'https://news.gamme.com.tw';
 
         $(selector).each(function() {
             const element = $(this);
-            const elementHtml = element.html();
 
-            // 無依賴 Cheerio 模式：使用 cheerio.load($(this).html()) 模擬 .find()
-            const $$ = cheerio.load(elementHtml);
-
-            const linkNode = $$('h3 a');
-            const imgNode = $$('img');
-            const backupLinkNode = $$('a');
+            const linkNode = element.find('h3 a');
+            const imgNode = element.find('img');
+            const backupLinkNode = element.find('a');
 
             let itemUrl = linkNode.attr('href') || backupLinkNode.attr('href');
             let itemName = linkNode.text().trim() || backupLinkNode.attr('title') || linkNode.attr('title');
@@ -118,8 +133,6 @@
                 if (itemUrl.startsWith('//')) {
                     itemUrl = 'https:' + itemUrl;
                 } else if (itemUrl.startsWith('/')) {
-                    const originMatch = url.match(/^(https?:\/\/[^\/]+)/i);
-                    const baseOrigin = originMatch ? originMatch[1] : 'https://news.gamme.com.tw';
                     itemUrl = baseOrigin + itemUrl;
                 }
 
@@ -160,31 +173,27 @@
             s: 4
         });
 
-        // 1. 獲取文章內容容器的內部 HTML
-        let rawHtml = $('#entry').html() || '';
-
-        if (typeof rawHtml !== 'string') {
-            rawHtml = '';
-        }
-
-        if (!rawHtml) {
+        // 1. 獲取文章內容容器並直接於既有 DOM 移除不需要的區塊
+        const entry = $('#entry');
+        if (entry.length === 0) {
             return JSON.stringify({type:"article", data: data});
         }
 
-        // 2. 內容淨化：移除不必要的區塊 (使用 Cheerio 輔助淨化)
-        const contentPurger = cheerio.load(rawHtml);
-
         // 移除底部的廣告、分享和相關新聞區塊
-        contentPurger('.social_block').remove();
-        contentPurger('section.related_show').remove();
-        contentPurger('div.sidead_336280').remove();
-        contentPurger('.tags').remove();
-        contentPurger('.photovia').remove();
-        contentPurger('p:contains("原汁原味的內容在這裡")').remove();
-        contentPurger('p.tags').remove();
-        contentPurger('a[title="加入收藏"]').remove();
+        entry.find('.social_block').remove();
+        entry.find('section.related_show').remove();
+        entry.find('div.sidead_336280').remove();
+        entry.find('.tags').remove();
+        entry.find('.photovia').remove();
+        entry.find('p:contains("原汁原味的內容在這裡")').remove();
+        entry.find('p.tags').remove();
+        entry.find('a[title="加入收藏"]').remove();
 
-        rawHtml = contentPurger.html() || '';
+        let rawHtml = entry.html() || '';
+
+        if (typeof rawHtml !== 'string' || !rawHtml) {
+            return JSON.stringify({type:"article", data: data});
+        }
 
         // 3. 替換 IFRAME 和 SCRIPT 為文本標記
 
@@ -312,7 +321,7 @@
                 // 處理嵌入內容
                 else if (part.startsWith('@@EMBED@@')) {
                     const text = part.replace('@@EMBED@@', '').replace('@@/EMBED@@', '').trim();
-                    let decodedText = cheerio.load('<div>' + text + '</div>')('div').text();
+                    let decodedText = decodeHtmlEntities(text);
                     data.push({ t: "iframe", d: safeTraditionalize(decodedText) });
                 }
                 // 處理文本 (可能包含粗體)
@@ -327,7 +336,7 @@
                         let partText = textPart.replace(/@@BOLD@@|@@\/BOLD@@/g, '').trim();
 
                         if (partText) {
-                            let decodedText = cheerio.load('<div>' + partText + '</div>')('div').text();
+                            let decodedText = decodeHtmlEntities(partText);
 
                             let item = { t: "text", d: safeTraditionalize(decodedText) };
                             if (partIsBold) {

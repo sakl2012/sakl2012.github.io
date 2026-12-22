@@ -107,27 +107,38 @@ var gbk2big5 = (function() {
 ,"鷿":"䴙","鸂":"㶉","鸇":"鹯","鸊":"䴙","鸌":"鹱","鸏":"鹲","鸕":"鸬","鸘":"鹴","鸚":"鹦","鸛":"鹳","鸝":"鹂","鸞":"鸾","鹵":"卤","鹹":"咸","鹺":"鹾","鹼":"碱","鹽":"盐","麗":"丽","麥":"麦","麩":"麸","麫":"面","麯":"曲","黃":"黄","黌":"黉","點":"点","黨":"党","黲":"黪","黴":"霉","黶":"黡","黷":"黩","黽":"黾","黿":"鼋","鼉":"鼍","鼕":"冬","鼴":"鼹","齇":"齄","齊":"齐","齋":"斋","齎":"赍","齏":"齑","齒":"齿","齔":"龀","齕":"龁","齗":"龂","齙":"龅","齜":"龇","齟":"龃","齠":"龆","齡":"龄","齣":"出","齦":"龈","齪":"龊","齬":"龉","齲":"龋","齶":"腭","齷":"龌","龍":"龙","龎":"厐","龐":"庞","龑":"䶮","龔":"龚","龕":"龛","龜":"龟","鿁":"䜤"
 ,"明里":"明里","朱里":"朱里","優里奈":"優里奈","有栖":"有栖"
 };
-    function traditionalized(s) {
+    var hasOwn = Object.prototype.hasOwnProperty;
+    function convertWithDict(s, dict, maxLen) {
         if (!s) return "";
-        if (!oSC2TC_regexp) {
-            var pattern = Object.keys(aSC2TC);
-            var ps = pattern.join('|');
-            oSC2TC_regexp = new RegExp(ps, 'g');
+        s = String(s);
+        var len = s.length;
+        var out = [];
+        var i = 0;
+        while (i < len) {
+            var maxTry = len - i;
+            if (maxTry > maxLen) maxTry = maxLen;
+            var matched = false;
+            for (var k = maxTry; k >= 1; k--) {
+                var sub = s.substr(i, k);
+                if (hasOwn.call(dict, sub)) {
+                    out.push(dict[sub]);
+                    i += k;
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) {
+                out.push(s.charAt(i));
+                i++;
+            }
         }
-        return s.replace(oSC2TC_regexp, function(match) {
-            return aSC2TC[match];
-        });
+        return out.join('');
+    }
+    function traditionalized(s) {
+        return convertWithDict(s, aSC2TC, 3);
     }
     function simplized(s) {
-        if (!s) return "";
-        if (!oTC2SC_regexp) {
-            var pattern = Object.keys(aTC2SC);
-            var ps = pattern.join('|');
-            oTC2SC_regexp = new RegExp(ps, 'g');
-        }
-        return s.replace(oTC2SC_regexp, function(match) {
-            return aTC2SC[match];
-        });
+        return convertWithDict(s, aTC2SC, 4);
     }
     return {
         traditionalized: traditionalized,

@@ -91,17 +91,16 @@
 
         $('.cu-card').each(function() {
             var card = $(this);
-            var $$ = cheerio.load(card.html() || '');
-            var href = card.attr('href') || $$('a.cu-cover').attr('href') || $$('a.cu-title').attr('href') || $$('a').attr('href') || '';
+            var href = card.attr('href') || card.find('a.cu-cover').attr('href') || card.find('a.cu-title').attr('href') || card.find('a').attr('href') || '';
             if (!href) return;
 
             var fullUrl = normalizeUrl(href);
             if (seen[fullUrl]) return;
 
-            var name = ($$('.cu-title').text() || $$('a.cu-cover').attr('title') || $$('img').attr('alt') || '').trim();
+            var name = (card.find('.cu-title').text() || card.find('a.cu-cover').attr('title') || card.find('img').attr('alt') || '').trim();
             if (!name) return;
 
-            var imgEl = $$('img');
+            var imgEl = card.find('img');
             var rawSrc = imgEl.attr('data-cc-src') || imgEl.attr('data-src') || imgEl.attr('src') || '';
             if (rawSrc.includes('cover-placeholder')) {
                 rawSrc = imgEl.attr('data-cc-src') || imgEl.attr('data-src') || '';
@@ -121,10 +120,10 @@
         // 舊版排版後備
         if (list.length === 0) {
             $('.row a.comicpic_col6, .row a[title]').each(function() {
-                var $$ = cheerio.load($(this).html() || '');
-                var href = $(this).attr('href');
-                var name = $$('.comicpic_col6_name, .cat2_list_name').text().trim();
-                var src = $$('img').attr('src');
+                var el = $(this);
+                var href = el.attr('href');
+                var name = el.find('.comicpic_col6_name, .cat2_list_name').text().trim();
+                var src = el.find('img').attr('src');
                 if (href && name) {
                     list.push({
                         name: gbk2big5.traditionalized(name),
@@ -213,9 +212,7 @@
         console.log("section_parse: Caches and main_encoded_str initialized.");
 
         function decode_url_part(index, main_str){
-            console.log(`decode_url_part: Called for index ${index}.`);
             if(decode_url_part_cache[index]) {
-                console.log(`decode_url_part: Returning cached result for index ${index}.`);
                 return decode_url_part_cache[index];
             }
             if (!main_str || main_str.length < 47 + index * 6 + 6) {
@@ -224,9 +221,7 @@
             }
             const start = main_str.length - 47 - index * 6;
             const end = main_str.length - 47 - index * 6 + 6;
-            console.log(`decode_url_part: Calculating substring from ${start} to ${end}.`);
             const result = unescape_func(main_str.substring(start, end));
-            console.log(`decode_url_part: Index ${index} result: ${result}`);
             decode_url_part_cache[index] = result;
             return result;
         }
@@ -477,38 +472,31 @@
                  console.log(`section_parse: k66vp831a4_part length: ${k66vp831a4_part ? k66vp831a4_part.length : 0}`);
 
 
-                 // --- 圖片 URL 生成迴圈 ---
-                 console.log("section_parse: Starting image URL generation loop (j=1 to", ps, ").");
+                 // --- 圖片 URL 生成迴圈 (將固定部份提出迴圈外計算) ---
+                 const part1 = decode_url_part(4, main_encoded_str);
+                 const pg9_719_str = String(pg9_719);
+                 const part2 = substring_func(pg9_719_str, 0, 1);
+                 const part3 = decode_url_part(3, main_encoded_str);
+                 const part4 = decode_url_part(2, main_encoded_str);
+                 const part5 = part3;
+                 const part6 = substring_func(pg9_719_str, 1, 1);
+                 const part7 = ti;
+                 const part8 = String(ch_val) + (String(part_val) == "0" ? "" : String(part_val));
+                 const part11 = decode_url_part(1, main_encoded_str);
+                 const urlPrefix = '%2f%2f' + part1 + part2 + '%2e%38' + part3 + part4 + part5 + '%2f' + part6 + '%2f' + part7 + '%2f' + part8 + '%2f';
+                 const urlSuffix = '%2e' + part11;
+
                  for(var j = 1; j <= ps; j++){
                      try {
-                         // 提取 URL 部份
-                         const part1 = decode_url_part(4, main_encoded_str);
-                         const pg9_719_str = String(pg9_719);
-                         const part2 = substring_func(pg9_719_str, 0, 1);
-                         const part3 = decode_url_part(3, main_encoded_str);
-                         const part4 = decode_url_part(2, main_encoded_str);
-                         const part5 = decode_url_part(3, main_encoded_str); // 注意：這裡 part3 和 part5 都是 decode_url_part(3)
-                         const part6 = substring_func(pg9_719_str, 1, 1);
-                         const part7 = ti;
-                         const part8 = String(ch_val) + (String(part_val) == "0" ? "" : String(part_val));
                          const part9 = nn(j);
                          const part10 = substring_func(k66vp831a4_part, mm(j), 3);
-                         const part11 = decode_url_part(1, main_encoded_str);
-
-                         // 構建編碼 URL
-                         let encodedUrl = '';
-                         encodedUrl += '%2f%2f' + part1 + part2 + '%2e%38' + part3 + part4 + part5 + '%2f' + part6 + '%2f' + part7 + '%2f' + part8 + '%2f' + part9 + '%5f' + part10 + '%2e' + part11;
-
+                         const encodedUrl = urlPrefix + part9 + '%5f' + part10 + urlSuffix;
                          const fullImageUrl = 'https:' + unescape(encodedUrl);
                          imageList.push(fullImageUrl);
-
-                         // console.log(`Image loop (j=${j}): Part1=${part1}, Part10=${part10}, FullURL=${fullImageUrl}`); // 過於頻繁，可取消註釋除錯特定圖片
-
                      } catch (loopError) {
-                          console.error("Error inside image generation loop (j=" + j + "):", loopError); // 保持錯誤日誌
+                          console.error("Error inside image generation loop (j=" + j + "):", loopError);
                      }
                  }
-                 console.log(`section_parse: Image URL generation complete. Total images: ${imageList.length}.`);
 
             } else {
                  console.error("Cannot generate image URLs: currentSectionIndex not found."); // 保持錯誤日誌
