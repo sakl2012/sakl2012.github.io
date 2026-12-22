@@ -1,9 +1,9 @@
 {
-  "versionCode": 40,
-  "versionName": "2.0.4",
+  "versionCode": 41,
+  "versionName": "2.0.5",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "f74514ccfd60e0aa93a33355f1e45f17ab4695eb129aa90837aa88ea4803cdee",
-  "changelog": "緊急修復內建 cheerio.js 的 .find() 漏掉直接子節點的相容性問題（修復動漫花園、Nyaa、卡卡洛普、紳士漫畫等首頁解析與蜜柑封面／字幕組名稱顯示），並強化蜜柑多字幕組與生肉分組名稱解析",
+  "apkSha256": "c8d3f03aa8f6aa01f04dde519073d6c2a4738fd07ac211066b7282d3650c1d10",
+  "changelog": "實作 Kotlin Jsoup DOM 與 gbk2big5 原生橋接（免去 QuickJS 載入直譯 223 KB cheerio.js 與 145 KB gbk2big5.js，大幅提升 Google TV 與低階裝置解析速度），並新增 E-Hentai 表站免登入外掛",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
@@ -38,6 +38,13 @@
       "url": "share.dmhy.org",
       "updateUrl": "https://sakl2012.github.io/sited/dmhy.sited.xml",
       "sha256": "5b56108f5d21eec458c167d3985b4a9c069177a2fb7e4abbfa9fd2140e4076f9",
+      "ver": 1
+    },
+    {
+      "fileName": "ehentai.sited.xml",
+      "url": "e-hentai.org",
+      "updateUrl": "https://sakl2012.github.io/sited/ehentai.sited.xml",
+      "sha256": "741b5ef289f9013f02bc0eb4deb52909ea8529982ca85a28caafeb89e3c8fd62",
       "ver": 1
     },
     {
