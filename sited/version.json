@@ -1,9 +1,9 @@
 {
-  "versionCode": 38,
-  "versionName": "2.0.2",
+  "versionCode": 39,
+  "versionName": "2.0.3",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "0ebf9d2f5265a455aa30c553dc67d952039eb60c0708ba904e8bc019a3ebc511",
-  "changelog": "優化 Google TV 與低階裝置頁面解析效能：重寫 gbk2big5.js 改採 O(n) 雜湊查表取代巨型正規表達式、全面移除內建外掛巢狀 cheerio.load() 重複解析 DOM，並放寬 TV 裝置 QuickJS 超時上限至 20 秒",
+  "apkSha256": "fbb291aa2fc9bc3eed2c339c78eca40f4b5dfabfc2ece3b9f3f8b482f5eb0a2f",
+  "changelog": "長標題與分集名稱全面支援跑馬燈捲動顯示（含頂部標題列、影片／磁力／Chromecast 播放器標題、閱讀器 HUD、詳情頁分集與收藏清單；Google TV 採聚焦觸發跑馬燈）",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
