@@ -1,9 +1,9 @@
 {
-  "versionCode": 41,
-  "versionName": "2.0.5",
+  "versionCode": 42,
+  "versionName": "2.0.6",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "c8d3f03aa8f6aa01f04dde519073d6c2a4738fd07ac211066b7282d3650c1d10",
-  "changelog": "實作 Kotlin Jsoup DOM 與 gbk2big5 原生橋接（免去 QuickJS 載入直譯 223 KB cheerio.js 與 145 KB gbk2big5.js，大幅提升 Google TV 與低階裝置解析速度），並新增 E-Hentai 表站免登入外掛",
+  "apkSha256": "a0eef5094855b6211fc9a61fb7ca00cf66080aa6796537bfd8a46f64a32c5b06",
+  "changelog": "修復 Jsoup 原生橋接的兩項相容性問題：支援 <script>/<style> 的 .text() 讀取（修復無限動漫 8comic 話數圖片載入），並改用 wholeText() 保留原始換行（修復蜜柑生肉字幕組名稱與種子簡介換行）",
   "plugins": [
     {
       "fileName": "123av.sited.xml",
