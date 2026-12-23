@@ -35,7 +35,7 @@
             <item group="2023 季度番劇" title="2023 冬季番 (1月)" url="https://mikanani.me/Home/BangumiCoverFlowByDayOfWeek?year=2023&amp;seasonStr=%E5%86%AC"/>
         </tags>
         <search parse="search_parse" url="https://mikanani.me/Home/Search?searchstr=@key"/>
-        <book parse="book_parse"/>
+        <book parseUrl="book_parseUrl" parse="book_parse"/>
         <section parse="section_parse"/>
     </main>
 
@@ -209,6 +209,90 @@
             return "";
         }
 
+        function extractSubgroupName(el) {
+            let gName = el.find('a[href^="/Home/PublishGroup/"]').first().text().trim()
+                || el.find('.dropdown-toggle span').first().text().trim()
+                || el.find('a').first().text().trim();
+            if (!gName) {
+                gName = el.text().trim().split('\n')[0].trim() || "預設字幕組";
+            }
+            return gbk2big5.traditionalized(gName);
+        }
+
+        function parseEpisodeTable($, table, groupName) {
+            let groupSections = [];
+            table.find('tr').each(function() {
+                const row = $(this);
+                const epLink = row.find('a.magnet-link-wrap').first();
+                const epName = epLink.text().trim();
+                const magBtn = row.find('a.js-magnet').first();
+                const magnetUrl = magBtn.attr('data-clipboard-text');
+                const tds = row.find('td');
+                const td2 = tds.eq(2).text().trim();
+                const td1 = tds.eq(1).text().trim();
+                const sizePattern = /\b(KB|MB|GB|TB)\b/i;
+                let sizeText = "";
+                if (td2 && sizePattern.test(td2)) {
+                    sizeText = td2;
+                } else if (td1 && sizePattern.test(td1)) {
+                    sizeText = td1;
+                }
+
+                if (epName && magnetUrl) {
+                    const cleanMag = magnetUrl.replace(/&amp;/g, '&');
+                    const epTag = extractEpTag(epName);
+                    const shortName = epName.replace(/^[\[\【][^\]\】]+[\]\】]\s*/, '').trim() || epName;
+                    const sizePrefix = sizeText ? "[" + sizeText + "] " : "";
+                    const displayTitle = epTag + sizePrefix + shortName;
+                    groupSections.push({
+                        group: groupName,
+                        name: gbk2big5.traditionalized(displayTitle),
+                        url: cleanMag
+                    });
+                }
+            });
+            groupSections.reverse();
+            return groupSections;
+        }
+
+        function book_parseUrl(url, html) {
+            if (url.indexOf("/Home/Episode/") !== -1) {
+                return JSON.stringify([url]);
+            }
+
+            const $ = cheerio.load(html);
+            let subgroupMap = {};
+            $('div.subgroup-text').each(function() {
+                const el = $(this);
+                const id = el.attr('id');
+                if (id) {
+                    subgroupMap[id] = extractSubgroupName(el);
+                }
+            });
+
+            let urls = [];
+            let seen = {};
+            $('a.js-expand-episode').each(function() {
+                const el = $(this);
+                const bangumiId = el.attr('data-bangumiid');
+                const subGroupId = el.attr('data-subtitlegroupid');
+                if (bangumiId && subGroupId && !seen[subGroupId]) {
+                    seen[subGroupId] = true;
+                    const groupName = subgroupMap[subGroupId] || "字幕組資源";
+                    urls.push(
+                        baseUrl + "/Home/ExpandEpisodeTable?bangumiId=" + encodeURIComponent(bangumiId)
+                        + "&subtitleGroupId=" + encodeURIComponent(subGroupId)
+                        + "&take=300&_group=" + encodeURIComponent(groupName)
+                    );
+                }
+            });
+
+            // 將主頁面放在最後，確保展開後的完整舊集數優先保留由舊到新順序，
+            // 並仍由主頁面提供標題/封面/簡介與未折疊字幕組
+            urls.push(url);
+            return JSON.stringify(urls);
+        }
+
         function book_parse(url, html) {
             const $ = cheerio.load(html);
 
@@ -239,7 +323,27 @@
                 });
             }
 
-            // 情況 B：番劇詳情頁 (/Home/Bangumi/...)
+            // 情況 B-1：展開字幕組完整集數表 (/Home/ExpandEpisodeTable?...)
+            if (url.indexOf("/Home/ExpandEpisodeTable") !== -1) {
+                let groupName = "字幕組資源";
+                const gm = url.match(/[?&]_group=([^&#]+)/);
+                if (gm && gm[1]) {
+                    try {
+                        groupName = decodeURIComponent(gm[1]);
+                    } catch (e) {
+                        groupName = gm[1];
+                    }
+                }
+                const sections = parseEpisodeTable($, $('table.table-striped').first(), groupName);
+                return JSON.stringify({
+                    name: "",
+                    logo: null,
+                    intro: "",
+                    sections: sections
+                });
+            }
+
+            // 情況 B-2：番劇詳情頁 (/Home/Bangumi/...)
             const rawTitle = $('p.bangumi-title').text().trim();
             const posterStyle = $('.bangumi-poster').attr('style');
             const logo = extractPosterStyle(posterStyle);
@@ -247,46 +351,13 @@
 
             let subgroupNames = [];
             $('div.subgroup-text').each(function() {
-                const el = $(this);
-                let gName = el.find('a[href^="/Home/PublishGroup/"]').first().text().trim()
-                    || el.find('.dropdown-toggle span').first().text().trim()
-                    || el.find('a').first().text().trim();
-                if (!gName) {
-                    gName = el.text().trim().split('\n')[0].trim() || "預設字幕組";
-                }
-                subgroupNames.push(gbk2big5.traditionalized(gName));
+                subgroupNames.push(extractSubgroupName($(this)));
             });
 
             let sections = [];
             $('table.table-striped').each(function(tableIdx) {
                 const groupName = subgroupNames[tableIdx] || "字幕組資源";
-                const table = $(this);
-                let groupSections = [];
-                table.find('tr').each(function() {
-                    const row = $(this);
-                    const epLink = row.find('a.magnet-link-wrap').first();
-                    const epName = epLink.text().trim();
-                    const magBtn = row.find('a.js-magnet').first();
-                    const magnetUrl = magBtn.attr('data-clipboard-text');
-                    const tds = row.find('td');
-                    const sizeText = tds.eq(1).text().trim() || tds.eq(2).text().trim();
-
-                    if (epName && magnetUrl) {
-                        const cleanMag = magnetUrl.replace(/&amp;/g, '&');
-                        const epTag = extractEpTag(epName);
-                        const shortName = epName.replace(/^[\[\【][^\]\】]+[\]\】]\s*/, '').trim() || epName;
-                        const sizePrefix = (sizeText && (sizeText.indexOf("MB") !== -1 || sizeText.indexOf("GB") !== -1))
-                            ? "[" + sizeText + "] "
-                            : "";
-                        const displayTitle = epTag + sizePrefix + shortName;
-                        groupSections.push({
-                            group: groupName,
-                            name: gbk2big5.traditionalized(displayTitle),
-                            url: cleanMag
-                        });
-                    }
-                });
-                groupSections.reverse();
+                const groupSections = parseEpisodeTable($, $(this), groupName);
                 for (let k = 0; k < groupSections.length; k++) {
                     sections.push(groupSections[k]);
                 }
