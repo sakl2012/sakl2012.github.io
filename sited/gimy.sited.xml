@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<sited ver="2">
+<sited ver="3">
     <meta>
         <title>gimy 劇迷</title>
         <intro>2016-2026 Gimy 劇迷 - 高清追劇首選</intro>
@@ -131,32 +131,106 @@
             return JSON.stringify(list);
         }
 
+        function resolveUrl(u) {
+            if (!u) return null;
+            u = u.trim();
+            if (u.startsWith('http://') || u.startsWith('https://')) return u;
+            if (u.startsWith('//')) return 'https:' + u;
+            return baseUrl + (u.startsWith('/') ? u : '/' + u);
+        }
+
+        function extractBgUrl(styleStr) {
+            if (!styleStr) return null;
+            const m = styleStr.match(/url\(['"]?([^'")]+)['"]?\)/i);
+            return (m && m[1]) ? resolveUrl(m[1]) : null;
+        }
+
+        function extractEpisodeNumber(epName, epUrl) {
+            if (epUrl) {
+                const um = epUrl.match(/\/eps\/\d+-(\d+)/i);
+                if (um && um[1]) return parseInt(um[1], 10);
+            }
+            if (epName) {
+                const nm = epName.match(/第\s*(\d+)/);
+                if (nm && nm[1]) return parseInt(nm[1], 10);
+                const dm = epName.match(/^\s*(\d+)\s*$/);
+                if (dm && dm[1]) return parseInt(dm[1], 10);
+            }
+            return NaN;
+        }
+
         function book_parse(url, html) {
             const $ = cheerio.load(html);
+
+            let tabNames = [];
+            $('div.details-play-title ul.nav-tabs li a').each(function() {
+                const t = $(this).text().trim();
+                if (t) tabNames.push(gbk2big5.traditionalized(t));
+            });
+
             let sections = [];
-            $('div.playlist').each(function() {
-                const pl = $(this);
-                const group = pl.find('.gico, .box-title').text().trim() || "集數列表";
-                const tcGroup = gbk2big5.traditionalized(group);
-                pl.find('ul li a').each(function() {
+            $('div.playlist ul').each(function(ulIdx) {
+                const ul = $(this);
+                const parentPl = ul.parent();
+                const fallbackGroup = parentPl.find('.gico, .box-title').first().text().trim();
+                const group = tabNames[ulIdx] || (fallbackGroup ? gbk2big5.traditionalized(fallbackGroup) : "在線播放");
+
+                let groupSections = [];
+                ul.find('li a').each(function() {
                     const episodeLink = $(this);
                     const episodeUrl = episodeLink.attr('href');
-                    if (episodeUrl) {
-                        sections.push({
-                            group: tcGroup,
-                            name: gbk2big5.traditionalized(episodeLink.text().trim()),
-                            url: baseUrl + episodeUrl
+                    const epName = episodeLink.text().trim();
+                    if (episodeUrl && epName) {
+                        groupSections.push({
+                            group: group,
+                            name: gbk2big5.traditionalized(epName),
+                            url: resolveUrl(episodeUrl)
                         });
                     }
                 });
+
+                // Gimy 常以倒序排列（最新集在最前），若首集編號大於末集編號則反轉為正序
+                let firstNum = NaN;
+                let lastNum = NaN;
+                for (let i = 0; i < groupSections.length; i++) {
+                    const n = extractEpisodeNumber(groupSections[i].name, groupSections[i].url);
+                    if (!isNaN(n)) {
+                        if (isNaN(firstNum)) firstNum = n;
+                        lastNum = n;
+                    }
+                }
+                if (!isNaN(firstNum) && !isNaN(lastNum) && firstNum > lastNum) {
+                    groupSections.reverse();
+                }
+
+                for (let k = 0; k < groupSections.length; k++) {
+                    sections.push(groupSections[k]);
+                }
             });
 
-            let logoUrl = $('a.video-pic').attr('data-original') || $('a.video-pic').attr('data-src');
-            const intro = $('span.details-content-default, span.details-content-all, div.item-desc').text().trim();
+            const detailPic = $('div.details-pic .video-pic').first();
+            const fallbackPic = $('a.video-pic').first();
+            const logoUrl = extractBgUrl(detailPic.attr('style'))
+                || resolveUrl(detailPic.attr('data-original') || detailPic.attr('data-src'))
+                || resolveUrl(fallbackPic.attr('data-original') || fallbackPic.attr('data-src') || fallbackPic.attr('data-background'))
+                || extractBgUrl(fallbackPic.attr('style'));
+
+            let updateTime = null;
+            $('ul.info li').each(function() {
+                const t = $(this).text().trim();
+                if (t.indexOf('更新時間') !== -1) {
+                    updateTime = gbk2big5.traditionalized(t);
+                }
+            });
+
+            const intro = $('span.details-content-all').first().text().trim()
+                || $('span.details-content-default').first().text().trim()
+                || $('div.item-desc').first().text().trim();
 
             const book = {
                 name: gbk2big5.traditionalized($('h1').first().text().trim()),
-                logo: logoUrl ? (logoUrl.startsWith('http') ? logoUrl : baseUrl + logoUrl) : null,
+                logo: logoUrl,
+                updateTime: updateTime,
                 intro: gbk2big5.traditionalized(intro.replace('線上看:', '').trim()),
                 sections: sections
             };

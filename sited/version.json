@@ -1,85 +1,71 @@
 {
-  "versionCode": 42,
-  "versionName": "2.0.6",
+  "versionCode": 43,
+  "versionName": "2.0.7",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "a0eef5094855b6211fc9a61fb7ca00cf66080aa6796537bfd8a46f64a32c5b06",
-  "changelog": "修復 Jsoup 原生橋接的兩項相容性問題：支援 <script>/<style> 的 .text() 讀取（修復無限動漫 8comic 話數圖片載入），並改用 wholeText() 保留原始換行（修復蜜柑生肉字幕組名稱與種子簡介換行）",
+  "apkSha256": "c02271ad740fcda75013033fe2293dabf3ae1829fdf4af151a88c47ed1676843",
+  "changelog": "修復無限動漫 8comic 圖片解析、Gimy 集數倒序與封面提取，蜜柑自動展開舊集數；wnacg 改為直開閱讀並新增閱讀器 HUD 與列表長按離線下載；修復切換插件後標籤／搜尋殘留舊內容；移除 123av 與 E-Hentai",
   "plugins": [
-    {
-      "fileName": "123av.sited.xml",
-      "url": "123av.com",
-      "updateUrl": "https://sakl2012.github.io/sited/123av.sited.xml",
-      "sha256": "348159c879b766082fa1dae3f4a515d07387aee283c1174ea4ca12281c3a0278",
-      "ver": 2
-    },
     {
       "fileName": "8comic.sited.xml",
       "url": "8comic.com",
       "updateUrl": "https://sakl2012.github.io/sited/8comic.sited.xml",
-      "sha256": "0dc5d3447d84e0a0870e3404c07a74a09f7a36fee1ec37f7a616f6bcea079191",
+      "sha256": "9e580876658cc951d93aa3537204f73709c5cf0638d1d179ecc4b39730e2f56a",
       "ver": 2
     },
     {
       "fileName": "av01.sited.xml",
       "url": "av01.media",
       "updateUrl": "https://sakl2012.github.io/sited/av01.sited.xml",
-      "sha256": "b648020d16a0ba2fa969e782d69f6b9bc321848bf5b176e5eada931b9ede0eb4",
+      "sha256": "937d93b443208b2018bbd5851b2829bafa6e88773bc5a07bb0831c4609713b44",
       "ver": 2
     },
     {
       "fileName": "clickme.sited.xml",
       "url": "clickme.net",
       "updateUrl": "https://sakl2012.github.io/sited/clickme.sited.xml",
-      "sha256": "42f9ce210794e126db7f3ed5d891bb120bb962481003819b2c4c68f4dd84bac2",
+      "sha256": "9c526064e88612390ea2498d10ef92c295d4ea3ceec5abce2b79f6679eb606f9",
       "ver": 1
     },
     {
       "fileName": "dmhy.sited.xml",
       "url": "share.dmhy.org",
       "updateUrl": "https://sakl2012.github.io/sited/dmhy.sited.xml",
-      "sha256": "5b56108f5d21eec458c167d3985b4a9c069177a2fb7e4abbfa9fd2140e4076f9",
-      "ver": 1
-    },
-    {
-      "fileName": "ehentai.sited.xml",
-      "url": "e-hentai.org",
-      "updateUrl": "https://sakl2012.github.io/sited/ehentai.sited.xml",
-      "sha256": "741b5ef289f9013f02bc0eb4deb52909ea8529982ca85a28caafeb89e3c8fd62",
+      "sha256": "e15b24ab001f51e33ecc48145156fa25afb8a80bd7974e286a4ff8389997e2b3",
       "ver": 1
     },
     {
       "fileName": "gamme.sited.xml",
       "url": "gamme.com.tw",
       "updateUrl": "https://sakl2012.github.io/sited/gamme.sited.xml",
-      "sha256": "85d107afb874f2584c7bd421a17956f24128fb2fbed32cf2739f9bc1b937fc76",
+      "sha256": "ee94894391d4caf525cd2aa407cb6a1ea79566f64a55a0a31d7e7ead11db01d6",
       "ver": 2
     },
     {
       "fileName": "gimy.sited.xml",
       "url": "gimytw.cc",
       "updateUrl": "https://sakl2012.github.io/sited/gimy.sited.xml",
-      "sha256": "237ecd502020bff94d57458e5009ba12f12f47143dbb2fef41a9b45eb37d5bc7",
-      "ver": 2
+      "sha256": "cc1b277bb1eba7a6f45c0594b9af6c8e30b6a5ca033dd76918cea9c40d397af6",
+      "ver": 3
     },
     {
       "fileName": "mikan.sited.xml",
       "url": "mikanani.me",
       "updateUrl": "https://sakl2012.github.io/sited/mikan.sited.xml",
-      "sha256": "40ecf4ba724bb8413a2b171446ef931153b98188342798cc2e3487a13efa1cf3",
+      "sha256": "215c309a0735817d42e683473f44929e70f88c8f0bd0d7f7d74949b6783d3511",
       "ver": 3
     },
     {
       "fileName": "nyaa.sited.xml",
       "url": "nyaa.si",
       "updateUrl": "https://sakl2012.github.io/sited/nyaa.sited.xml",
-      "sha256": "a50e3446e41ced3d8ad123ab2235f8685d8c3785a86cc9a6cbf9b4c3435e4f24",
+      "sha256": "3d0956490474400027b47250b7bb778ed88804bfa1de9078cf5ea69ee8b334ae",
       "ver": 1
     },
     {
       "fileName": "sukebei.sited.xml",
       "url": "sukebei.nyaa.si",
       "updateUrl": "https://sakl2012.github.io/sited/sukebei.sited.xml",
-      "sha256": "9a6551a42d8814c78e370d96441d11160def36502bf2c1c4f2c5fcd7100dab3d",
+      "sha256": "c981ef73963affa01b438e7620de1c82829608eb80c33d154f622a0e89e13b19",
       "ver": 2
     },
     {
@@ -93,8 +79,8 @@
       "fileName": "wnacg.sited.xml",
       "url": "wnacg.com",
       "updateUrl": "https://sakl2012.github.io/sited/wnacg.sited.xml",
-      "sha256": "427b30ed59e11c2cff0855f33fd297cfb78cd162cf6d93a8d634a2e643521f14",
-      "ver": 1
+      "sha256": "8ac6efefee0ea978ba11f6950e45063d543dd8f0a64a8dbe7a3c3c751a5a482d",
+      "ver": 2
     }
   ]
 }

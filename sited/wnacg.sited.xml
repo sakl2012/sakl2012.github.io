@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<sited>
+<sited ver="2">
     <meta>
         <title>紳士漫畫</title>
         <intro>Powered by 紳士漫畫 Copyright@ 2011 - 2025 聯繫郵箱 shenshiacg@gmail.com</intro>
@@ -31,8 +31,7 @@
             <item title="日收藏排行榜" url="https://www.wnacg.com/albums-favorite_ranking-page-@page-type-day.html"/>
         </tags>
         <search parse="list_parse" url="https://www.wnacg.com/search/index.php?q=@key&amp;m=&amp;syn=yes&amp;f=_all&amp;s=create_time_DESC&amp;p=@page"/>
-        <book parseUrl="book_parse_url" parse="book_parse_api_response"/>
-        <section parse="section_parse"/>
+        <section parse="section_parse" referer="https://www.wnacg.com/"/>
     </main>
 
     <require>
@@ -42,6 +41,20 @@
 
     <script>
         <![CDATA[
+    function normalizeUrl(u) {
+        if (!u) return '';
+        u = u.trim();
+        if (u.startsWith('http://') || u.startsWith('https://')) return u;
+        if (u.startsWith('//')) return 'https:' + u;
+        return 'https://www.wnacg.com' + (u.startsWith('/') ? u : '/' + u);
+    }
+
+    function toGalleryUrl(href) {
+        const full = normalizeUrl(href);
+        if (!full) return '';
+        return full.replace('photos-index-aid-', 'photos-gallery-aid-');
+    }
+
     function home_parse(url, html) {
         const $ = cheerio.load(html);
         var list = [], groups = [];
@@ -61,12 +74,13 @@
                 const itemTitle = linkElement.attr('title')?.trim();
                 const itemUrl = linkElement.attr('href');
                 const imgSrc = box.find('img').attr('src');
+                if (!itemTitle || !itemUrl) return;
 
                 list.push({
                     group: tcGroup,
                     name: gbk2big5.traditionalized(itemTitle),
-                    logo: 'https:' + imgSrc,
-                    url: "https://www.wnacg.com" + itemUrl
+                    logo: normalizeUrl(imgSrc),
+                    url: toGalleryUrl(itemUrl)
                 });
             });
         });
@@ -85,11 +99,12 @@
                 const itemTitle = linkElement.attr('title')?.trim();
                 const itemUrl = linkElement.attr('href');
                 const imgSrc = box.find('img').attr('src');
+                if (!itemTitle || !itemUrl) return;
 
                 list.push({
                     name: gbk2big5.traditionalized(itemTitle),
-                    logo: 'https:' + imgSrc,
-                    url: "https://www.wnacg.com" + itemUrl
+                    logo: normalizeUrl(imgSrc),
+                    url: toGalleryUrl(itemUrl)
                 });
             });
         });
@@ -97,65 +112,45 @@
         return JSON.stringify(list);
     }
 
-    function book_parse_url(url, html) {
-        const $ = cheerio.load(html);
-        let maxPage = 1;
+    function section_parse(url, html) {
+        const data = [];
+        const hostMatch = html.match(/var\s+fast_img_host\s*=\s*\\?"([^"\\]*)\\?"/);
+        const fastHost = (hostMatch && hostMatch[1]) ? hostMatch[1] : '';
 
-        $('.paginator a').each(function() {
-            const p = parseInt($(this).text(), 10);
-
-            if (!isNaN(p) && p > maxPage) {
-                maxPage = p;
+        const imgRegex = /url\s*:\s*(?:fast_img_host\s*\+\s*)?\\?"([^"\\]+)\\?"/g;
+        let m;
+        while ((m = imgRegex.exec(html)) !== null) {
+            const rawPath = (m[1] || '').trim();
+            if (!rawPath) continue;
+            if (rawPath.indexOf('/themes/') !== -1 || rawPath.indexOf('shoucang') !== -1) continue;
+            const combined = (rawPath.startsWith('http://') || rawPath.startsWith('https://') || rawPath.startsWith('//'))
+                ? rawPath
+                : fastHost + rawPath;
+            if (!combined.startsWith('//') && !combined.startsWith('http://') && !combined.startsWith('https://')) {
+                continue;
             }
-        });
-
-        var urls = [];
-        for (let j = 1; j <= maxPage; j++) {
-            urls.push(url.replace('.html', `-page-${j}.html`));
+            const fullUrl = combined.startsWith('//') ? ('https:' + combined) : combined;
+            data.push({
+                t: "image",
+                d: fullUrl,
+                referer: "https://www.wnacg.com/"
+            });
         }
 
-        return JSON.stringify(urls);
-    }
-
-    function book_parse_api_response(url, html) {
-        const $ = cheerio.load(html);
-
-        const sections = [];
-        $(".gallary_item").each(function(){
-            const item = $(this);
-            const sectionName = item.find('.name').text().trim();
-            const sectionUrl = item.find('a').attr("href");
-
-            // 確保成功取到值再 push
-            if (sectionName && sectionUrl) {
-                sections.push({
-                    name: sectionName,
-                    url: 'https://www.wnacg.com' + sectionUrl
-                });
-            }
-        });
-
-        const book = {
-            name: gbk2big5.traditionalized($("h2").text().trim()),
-            logo: 'https:' + $(".userwrap .uwthumb img").attr("src"),
-            sections: sections
-        };
-
-        return JSON.stringify(book);
-    }
-
-    function section_parse(url, html) {
-        const $ = cheerio.load(html);
-
-        const data = $("#imgarea img").map(function() {
-            const src = $(this).attr('src');
-            if (src) {
-                return {
-                    t: "image",
-                    d: 'https:' + src
-                };
-            }
-        }).get();
+        // 舊版單頁圖片後備
+        if (data.length === 0) {
+            const $ = cheerio.load(html);
+            $("#imgarea img").each(function() {
+                const src = $(this).attr('src');
+                if (src) {
+                    data.push({
+                        t: "image",
+                        d: normalizeUrl(src),
+                        referer: "https://www.wnacg.com/"
+                    });
+                }
+            });
+        }
 
         return JSON.stringify({
             type: "article",
