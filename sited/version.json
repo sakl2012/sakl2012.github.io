@@ -1,9 +1,9 @@
 {
-  "versionCode": 43,
-  "versionName": "2.0.7",
+  "versionCode": 44,
+  "versionName": "2.0.8",
   "apkUrl": "https://sakl2012.github.io/sited/app-release.apk",
-  "apkSha256": "c02271ad740fcda75013033fe2293dabf3ae1829fdf4af151a88c47ed1676843",
-  "changelog": "修復無限動漫 8comic 圖片解析、Gimy 集數倒序與封面提取，蜜柑自動展開舊集數；wnacg 改為直開閱讀並新增閱讀器 HUD 與列表長按離線下載；修復切換插件後標籤／搜尋殘留舊內容；移除 123av 與 E-Hentai",
+  "apkSha256": "3e86097c520345b4de98591dfb8f2d78ecc9ac8aa9491b01cfb56fe2285f1d8b",
+  "changelog": "精簡設定頁與插件側欄（移除熱更新副標、作者顯示與插件編輯功能）；插件列表自動載入並快取網站圖示；新增單一與全部插件更新結果提示、轉圈進度與熱重載",
   "plugins": [
     {
       "fileName": "8comic.sited.xml",
